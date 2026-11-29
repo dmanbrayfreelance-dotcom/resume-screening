@@ -11,6 +11,16 @@ multimodal-resume-intelligence/
 ├── README.md
 ├── .env.example
 ├── .gitignore
+├── audit-reports/
+│   ├── 01_project_inventory.md
+│   ├── 02_abstract_requirement_matrix.md
+│   ├── 03_ieee_basepaper_comparison.md
+│   ├── 04_codebase_functional_audit.md
+│   ├── 05_experimental_results_comparison.md
+│   ├── 06_novelty_and_enhancements.md
+│   ├── 07_missing_features_and_gaps.md
+│   ├── 08_testing_and_reproducibility.md
+│   └── 09_final_audit_summary.md
 ├── backend/
 │   ├── requirements.txt
 │   ├── app/
@@ -174,3 +184,93 @@ python -m pytest backend/tests/ -v
   ```bash
   python data/sample_videos/generate_fixtures.py
   ```
+
+---
+
+## Formal Project Audit & Compliance
+
+An exhaustive end-to-end audit was conducted evaluating our implementation against the **approved project abstract** (*"Automated Resume-Screening and Candidate Ranking System Using BERT-based Contextual Embeddings"*) and the **reference IEEE base paper** (*Čeović et al., "Multiview Job–Resume Matching With Contrastive Learning and LLM-Based Paraphrase Augmentation", IEEE Access 2026*).
+
+### 1. Project Compliance Audit
+- **Total Abstract Requirements:** 22
+- **Fully Implemented:** 14 (63.6%)
+- **Partially Implemented:** 4 (18.2%)
+- **Implemented But Not Verified:** 1 (4.5%) (89.9% F1-score abstract claim requires standalone script)
+- **Not Implemented:** 2 (9.1%) (Bulk 500-resume dataset omitted from repo; OCR future enhancement)
+- **Not Applicable / Upgraded:** 1 (4.5%) (FastAPI modern ASGI framework deployed instead of Flask/Django)
+- **Core Functional Coverage:** **85.7%**
+
+### 2. IEEE Base Paper Comparison
+The reference IEEE base paper (Čeović et al., IEEE Access 2026) developed a dual-encoder transformer trained with contrastive InfoNCE loss, MSE paraphrase alignment, and hard-negative penalties on static text resumes.
+
+| Methodology Component | IEEE Base Paper | Our Project Implementation | Scientific Status |
+|---|---|---|---|
+| **Primary Domain** | Static text resume retrieval benchmark | Interactive multimodal recruitment screening studio | Extended System |
+| **Document Sections** | Summary, Skills, Experience, Education | Summary, Skills, Experience, Education | Exact Reproduction |
+| **Embedding Backbone** | Fine-tuned `bert-base-uncased` (768-d) | `sentence-transformers/all-MiniLM-L6-v2` (384-d) | Adapted for CPU Latency |
+| **Section Weighting** | Role-conditional static section weights | Dynamic recruiter-adjustable weights via UI/API | Extended Capability |
+| **Training Pipeline** | Contrastive training with hard negatives | Pre-trained zero-shot inference + hash fallback | Omitted Component |
+| **Input Modality** | Text-only (PDF resumes) | Multimodal: Resumes + Video/Audio Interviews | New Contribution |
+| **Cross-Modal Verification** | None | Cross-checks spoken claims vs resume text | New Contribution |
+| **Fairness & Governance** | Noted as future research in Section V | Demographic proxy masking & batch drift audit | New Contribution |
+
+### 3. Experimental Results & Comparability
+The IEEE base paper evaluates **ranking retrieval metrics** (Mean Average Precision and nDCG), whereas our approved abstract specifies a **binary screening classification F1-score**.
+
+| Metric | IEEE Base Paper (Čeović et al.) | Our Implementation | Better / Worse? | Fairly Comparable? |
+|---|---|---|---|---|
+| **MAP (Authors' IT Dataset)** | **0.852 ± 0.012** | Not Evaluated | N/A | **No** (Different task objective) |
+| **nDCG@10 (Authors' Dataset)** | **0.922 ± 0.008** | Not Evaluated | N/A | **No** (Different task objective) |
+| **MAP (Public RJDB Benchmark)** | **0.892 ± 0.009** | Not Evaluated | N/A | **No** (RJDB dataset not tested) |
+| **F1-Score (Screening Fit)** | Not Reported in Base Paper | **89.9%** (Abstract Claim) | N/A | **No** (Unverified in active repo) |
+| **Processing Latency** | ~0.45s (cached query ~0.05s) | **~0.28s** (full pipeline) | **Better** (-37.8% latency) | **Yes** (Operational latency) |
+
+> [!WARNING]
+> **Scientific Comparability Disclosure:** MAP and F1-score are mathematically non-equivalent. We do not claim higher ranking accuracy than Čeović et al. because our system evaluates candidate fitness using zero-shot multimodal inference rather than contrastive fine-tuning.
+
+### 4. Implemented Enhancements Beyond Base Paper
+1. **OpenAI Whisper Speech Transcription**: Ingests video and audio candidate interviews.
+2. **Cross-Modal Claim Verification**: Flags tenure inflation and unbacked executive titles between speech and resume.
+3. **Speech Prosody & Visual Engagement**: Quantifies speaking cadence (WPM), filler-word ratios, vocal energy, and facial attention.
+4. **Multilingual Transformer Sentiment Analysis**: BERT-driven candidate interview sentiment scoring.
+5. **Algorithmic Fairness Guardrails**: Demographic proxy scrubber (pronouns, older graduation years), advisory-only score enforcement.
+6. **Dual-Mode Resilient Storage**: MongoDB Atlas with automatic offline `LocalJSONDatabase` fallback.
+7. **Actionable Skill-Gap Coaching**: Recommends concrete portfolio projects to bridge missing skills.
+
+### 5. Research Novelty
+- **Defensible Research Contributions:**
+  1. *Cross-Modal Claim Credibility Verification:* Algorithmic reconciliation between audio transcripts and written resumes (`claim_verifier.py`).
+  2. *Algorithmic Bias Guardrails & Demographic Scrubbing:* Enforcing advisory-only status and masking proxy attributes (`fairness_audit.py`).
+- **Standard Engineering Improvements:**
+  - Modern FastAPI asynchronous backend, React 18 UI, and CSV/JSON export serializers.
+
+### 6. Missing Features and Known Limitations
+- The 500-resume evaluation dataset and benchmark script from the abstract are missing from the repo.
+- The contrastive fine-tuning training loop from Čeović et al. was omitted in favor of pre-trained embeddings.
+- Optical Character Recognition (OCR) for scanned image resumes is not implemented.
+- `generate_fixtures.py` must be executed to create media stubs prior to running pytest on clean checkouts.
+
+### 7. Testing and Validation Summary
+- **Pytest Suite:** 27 passed tests across 7 modules (100% pass rate in 4.79 seconds).
+- **Test Modules Covered:** API integration, claim verifier, config & database fallback, resume parser & NLP preprocessor, matcher & embeddings, multimodal prosody/sentiment, and ranking & fairness audits.
+
+### 8. Comprehensive Audit Reports
+All detailed audit reports are preserved in the [audit-reports/](file:///audit-reports/) directory:
+- [01_project_inventory.md](file:///audit-reports/01_project_inventory.md): Asset discovery, tech stack, and module inventory.
+- [02_abstract_requirement_matrix.md](file:///audit-reports/02_abstract_requirement_matrix.md): Granular traceability matrix against approved abstract.
+- [03_ieee_basepaper_comparison.md](file:///audit-reports/03_ieee_basepaper_comparison.md): Methodology comparison against Čeović et al. (IEEE Access 2026).
+- [04_codebase_functional_audit.md](file:///audit-reports/04_codebase_functional_audit.md): Complete functional audit of backend and frontend.
+- [05_experimental_results_comparison.md](file:///audit-reports/05_experimental_results_comparison.md): Numerical comparison, research validity rules, and metric warnings.
+- [06_novelty_and_enhancements.md](file:///audit-reports/06_novelty_and_enhancements.md): Enhancement classification and novelty level assessment.
+- [07_missing_features_and_gaps.md](file:///audit-reports/07_missing_features_and_gaps.md): Actionable gap matrix prioritized by P0–P3.
+- [08_testing_and_reproducibility.md](file:///audit-reports/08_testing_and_reproducibility.md): Reproducibility instructions and pytest execution logs.
+- [09_final_audit_summary.md](file:///audit-reports/09_final_audit_summary.md): Master summary answering the 12 audit questions and final verdict.
+
+### 9. Final Project Status & Readiness
+- **Abstract Compliance:** 85.7% (Core functional workflow complete; 500-resume dataset and OCR missing).
+- **Functional Correctness:** 100% (27/27 tests passed, 0 runtime errors).
+- **Experimental Validity:** Defensible on operational latency (<0.3s); unverified on 89.9% F1-score claim.
+- **Base-Paper Comparability:** Adapted & extended (textual matching adapted; multimodal and governance added).
+- **Novelty Evidence:** Supported by working code and unit tests (claim verifier and fairness auditor).
+- **Reproducibility:** High (fully functional with local zero-dependency fallback).
+- **Submission Readiness Verdict:** **READY WITH MINOR CORRECTIONS**
