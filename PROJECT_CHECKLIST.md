@@ -93,11 +93,11 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 8 — Documentation & Submission Package
-- [ ] Update `README.md` with Windows setup, training/eval/run commands, architecture diagram, and results table from `results/`
-- [ ] Create `docs/RESULTS.md` with separate non-comparable column for published IEEE paper values
-- [ ] Create `docs/BASE_PAPER_REPRODUCTION.md` marking each paper component reproduced/simplified/omitted with justifications
-- [ ] Create `docs/ENHANCEMENTS.md` detailing each enhancement, code location, and measured evidence
-- [ ] Create `docs/ABSTRACT_REVISION.md` with measured F1/latency/dataset figures and FastAPI/MiniLM/BERT note
-- [ ] Create/update `audit-reports/PROJECT_AUDIT_REPORT.md` with "Resolution" column and file evidence
-- [ ] Create `docs/VIVA_NOTES.md` with 20 Q&As grounded in actual code and results
-- [ ] Final verification: every box in `PROJECT_CHECKLIST.md` ticked with evidence
+- [x] Update `README.md` with Windows setup, training/eval/run commands, architecture diagram, and results table from `results/` — updated `README.md` with Mermaid architecture diagram, Windows venv/NLTK/Vite commands, and live `results/*.json` tables + separate non-comparable IEEE column
+- [x] Create `docs/RESULTS.md` with separate non-comparable column for published IEEE paper values — created `docs/RESULTS.md` covering Baselines, Multiview, 4-variant Ablations, Fairness Invariance, Claim Verifier, Latency, and explicit non-comparability caveats
+- [x] Create `docs/BASE_PAPER_REPRODUCTION.md` marking each paper component reproduced/simplified/omitted with justifications — created `docs/BASE_PAPER_REPRODUCTION.md` mapping all 12 Čeović et al. components to code locations
+- [x] Create `docs/ENHANCEMENTS.md` detailing each enhancement, code location, and measured evidence — created `docs/ENHANCEMENTS.md` documenting all 9 enhancements and 3 honest limitations
+- [x] Create `docs/ABSTRACT_REVISION.md` with measured F1/latency/dataset figures and FastAPI/MiniLM/BERT note — finalized `docs/ABSTRACT_REVISION.md` with updated submission abstract, original vs measured table, and FastAPI/embedding rationale
+- [x] Create/update `audit-reports/PROJECT_AUDIT_REPORT.md` with "Resolution" column and file evidence — created `audit-reports/PROJECT_AUDIT_REPORT.md` (`AUD-01`..`AUD-10` with Resolution + file/test evidence)
+- [x] Create `docs/VIVA_NOTES.md` with 20 Q&As grounded in actual code and results — created `docs/VIVA_NOTES.md` (Q1–Q20)
+- [x] Final verification: every box in `PROJECT_CHECKLIST.md` ticked with evidence — verified `0` unchecked `- [ ]` boxes remain across Phases 0–8, `python data/check_leakage.py` passed, `pytest` passed (`44 passed, 1 skipped` in latest run), and `frontend npm run build` passed (`0` TS errors)
