@@ -32,5 +32,6 @@ scikit-learn>=1.4.0
 numpy>=1.26.0
 rank-bm25>=0.2.2
 
-# Deep Learning & Embeddings (see requirements-ml.txt for slim deploy separation)
--r requirements-ml.txt
+# Optional deep-learning and embedding extras live in requirements-ml.txt.
+# Keep them separate so constrained API deployments can use the built-in
+# deterministic fallback modes without installing Torch/Transformer packages.
