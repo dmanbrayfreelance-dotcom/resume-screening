@@ -336,17 +336,33 @@ class SemanticMatcherService:
         edu_similarity = self.embedding_engine.cosine_similarity(edu_emb_cand, edu_emb_jd)
         edu_score = round(edu_similarity * 100.0, 1)
 
-        # 4. Overall Holistic Semantic Fit (NLTK-preprocessed)
+        # 4. Overall Holistic Semantic Fit (NLTK-preprocessed or structured Multiview)
         raw_cand_full = candidate_sections.get("raw_text", "") or " ".join(
-            candidate_sections.values()
+            str(v) for v in candidate_sections.values() if isinstance(v, str)
         )
-        cand_full_text = nlp_preprocessor.preprocess_for_matching(raw_cand_full)
-        jd_full_target = nlp_preprocessor.preprocess_for_matching(
-            f"{jd_desc} {' '.join(required_skills)}"
-        )
-        full_emb_cand, src_full = self.embedding_engine.embed_text_with_source(cand_full_text)
-        full_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_full_target)
-        sem_similarity = self.embedding_engine.cosine_similarity(full_emb_cand, full_emb_jd)
+        if self.embedding_engine.multiview_service is not None:
+            try:
+                full_emb_cand = self.embedding_engine.multiview_service.encode_resume(raw_cand_full)
+                full_emb_jd = self.embedding_engine.multiview_service.encode_jd(jd_data)
+                src_full = self.embedding_engine.embedding_source
+                sem_similarity = self.embedding_engine.cosine_similarity(full_emb_cand, full_emb_jd)
+            except Exception as exc:
+                logger.warning(f"Multiview holistic fit failed ({exc}); using flat encoder.")
+                cand_full_text = nlp_preprocessor.preprocess_for_matching(raw_cand_full)
+                jd_full_target = nlp_preprocessor.preprocess_for_matching(
+                    f"{jd_desc} {' '.join(required_skills)}"
+                )
+                full_emb_cand, src_full = self.embedding_engine.embed_text_with_source(cand_full_text)
+                full_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_full_target)
+                sem_similarity = self.embedding_engine.cosine_similarity(full_emb_cand, full_emb_jd)
+        else:
+            cand_full_text = nlp_preprocessor.preprocess_for_matching(raw_cand_full)
+            jd_full_target = nlp_preprocessor.preprocess_for_matching(
+                f"{jd_desc} {' '.join(required_skills)}"
+            )
+            full_emb_cand, src_full = self.embedding_engine.embed_text_with_source(cand_full_text)
+            full_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_full_target)
+            sem_similarity = self.embedding_engine.cosine_similarity(full_emb_cand, full_emb_jd)
         sem_score = round(sem_similarity * 100.0, 1)
 
         overall_fit = (

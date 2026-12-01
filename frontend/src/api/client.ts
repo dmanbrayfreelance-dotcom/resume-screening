@@ -111,10 +111,15 @@ export interface MultimodalAnalysis {
 export interface CandidateEvaluation {
   evaluation_id: string;
   job_id: string;
+  ranking_mode?: "hybrid" | "base";
+  similarity_score?: number;
   overall_fit_score: number;
+  hybrid_fit_score?: number;
   recommendation: string;
   is_advisory_only: boolean;
   has_multimodal?: boolean;
+  multimodal_opted_in?: boolean;
+  embedding_backend?: string;
   embedding_source?: string;
   component_breakdown: Record<string, ScoreComponent>;
   skill_gap: SkillGapReport;
@@ -156,10 +161,13 @@ export interface LeaderboardItem {
   candidate_id: string;
   candidate_name: string;
   email?: string;
+  ranking_mode?: "hybrid" | "base";
+  similarity_score: number;
   overall_fit_score: number;
   recommendation: string;
   is_advisory_only: boolean;
   has_multimodal?: boolean;
+  embedding_backend?: string;
   embedding_source?: string;
   skill_coverage_pct: number;
   matched_skills: string[];
@@ -169,6 +177,19 @@ export interface LeaderboardItem {
   credibility_score: number | null;
   discrepancies_count: number;
   recruiter_executive_summary: string;
+}
+
+export interface ExperimentResultsResponse {
+  active_models: {
+    embedding_backend: string;
+    embedding_source: string;
+    is_embedding_fallback: boolean;
+  };
+  baselines: Record<string, any> | null;
+  multiview: Record<string, any> | null;
+  ablation: Record<string, any> | null;
+  enhancements: Record<string, any> | null;
+  latency: Record<string, any> | null;
 }
 
 export interface ThresholdSensitivity {
@@ -250,38 +271,57 @@ export const deleteCandidate = async (candidateId: string): Promise<void> => {
 };
 
 export const fetchLeaderboard = async (
-  jobId: string
+  jobId: string,
+  mode: "hybrid" | "base" = "hybrid"
 ): Promise<{
   job_id: string;
   job_title: string;
+  ranking_mode: "hybrid" | "base";
+  active_embedding_backend?: string;
+  active_embedding_source?: string;
   total_candidates: number;
   leaderboard: LeaderboardItem[];
 }> => {
-  const res = await apiClient.get(`/analytics/leaderboard/${jobId}`);
+  const res = await apiClient.get(`/analytics/leaderboard/${jobId}`, {
+    params: { mode },
+  });
   return res.data;
 };
 
 export const fetchFairnessAudit = async (
-  jobId: string
+  jobId: string,
+  mode: "hybrid" | "base" = "hybrid"
 ): Promise<{
   job_id: string;
   job_title: string;
+  ranking_mode?: "hybrid" | "base";
   audit_report: FairnessAuditReport;
 }> => {
-  const res = await apiClient.get(`/analytics/fairness/${jobId}`);
+  const res = await apiClient.get(`/analytics/fairness/${jobId}`, {
+    params: { mode },
+  });
   return res.data;
 };
 
-export const downloadExport = async (jobId: string, format: "json" | "csv"): Promise<void> => {
+export const downloadExport = async (
+  jobId: string,
+  format: "json" | "csv",
+  mode: "hybrid" | "base" = "hybrid"
+): Promise<void> => {
   const res = await apiClient.get(`/analytics/export/${jobId}`, {
-    params: { format },
+    params: { format, mode },
     responseType: "blob",
   });
   const url = window.URL.createObjectURL(new Blob([res.data]));
   const link = document.createElement("a");
   link.href = url;
-  link.setAttribute("download", `screening_export_${jobId}.${format}`);
+  link.setAttribute("download", `screening_export_${jobId}_${mode}.${format}`);
   document.body.appendChild(link);
   link.click();
   link.parentNode?.removeChild(link);
+};
+
+export const fetchExperimentResults = async (): Promise<ExperimentResultsResponse> => {
+  const res = await apiClient.get<ExperimentResultsResponse>("/analytics/results");
+  return res.data;
 };

@@ -4,13 +4,18 @@ import { Search, AlertTriangle, CheckCircle, ChevronRight } from "lucide-react";
 
 interface LeaderboardTableProps {
   items: LeaderboardItem[];
+  rankingMode?: "hybrid" | "base";
   onSelectCandidate: (candidateId: string) => void;
 }
 
-export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSelectCandidate }) => {
+export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
+  items,
+  rankingMode = "hybrid",
+  onSelectCandidate,
+}) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [sortBy, setSortBy] = useState<"score" | "coverage" | "credibility">("score");
+  const [sortBy, setSortBy] = useState<"score" | "similarity" | "coverage" | "credibility">("score");
 
   const filteredItems = items
     .filter((item) => {
@@ -24,8 +29,10 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
       return matchSearch && matchStatus;
     })
     .sort((a, b) => {
+      if (sortBy === "similarity") return (b.similarity_score ?? 0) - (a.similarity_score ?? 0);
       if (sortBy === "coverage") return b.skill_coverage_pct - a.skill_coverage_pct;
       if (sortBy === "credibility") return (b.credibility_score ?? -1) - (a.credibility_score ?? -1);
+      if (rankingMode === "base") return (b.similarity_score ?? 0) - (a.similarity_score ?? 0);
       return b.overall_fit_score - a.overall_fit_score;
     });
 
@@ -83,7 +90,10 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
             onChange={(e) => setSortBy(e.target.value as any)}
             className="text-xs bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-slate-700 font-medium hover:border-slate-300 cursor-pointer"
           >
-            <option value="score">Sort: Overall Score</option>
+            <option value="score">
+              {rankingMode === "base" ? "Sort: Base Cosine (0–1)" : "Sort: Hybrid Fit Score"}
+            </option>
+            <option value="similarity">Sort: 0–1 Similarity</option>
             <option value="coverage">Sort: Skill Coverage</option>
             <option value="credibility">Sort: Credibility</option>
           </select>
@@ -104,7 +114,10 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
               <tr className="bg-gradient-to-r from-[#F7F7F7] to-slate-50 border-b border-slate-200">
                 <th className="py-3.5 px-4 w-16 text-center text-[10px] font-bold text-slate-400 uppercase tracking-widest">Rank</th>
                 <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Candidate</th>
-                <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Overall Fit</th>
+                <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                  {rankingMode === "base" ? "Base Score" : "Hybrid Fit"}
+                </th>
+                <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Semantic (0–1)</th>
                 <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Skill Coverage</th>
                 <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest hidden md:table-cell">Speech &amp; Tone</th>
                 <th className="py-3.5 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest hidden md:table-cell">Credibility</th>
@@ -112,8 +125,8 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-slate-100">
-              {filteredItems.map((item) => {
-                const rank = getRankDisplay(item.rank);
+              {filteredItems.map((item, idx) => {
+                const rank = getRankDisplay(idx + 1);
                 return (
                   <tr
                     key={item.candidate_id}
@@ -142,6 +155,16 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
                         <span className={`text-[9px] uppercase font-bold px-2 py-0.5 rounded-full border tracking-wider ${getBadgeStyle(item.recommendation)}`}>
                           {item.recommendation}
                         </span>
+                      </div>
+                    </td>
+
+                    {/* 0-1 Cosine Similarity & Embedding Backend */}
+                    <td className="py-4 px-4">
+                      <div className="font-mono font-bold text-slate-800 text-xs">
+                        {(item.similarity_score ?? 0).toFixed(4)}
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-mono truncate max-w-[120px]">
+                        {item.embedding_source || item.embedding_backend || "unknown"}
                       </div>
                     </td>
 
@@ -181,10 +204,9 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
                         <span className="text-[11px] text-slate-400 italic">N/A</span>
                       ) : (
                         <div className="flex items-center space-x-1.5">
-                          <span className={`font-bold ${
-                            item.credibility_score >= 85 ? "text-[#67A9CF]" :
+                          <span className={`font-bold ${item.credibility_score >= 85 ? "text-[#67A9CF]" :
                             item.credibility_score >= 70 ? "text-[#EF8A62]" : "text-amber-500"
-                          }`}>
+                            }`}>
                             {item.credibility_score}%
                           </span>
                           {item.discrepancies_count > 0 ? (

@@ -18,6 +18,7 @@ import { JobRubricPage } from "./JobRubricPage";
 import { FairnessPanel } from "../components/FairnessPanel";
 import { CandidateDrawer } from "../components/CandidateDrawer";
 import { CreateJobModal } from "../components/CreateJobModal";
+import { ResultsPanel } from "../components/ResultsPanel";
 import {
   Briefcase,
   Users,
@@ -33,6 +34,7 @@ import {
   CheckCircle,
   TrendingUp,
   Sparkles,
+  FlaskConical,
 } from "lucide-react";
 
 interface DashboardPageProps {
@@ -47,8 +49,9 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
   const [leaderboard, setLeaderboard] = useState<LeaderboardItem[]>([]);
   const [fairnessReport, setFairnessReport] = useState<FairnessAuditReport | null>(null);
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
+  const [rankingMode, setRankingMode] = useState<"hybrid" | "base">("hybrid");
 
-  const [activeTab, setActiveTab] = useState<"leaderboard" | "ingest" | "rubric" | "fairness">("leaderboard");
+  const [activeTab, setActiveTab] = useState<"leaderboard" | "ingest" | "rubric" | "fairness" | "results">("leaderboard");
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState<"csv" | "json" | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -84,12 +87,12 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     }
   }, [registerOpenCreateJob, registerOpenIngest]);
 
-  const loadJobData = useCallback(async (jobId: string) => {
+  const loadJobData = useCallback(async (jobId: string, mode: "hybrid" | "base" = rankingMode) => {
     setRefreshing(true);
     try {
       const [lbRes, fairnessRes] = await Promise.allSettled([
-        fetchLeaderboard(jobId),
-        fetchFairnessAudit(jobId),
+        fetchLeaderboard(jobId, mode),
+        fetchFairnessAudit(jobId, mode),
       ]);
       if (lbRes.status === "fulfilled") setLeaderboard(lbRes.value.leaderboard || []);
       else setLeaderboard([]);
@@ -100,11 +103,11 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     } finally {
       setRefreshing(false);
     }
-  }, []);
+  }, [rankingMode]);
 
   useEffect(() => {
-    if (currentJob?.job_id) loadJobData(currentJob.job_id);
-  }, [currentJob?.job_id, loadJobData]);
+    if (currentJob?.job_id) loadJobData(currentJob.job_id, rankingMode);
+  }, [currentJob?.job_id, rankingMode, loadJobData]);
 
   const handleSelectCandidate = async (candidateId: string) => {
     try {
@@ -143,7 +146,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     if (!currentJob) return;
     setExporting(format);
     try {
-      await downloadExport(currentJob.job_id, format);
+      await downloadExport(currentJob.job_id, format, rankingMode);
     } catch (err) {
       console.error(`Failed to export ${format}`, err);
     } finally {
@@ -164,6 +167,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     { id: "ingest", label: "Ingest Candidate", icon: PlusCircle },
     { id: "rubric", label: "Job Rubric & Weights", icon: Sliders },
     { id: "fairness", label: `Fairness Audit (${fairnessReport?.sample_size || 0})`, icon: ShieldCheck },
+    { id: "results", label: "Experiment Results", icon: FlaskConical },
   ] as const;
 
   return (
@@ -302,11 +306,13 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
           <div className="absolute top-4 right-4 p-2 bg-[#67A9CF]/10 rounded-xl">
             <Cpu className="w-4 h-4 text-[#67A9CF]" />
           </div>
-          <div className="text-[11px] text-slate-400 font-semibold uppercase tracking-widest mb-1">Whisper ASR</div>
-          <div className="text-sm font-bold text-[#67A9CF] mt-1 truncate">
-            {health?.active_models?.whisper_asr || "base / faster-whisper"}
+          <div className="text-[11px] text-slate-400 font-semibold uppercase tracking-widest mb-1">Embedding Engine</div>
+          <div className="text-sm font-bold text-[#67A9CF] mt-1 truncate font-mono">
+            {health?.active_models?.embedding_source || health?.active_models?.embedding_backend || "detecting…"}
           </div>
-          <div className="text-[11px] text-slate-400 mt-1">Multimodal speech engine</div>
+          <div className="text-[11px] text-slate-400 mt-1 truncate">
+            backend={health?.active_models?.embedding_backend || "default"} · Whisper {health?.active_models?.whisper_asr || "base"}
+          </div>
         </div>
 
         <div className="relative bg-white border border-slate-200/80 p-5 rounded-2xl shadow-sm card-hover overflow-hidden metric-card metric-card-coral">
@@ -353,10 +359,37 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">Ranked Candidate Leaderboard</h2>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Section-weighted matching across Skills, Experience, Speech/Video &amp; Claim Consistency
+                    {rankingMode === "base"
+                      ? "Base Mode (Reproduced Paper Model): ranked strictly by 0–1 cosine similarity"
+                      : "Enhanced Mode (Hybrid): semantic fit + skill-gap + experience + opt-in multimodal signals"}
                   </p>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Two Ranking Modes Toggle */}
+                  <div className="inline-flex bg-[#F7F7F7] p-1 rounded-xl border border-slate-200 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setRankingMode("base")}
+                      className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                        rankingMode === "base"
+                          ? "bg-[#67A9CF] text-white shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      Base (Paper)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRankingMode("hybrid")}
+                      className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                        rankingMode === "hybrid"
+                          ? "bg-[#EF8A62] text-white shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      Enhanced (Hybrid)
+                    </button>
+                  </div>
                   <button
                     onClick={() => setShowCreateJobModal(true)}
                     className="inline-flex items-center space-x-1.5 text-xs font-semibold bg-[#F7F7F7] hover:bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#EF8A62]/40 transition"
@@ -372,12 +405,16 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
                   </button>
                 </div>
               </div>
-              <LeaderboardTable items={leaderboard} onSelectCandidate={handleSelectCandidate} />
+              <LeaderboardTable items={leaderboard} rankingMode={rankingMode} onSelectCandidate={handleSelectCandidate} />
             </div>
           )}
 
           {activeTab === "ingest" && (
-            <UploadPanel currentJob={currentJob} onEvaluationComplete={handleEvaluationComplete} />
+            <UploadPanel
+              currentJob={currentJob}
+              defaultRankingMode={rankingMode}
+              onEvaluationComplete={handleEvaluationComplete}
+            />
           )}
 
           {activeTab === "rubric" && (
@@ -391,6 +428,8 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
           {activeTab === "fairness" && (
             <FairnessPanel jobId={currentJob?.job_id || ""} auditReport={fairnessReport} />
           )}
+
+          {activeTab === "results" && <ResultsPanel />}
         </div>
       </div>
 

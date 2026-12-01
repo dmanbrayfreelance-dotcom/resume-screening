@@ -74,11 +74,11 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 6 — Integrate Enhancements Cleanly
-- [ ] Expose two clear ranking modes in API & UI: "Base (Reproduced Paper Model)" and "Enhanced (Hybrid)"
-- [ ] Ensure skill-gap, fairness redaction, claim verification (opt-in with ethics note), prosody/sentiment (opt-in), and CSV/JSON export work end to end with new model
-- [ ] Run honest enhancement evaluations (fairness redaction MAP invariance; claim verifier on 20–30 labeled synthetic transcripts) and save `results/enhancements.json`
-- [ ] Write `experiments/benchmark_latency.py` measuring sec/resume per backend on CPU/GPU and save `results/latency.json`
-- [ ] Update frontend to show active embedding backend, 0–1 similarity score, rank, and a Results page dynamically loading `results/*.json` (no hard-coded numbers)
+- [x] Expose two clear ranking modes in API & UI: "Base (Reproduced Paper Model)" and "Enhanced (Hybrid)" — `backend/app/api/routes/{candidates,analytics}.py` (`ranking_mode` / `?mode=base|hybrid`), `frontend/src/pages/DashboardPage.tsx`, `UploadPanel.tsx`
+- [x] Ensure skill-gap, fairness redaction, claim verification (opt-in with ethics note), prosody/sentiment (opt-in), and CSV/JSON export work end to end with new model — `enable_multimodal`, `enable_prosody_sentiment`, `enable_claim_verification` opt-in in `candidates.py` & `UploadPanel.tsx` with ethics notice, multiview holistic scoring in `matcher.py`, mode-aware exports in `analytics.py` & `exporter.py`, verified by `test_api_opt_in_multimodal_and_results_endpoint`
+- [x] Run honest enhancement evaluations (fairness redaction MAP invariance; claim verifier on 20–30 labeled synthetic transcripts) and save `results/enhancements.json` — `experiments/eval_enhancements.py --full`: Fairness redaction MAP before `0.9643` vs after `0.9690` (`|Δ MAP|=0.004698`, 500 resumes); Claim Verifier `P=1.0000, R=0.9333, F1=0.9655, Acc=0.9600` across 25 labeled synthetic transcripts
+- [x] Write `experiments/benchmark_latency.py` measuring sec/resume per backend on CPU/GPU and save `results/latency.json` — `experiments/benchmark_latency.py --full` (20 resumes, CPU): `bm25=0.0108s`, `tfidf=0.0167s`, `minilm=0.1013s`, `bert=0.6801s`, `finetuned=0.7842s` saved to `results/latency.json`
+- [x] Update frontend to show active embedding backend, 0–1 similarity score, rank, and a Results page dynamically loading `results/*.json` (no hard-coded numbers) — `GET /api/analytics/results` + `frontend/src/components/{ResultsPanel,LeaderboardTable,CandidateDrawer,UploadPanel}.tsx` + `DashboardPage.tsx` (TypeScript build & live browser demo verified in Phase 7)
 
 ---
 

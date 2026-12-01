@@ -155,6 +155,16 @@ async def evaluate_candidate(
     resume_file: UploadFile = File(..., description="Candidate resume PDF/DOCX/TXT"),
     video_file: Optional[UploadFile] = File(None, description="Optional MP4/WEBM video resume"),
     ranking_mode: str = Form("hybrid", description="'hybrid' (enhanced) or 'base' (pure cosine 0-1)"),
+    enable_multimodal: bool = Form(
+        False,
+        description="Explicit opt-in to enable optional video prosody/sentiment and claim verification",
+    ),
+    enable_prosody_sentiment: bool = Form(
+        True, description="Include prosody & sentiment scoring when enable_multimodal=True"
+    ),
+    enable_claim_verification: bool = Form(
+        True, description="Include cross-modal claim verification when enable_multimodal=True"
+    ),
     name: Optional[str] = Form(None),
     email: Optional[str] = Form(None),
     phone: Optional[str] = Form(None),
@@ -207,8 +217,15 @@ async def evaluate_candidate(
     resume_skills_extracted = skill_extractor.extract_skills(parsed_resume.raw_text)
     candidate_skills = resume_skills_extracted.all_skills
 
-    # 4. Optional Video Interview Processing
-    has_video = bool(video_file is not None and video_file.filename)
+    # 4. Optional Opt-In Video Interview Processing
+    has_video_upload = bool(video_file is not None and video_file.filename)
+    has_video = bool(has_video_upload and enable_multimodal)
+    if has_video_upload and not enable_multimodal:
+        logger.info(
+            f"Video file uploaded for {candidate_id} without opt-in enable_multimodal=True; "
+            "skipping prosody/sentiment and claim verification."
+        )
+
     temp_video_path = None
     transcription_result = None
     sentiment_result: Optional[SentimentAnalysisResult] = None
@@ -234,18 +251,20 @@ async def evaluate_candidate(
                 temp_video_path, candidate_id=candidate_id
             )
             transcript_text = transcription_result.transcript
-            sentiment_result = sentiment_analyzer.analyze(transcript_text)
-            prosody_result = prosody_vision.analyze(
-                transcript_text=transcript_text,
-                duration_seconds=transcription_result.duration_seconds,
-                audio_path=transcription_result.audio_wav_path,
-                video_path=temp_video_path,
-            )
-            claim_result = claim_verifier.verify_claims(
-                resume_text=parsed_resume.raw_text,
-                video_transcript=transcript_text,
-                known_resume_skills=candidate_skills,
-            )
+            if enable_prosody_sentiment:
+                sentiment_result = sentiment_analyzer.analyze(transcript_text)
+                prosody_result = prosody_vision.analyze(
+                    transcript_text=transcript_text,
+                    duration_seconds=transcription_result.duration_seconds,
+                    audio_path=transcription_result.audio_wav_path,
+                    video_path=temp_video_path,
+                )
+            if enable_claim_verification:
+                claim_result = claim_verifier.verify_claims(
+                    resume_text=parsed_resume.raw_text,
+                    video_transcript=transcript_text,
+                    known_resume_skills=candidate_skills,
+                )
         finally:
             if temp_video_path and temp_video_path.exists():
                 try:
@@ -320,6 +339,8 @@ async def evaluate_candidate(
         "recommendation": hybrid_score.recommendation,
         "is_advisory_only": True,
         "has_multimodal": hybrid_score.has_multimodal,
+        "multimodal_opted_in": bool(has_video),
+        "embedding_backend": settings.EMBEDDING_BACKEND,
         "embedding_source": semantic_result.embedding_source,
         "extraction_method": parsed_resume.extraction_method,
         "ocr_used": parsed_resume.ocr_used,
@@ -336,17 +357,21 @@ async def evaluate_candidate(
         {
             "transcript": transcript_text,
             "duration_seconds": transcription_result.duration_seconds if transcription_result else 0.0,
-            "words_per_minute": prosody_result.words_per_minute,
-            "speaking_pace": prosody_result.speaking_pace,
-            "filler_word_ratio": prosody_result.filler_word_ratio,
-            "sentiment_label": sentiment_result.label,
-            "sentiment_score": sentiment_result.polarity_score,
-            "presentation_score": prosody_result.overall_presentation_score,
-            "vocal_energy_score": prosody_result.vocal_energy_score,
-            "visual_engagement_score": prosody_result.visual_engagement_score,
-            "analysis_mode": prosody_result.analysis_mode,
+            "words_per_minute": prosody_result.words_per_minute if prosody_result else None,
+            "speaking_pace": prosody_result.speaking_pace if prosody_result else None,
+            "filler_word_ratio": prosody_result.filler_word_ratio if prosody_result else None,
+            "sentiment_label": sentiment_result.label if sentiment_result else None,
+            "sentiment_score": sentiment_result.polarity_score if sentiment_result else None,
+            "presentation_score": prosody_result.overall_presentation_score if prosody_result else None,
+            "vocal_energy_score": prosody_result.vocal_energy_score if prosody_result else None,
+            "visual_engagement_score": prosody_result.visual_engagement_score if prosody_result else None,
+            "analysis_mode": (
+                prosody_result.analysis_mode
+                if prosody_result
+                else ("claim_verification_only" if claim_result is not None else "text_only")
+            ),
         }
-        if has_video and prosody_result and sentiment_result
+        if has_video and (prosody_result or sentiment_result or claim_result)
         else {"analysis_mode": "text_only"}
     )
 
@@ -380,9 +405,12 @@ async def evaluate_candidate(
         "ranking_mode": normalized_mode,
         "similarity_score": pure_semantic["similarity_score"],
         "overall_fit_score": effective_fit_score,
+        "hybrid_fit_score": hybrid_score.overall_score,
         "recommendation": hybrid_score.recommendation,
         "is_advisory_only": True,
         "has_multimodal": hybrid_score.has_multimodal,
+        "multimodal_opted_in": bool(has_video),
+        "embedding_backend": settings.EMBEDDING_BACKEND,
         "embedding_source": semantic_result.embedding_source,
         "extraction_method": parsed_resume.extraction_method,
         "ocr_used": parsed_resume.ocr_used,
@@ -424,9 +452,16 @@ async def rerank_candidates(job_id: str):
 
         sections = cand.get("sections", {})
         skills = cand.get("skills", [])
+        raw_resume = sections.get("raw_text", "") or " ".join(
+            str(v) for v in sections.values() if isinstance(v, str)
+        )
         multimodal = cand.get("multimodal_analysis") or {}
         has_multimodal = bool(multimodal and multimodal.get("analysis_mode") != "text_only")
 
+        pure_sem = semantic_matcher.evaluate_pure_semantic(
+            resume_text=raw_resume,
+            jd_data=job_doc,
+        )
         semantic_res = semantic_matcher.evaluate_match(
             candidate_sections=sections,
             candidate_skills=skills,
@@ -439,19 +474,21 @@ async def rerank_candidates(job_id: str):
         claim_obj: Optional[ClaimVerificationResult] = None
 
         if has_multimodal:
-            sent_obj = SentimentAnalysisResult(
-                label=multimodal.get("sentiment_label", "NEUTRAL"),
-                polarity_score=float(multimodal.get("sentiment_score", 0.5)),
-                positive_prob=0.5,
-                neutral_prob=0.25,
-                negative_prob=0.25,
-            )
-            pros_obj = ProsodyVisionResult(
-                speaking_pace=multimodal.get("speaking_pace", "optimal"),
-                words_per_minute=float(multimodal.get("words_per_minute", 135.0)),
-                filler_word_ratio=float(multimodal.get("filler_word_ratio", 0.0)),
-                overall_presentation_score=float(multimodal.get("presentation_score", 85.0)),
-            )
+            if multimodal.get("sentiment_score") is not None:
+                sent_obj = SentimentAnalysisResult(
+                    label=multimodal.get("sentiment_label", "NEUTRAL"),
+                    polarity_score=float(multimodal.get("sentiment_score", 0.5)),
+                    positive_prob=0.5,
+                    neutral_prob=0.25,
+                    negative_prob=0.25,
+                )
+            if multimodal.get("presentation_score") is not None:
+                pros_obj = ProsodyVisionResult(
+                    speaking_pace=multimodal.get("speaking_pace", "optimal"),
+                    words_per_minute=float(multimodal.get("words_per_minute", 135.0)),
+                    filler_word_ratio=float(multimodal.get("filler_word_ratio", 0.0)),
+                    overall_presentation_score=float(multimodal.get("presentation_score", 85.0)),
+                )
             existing_claims = None
             for ev in cand.get("evaluations", []):
                 if ev.get("job_id") == job_id:
@@ -479,9 +516,16 @@ async def rerank_candidates(job_id: str):
         evaluations = cand.get("evaluations", [])
         for ev in evaluations:
             if ev.get("job_id") == job_id:
-                ev["overall_fit_score"] = new_hybrid.overall_score
+                ev["similarity_score"] = pure_sem["similarity_score"]
+                ev["hybrid_fit_score"] = new_hybrid.overall_score
+                ev["overall_fit_score"] = (
+                    pure_sem["overall_fit_score"]
+                    if ev.get("ranking_mode") == "base"
+                    else new_hybrid.overall_score
+                )
                 ev["recommendation"] = new_hybrid.recommendation
                 ev["has_multimodal"] = new_hybrid.has_multimodal
+                ev["embedding_backend"] = settings.EMBEDDING_BACKEND
                 ev["embedding_source"] = semantic_res.embedding_source
                 ev["component_breakdown"] = {
                     k: v.model_dump() for k, v in new_hybrid.components.items()
@@ -499,9 +543,11 @@ async def rerank_candidates(job_id: str):
         reranked_results.append({
             "candidate_id": candidate_id,
             "candidate_name": candidate_name,
+            "similarity_score": pure_sem["similarity_score"],
             "overall_fit_score": new_hybrid.overall_score,
             "recommendation": new_hybrid.recommendation,
             "has_multimodal": new_hybrid.has_multimodal,
+            "embedding_backend": settings.EMBEDDING_BACKEND,
             "embedding_source": semantic_res.embedding_source,
             "skill_coverage_pct": semantic_res.skill_gap.coverage_pct,
             "recruiter_executive_summary": new_hybrid.recruiter_executive_summary,

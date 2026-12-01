@@ -280,3 +280,53 @@ def test_api_admin_token_protection(client, monkeypatch):
         ).status_code
         == 204
     )
+
+
+def test_api_opt_in_multimodal_and_results_endpoint(client):
+    """Verify multimodal analysis is strictly opt-in and /analytics/results serves artifacts."""
+    job_res = client.post(
+        "/api/jobs/",
+        json={
+            "title": "Multimodal Opt-In Test Role",
+            "description": "Python FastAPI engineer.",
+            "required_skills": ["Python", "FastAPI"],
+        },
+    )
+    assert job_res.status_code == 201
+    job_id = job_res.json()["job_id"]
+
+    resume_bytes = b"ALEX OPT\nSUMMARY\n5 years Python and FastAPI backend engineer.\nSKILLS\nPython, FastAPI\n"
+
+    # 1. Video attached WITHOUT opt-in -> multimodal skipped
+    r_no_opt = client.post(
+        "/api/candidates/evaluate",
+        data={"job_id": job_id, "ranking_mode": "base", "enable_multimodal": "false"},
+        files={
+            "resume_file": ("alex.txt", io.BytesIO(resume_bytes), "text/plain"),
+            "video_file": ("interview.wav", io.BytesIO(b"RIFFdemo"), "audio/wav"),
+        },
+    )
+    assert r_no_opt.status_code == 201
+    d_no = r_no_opt.json()
+    assert d_no["ranking_mode"] == "base"
+    assert d_no["multimodal_opted_in"] is False
+    assert d_no["has_multimodal"] is False
+    assert d_no["claim_verification"] is None
+    assert 0.0 <= d_no["similarity_score"] <= 1.0
+
+    # 2. Export in base mode includes mode & similarity columns
+    exp_csv = client.get(f"/api/analytics/export/{job_id}?format=csv&mode=base")
+    assert exp_csv.status_code == 200
+    assert "Ranking Mode" in exp_csv.text
+    assert "Similarity Score (0-1)" in exp_csv.text
+
+    # 3. Dynamic /api/analytics/results endpoint
+    res_results = client.get("/api/analytics/results")
+    assert res_results.status_code == 200
+    payload = res_results.json()
+    assert "active_models" in payload
+    assert "embedding_backend" in payload["active_models"]
+
+    client.delete(f"/api/candidates/{d_no['candidate_id']}")
+    client.delete(f"/api/jobs/{job_id}")
+

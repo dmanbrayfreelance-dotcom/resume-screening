@@ -1,0 +1,52 @@
+{
+  "protocol": "End-to-end single-resume preprocess + encode + cosine score benchmark (1 warmup)",
+  "device": "cpu",
+  "num_resumes": 20,
+  "backends": {
+    "bm25": {
+      "sec_per_resume": 0.0108,
+      "std_sec": 0.0032,
+      "total_sec": 0.2167,
+      "peak_memory_mb": 0.02,
+      "samples": 20,
+      "device": "cpu",
+      "status": "ok"
+    },
+    "tfidf": {
+      "sec_per_resume": 0.0167,
+      "std_sec": 0.0041,
+      "total_sec": 0.334,
+      "peak_memory_mb": 0.03,
+      "samples": 20,
+      "device": "cpu",
+      "status": "ok"
+    },
+    "bert": {
+      "sec_per_resume": 0.6801,
+      "std_sec": 0.4713,
+      "total_sec": 13.6018,
+      "peak_memory_mb": 0.03,
+      "samples": 20,
+      "device": "cpu",
+      "status": "ok"
+    },
+    "minilm": {
+      "sec_per_resume": 0.1013,
+      "std_sec": 0.0101,
+      "total_sec": 2.0261,
+      "peak_memory_mb": 0.04,
+      "samples": 20,
+      "device": "cpu",
+      "status": "ok"
+    },
+    "finetuned": {
+      "sec_per_resume": 0.7842,
+      "std_sec": 0.17,
+      "total_sec": 15.6841,
+      "peak_memory_mb": 0.03,
+      "samples": 20,
+      "device": "cpu",
+      "status": "ok"
+    }
+  }
+}

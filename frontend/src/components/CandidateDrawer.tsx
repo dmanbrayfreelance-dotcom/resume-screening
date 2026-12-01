@@ -53,13 +53,23 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
         {/* Drawer Header */}
         <div className="p-5 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-[#F7F7F7] to-white shrink-0">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center space-x-2 mb-1">
+            <div className="flex flex-wrap items-center gap-1.5 mb-1">
               <span className="text-[10px] text-[#EF8A62] font-mono font-bold bg-[#EF8A62]/10 px-2 py-0.5 rounded-lg border border-[#EF8A62]/20">
                 {candidate.candidate_id}
               </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-semibold">
                 {candidate.status || "screened"}
               </span>
+              {evaluation.similarity_score !== undefined && (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#67A9CF]/10 text-[#3f7fa0] border border-[#67A9CF]/30 font-bold">
+                  cos: {Number(evaluation.similarity_score).toFixed(4)}
+                </span>
+              )}
+              {evaluation.embedding_source && (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                  {evaluation.embedding_source}
+                </span>
+              )}
             </div>
             <h2 className="text-xl font-extrabold text-slate-900 truncate">
               {candidate.contact_info?.name || "Candidate Profile"}
@@ -89,11 +99,10 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center space-x-1.5 py-3.5 px-3 text-[11px] font-semibold border-b-2 whitespace-nowrap transition-all mr-1 ${
-                  active
-                    ? "border-[#EF8A62] text-[#EF8A62] bg-[#EF8A62]/3"
-                    : "border-transparent text-slate-400 hover:text-slate-700"
-                }`}
+                className={`flex items-center space-x-1.5 py-3.5 px-3 text-[11px] font-semibold border-b-2 whitespace-nowrap transition-all mr-1 ${active
+                  ? "border-[#EF8A62] text-[#EF8A62] bg-[#EF8A62]/3"
+                  : "border-transparent text-slate-400 hover:text-slate-700"
+                  }`}
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{tab.label}</span>
@@ -191,10 +200,10 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
                 <>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {[
-                      { label: "Speaking Rate", value: `${multimodal.words_per_minute ?? "—"} WPM`, sub: multimodal.speaking_pace || "—", accent: "#EF8A62" },
-                      { label: "Filler Words", value: multimodal.filler_word_ratio !== undefined ? `${Math.round(multimodal.filler_word_ratio * 1000) / 10}%` : "—", sub: "Hesitancy", accent: "#67A9CF" },
-                      { label: "Sentiment", value: multimodal.sentiment_label || "—", sub: multimodal.sentiment_score !== undefined ? `${multimodal.sentiment_score} polarity` : "—", accent: "#67A9CF" },
-                      { label: "Delivery", value: multimodal.presentation_score !== undefined ? `${multimodal.presentation_score}%` : "—", sub: "Composite", accent: "#EF8A62" },
+                      { label: "Speaking Rate", value: multimodal.words_per_minute != null ? `${multimodal.words_per_minute} WPM` : "Disabled", sub: multimodal.speaking_pace || "opt-in off", accent: "#EF8A62" },
+                      { label: "Filler Words", value: multimodal.filler_word_ratio != null ? `${Math.round(multimodal.filler_word_ratio * 1000) / 10}%` : "Disabled", sub: "Hesitancy", accent: "#67A9CF" },
+                      { label: "Sentiment", value: multimodal.sentiment_label || "Disabled", sub: multimodal.sentiment_score != null ? `${multimodal.sentiment_score} polarity` : "opt-in off", accent: "#67A9CF" },
+                      { label: "Delivery", value: multimodal.presentation_score != null ? `${multimodal.presentation_score}%` : "Disabled", sub: "Composite", accent: "#EF8A62" },
                     ].map(({ label, value, sub, accent }) => (
                       <div key={label} className="relative bg-[#F7F7F7] border border-slate-200 p-3.5 rounded-xl text-center overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: `linear-gradient(90deg, ${accent}, ${accent}60)` }} />
