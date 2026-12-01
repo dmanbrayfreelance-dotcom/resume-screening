@@ -62,18 +62,30 @@ class SemanticEmbeddingEngine:
         self.dim = 768 if self.backend in {"bert", "finetuned"} else 384
         self.model = None
         self.bert_encoder = None
+        self.multiview_service = None
         self.is_fallback = True
         self.embedding_source = "hash_fallback"
         self._load_model()
 
     def _load_model(self):
         if self.backend == "finetuned":
-            # Phase 5 will plug the trained multiview checkpoint here; fallback to bert if missing
-            logger.warning(
-                "Finetuned multiview checkpoint not loaded yet; falling back to bert-base-uncased."
-            )
-            self._try_load_bert()
-            if not self.is_fallback:
+            try:
+                from backend.app.services.nlp.multiview import MultiviewEmbeddingService
+
+                self.multiview_service = MultiviewEmbeddingService(
+                    settings.MULTIVIEW_CHECKPOINT_PATH
+                )
+                self.dim = self.multiview_service.dim
+                self.is_fallback = False
+                self.embedding_source = "multiview_finetuned"
+                return
+            except Exception as exc:
+                logger.warning(
+                    f"Finetuned multiview checkpoint unavailable ({exc}); "
+                    "falling back to zero-shot bert-base-uncased."
+                )
+                self.multiview_service = None
+                self._try_load_bert()
                 return
 
         if self.backend == "bert":
@@ -102,6 +114,7 @@ class SemanticEmbeddingEngine:
 
         self.model = None
         self.bert_encoder = None
+        self.multiview_service = None
         self.dim = 384
         self.is_fallback = True
         self.embedding_source = "hash_fallback"
@@ -128,6 +141,13 @@ class SemanticEmbeddingEngine:
         """Returns normalized dense vector alongside actual embedding source."""
         if not text or not text.strip():
             return np.zeros(self.dim, dtype=np.float32), self.embedding_source
+
+        if self.multiview_service is not None:
+            try:
+                emb = self.multiview_service.encode_text(text)
+                return emb.astype(np.float32), self.embedding_source
+            except Exception as exc:
+                logger.warning(f"Multiview encoding failed ({exc}); using hash_fallback.")
 
         if self.bert_encoder is not None:
             try:
@@ -227,6 +247,20 @@ class SemanticMatcherService:
             jd_data.get("education_level", ""),
         ]
         clean_jd = nlp_preprocessor.preprocess_for_matching(" ".join(p for p in jd_parts if p))
+
+        if self.embedding_engine.multiview_service is not None:
+            try:
+                emb_res = self.embedding_engine.multiview_service.encode_resume(resume_text)
+                emb_jd = self.embedding_engine.multiview_service.encode_jd(jd_data)
+                similarity = self.embedding_engine.cosine_similarity(emb_res, emb_jd)
+                return {
+                    "similarity_score": similarity,
+                    "overall_fit_score": round(similarity * 100.0, 1),
+                    "embedding_source": self.embedding_engine.embedding_source,
+                    "preprocessed_resume_tokens": len(clean_resume.split()),
+                }
+            except Exception as exc:
+                logger.warning(f"Multiview pure semantic failed ({exc}); falling back to text vector.")
 
         emb_res, src_res = self.embedding_engine.embed_text_with_source(clean_resume)
         emb_jd, src_jd = self.embedding_engine.embed_text_with_source(clean_jd)

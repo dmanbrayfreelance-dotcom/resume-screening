@@ -57,19 +57,19 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 5 — Reproduce the IEEE Base Paper (simplified)
-- [ ] Implement structured multi-field resume (summary, skills, experience, education) and JD fields (title+description, required skills, responsibilities) in `backend/app/services/nlp/multiview/`
-- [ ] Implement shared `bert-base-uncased` (or `distilbert` under `--quick`) dual encoder per field
-- [ ] Implement lightweight 1–2 layer Transformer hierarchical aggregator over field vectors + pooling
-- [ ] Implement learnable role-aware field-type embeddings
-- [ ] Implement contrastive InfoNCE loss with in-batch negatives
-- [ ] Implement hard-negative mining (BM25 / zero-shot top-ranked irrelevant resumes per JD)
-- [ ] Implement offline paraphrase augmentation (synonym/skill-alias substitution, sentence shuffling, optional back-translation; optional LLM flag disabled by default)
-- [ ] Implement multiview alignment loss (`InfoNCE + λ * alignment`)
-- [ ] Create `experiments/configs/multiview.yaml` and `experiments/train_multiview.py` (`--quick` and `--full`) plus `experiments/train_colab.ipynb`
-- [ ] Save checkpoint to git-ignored `models/multiview/` and document download/regeneration
-- [ ] Evaluate with 5-fold GroupKFold protocol and save `results/multiview.json`
-- [ ] Run ablation study (full; − alignment; − hard negatives; − hierarchical aggregation) and save `results/ablation.json`
-- [ ] Integrate fine-tuned model into backend as `EMBEDDING_BACKEND=finetuned` with visible fallback warning to zero-shot BERT
+- [x] Implement structured multi-field resume (summary, skills, experience, education) and JD fields (title+description, required skills, responsibilities) in `backend/app/services/nlp/multiview/` — `backend/app/services/nlp/multiview/model.py` (`extract_resume_fields`, `extract_jd_fields`), verified by `test_multiview_augmenter_and_loss_backward_step`
+- [x] Implement shared `bert-base-uncased` (or `distilbert` under `--quick`) dual encoder per field — `backend/app/services/nlp/multiview/model.py:MultiviewDualEncoder`
+- [x] Implement lightweight 1–2 layer Transformer hierarchical aggregator over field vectors + pooling — `HierarchicalFieldAggregator` (`num_layers=1, nhead=8, d_model=768`), verified by `test_multiview_augmenter_and_loss_backward_step`
+- [x] Implement learnable role-aware field-type embeddings — `HierarchicalFieldAggregator.field_type_emb`
+- [x] Implement contrastive InfoNCE loss with in-batch negatives — `multiview_contrastive_loss` (`temperature=0.1`)
+- [x] Implement hard-negative mining (BM25 / zero-shot top-ranked irrelevant resumes per JD) — `experiments/train_multiview.py:_mine_hard_negatives`
+- [x] Implement offline paraphrase augmentation (synonym/skill-alias substitution, sentence shuffling, optional back-translation; optional LLM flag disabled by default) — `backend/app/services/nlp/multiview/augmenter.py`, verified by `test_multiview_augmenter_and_loss_backward_step`
+- [x] Implement multiview alignment loss (`InfoNCE + λ * alignment`) — `multiview_contrastive_loss` (`lambda_align=0.5`)
+- [x] Create `experiments/configs/multiview.yaml` and `experiments/train_multiview.py` (`--quick` and `--full`) plus `experiments/train_colab.ipynb` — verified by `--quick` run (`MAP=0.9486, nDCG@10=0.9924, P@1=1.0000, F1=0.9167, Acc=0.9000` in 180s)
+- [x] Save checkpoint to git-ignored `models/multiview/` and document download/regeneration — `models/multiview/multiview_best.pt` (20.31 MB / 21,298,505 bytes) saved from `--full` best fold; `models/README.md` and `.gitignore` updated
+- [x] Evaluate with 5-fold GroupKFold protocol and save `results/multiview.json` — `python experiments/train_multiview.py --full`: `MAP=0.9834±0.0231, nDCG@10=0.9332±0.0262, P@1=1.0000, F1=0.8294±0.0509, Acc=0.8260±0.0436` saved in `results/multiview.json`
+- [x] Run ablation study (full; − alignment; − hard negatives; − hierarchical aggregation) and save `results/ablation.json` — all 4 variants evaluated on 5-fold GroupKFold and saved in `results/ablation.json` (`full_model` MAP 0.9834 / F1 0.8294; `minus_alignment_loss` MAP 0.9819 / F1 0.8163; `minus_hard_negatives` MAP 0.9892 / F1 0.8185; `minus_hierarchical_agg` MAP 0.9880 / F1 0.8451)
+- [x] Integrate fine-tuned model into backend as `EMBEDDING_BACKEND=finetuned` with visible fallback warning to zero-shot BERT — `backend/app/services/nlp/matcher.py`, `backend/app/core/config.py`, verified by `test_finetuned_missing_checkpoint_logs_warning`
 
 ---
 

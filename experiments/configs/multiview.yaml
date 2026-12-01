@@ -1,0 +1,33 @@
+# Multiview Dual-Encoder Training Configuration (Simplified Ceovic et al., IEEE Access 2026)
+seed: 42
+backbone_name: "bert-base-uncased"
+max_length: 96
+out_dim: 768
+num_layers: 1
+nhead: 8
+dropout: 0.1
+
+# Contrastive & Multiview Loss Hyperparameters (Section IV-A2)
+temperature: 0.1
+lambda_align: 0.5
+hard_negatives_k: 2
+
+# Training Loop
+epochs: 20
+batch_size: 16
+lr: 0.0001
+backbone_lr: 0.00001
+weight_decay: 0.01
+use_llm_paraphrase: false
+
+# Quick Smoke-Test Overrides (--quick)
+quick:
+  epochs: 2
+  max_jds: 4
+  folds: 1
+
+# Output Paths
+checkpoint_dir: "models/multiview"
+checkpoint_filename: "multiview_best.pt"
+results_path: "results/multiview.json"
+ablation_path: "results/ablation.json"

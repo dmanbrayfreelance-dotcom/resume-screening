@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     WHISPER_MODEL_SIZE: str = "base"
     EMBEDDING_BACKEND: str = "minilm"
     EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
+    MULTIVIEW_CHECKPOINT_PATH: str = "./models/multiview/multiview_best.pt"
     SENTIMENT_MODEL_NAME: str = "nlptown/bert-base-multilingual-uncased-sentiment"
 
     @property

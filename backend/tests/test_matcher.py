@@ -205,3 +205,62 @@ def test_embedding_backend_selector_options(monkeypatch):
         assert eng.embedding_source == "hash_fallback"  # offline test mode
         vec = eng.embed_text("Python machine learning")
         assert vec.shape == (384,)
+
+
+def test_finetuned_missing_checkpoint_logs_warning(monkeypatch, caplog):
+    """EMBEDDING_BACKEND=finetuned must log warning and fall back when checkpoint missing."""
+    from backend.app.core.config import settings
+    from backend.app.services.nlp.matcher import SemanticEmbeddingEngine
+
+    monkeypatch.setattr(settings, "MULTIVIEW_CHECKPOINT_PATH", "./models/multiview/does_not_exist.pt")
+    with caplog.at_level("WARNING"):
+        eng = SemanticEmbeddingEngine(backend="finetuned")
+    assert eng.embedding_source == "hash_fallback"
+    assert any("checkpoint unavailable" in r.message.lower() for r in caplog.records)
+
+
+def test_multiview_augmenter_and_loss_backward_step():
+    """Verify offline paraphrase augmentation, aggregator forward, and InfoNCE+align backward step."""
+    import torch
+    from backend.app.services.nlp.multiview import (
+        ALL_FIELDS,
+        JD_FIELDS,
+        RESUME_FIELDS,
+        HierarchicalFieldAggregator,
+        extract_jd_fields,
+        extract_resume_fields,
+        multiview_contrastive_loss,
+        paraphrase_resume_fields,
+    )
+
+    res_txt = (
+        "SUMMARY\nSenior Python and PyTorch NLP Engineer.\n"
+        "TECHNICAL SKILLS\nPython, PyTorch, FastAPI, Kubernetes, Docker\n"
+        "WORK EXPERIENCE\nDesigned distributed microservices with FastAPI.\n"
+        "EDUCATION\nMS in Computer Science\n"
+    )
+    fields = extract_resume_fields(res_txt)
+    assert set(fields.keys()) == set(RESUME_FIELDS)
+    para = paraphrase_resume_fields(fields, seed=42, use_llm=False)
+    assert set(para.keys()) == set(RESUME_FIELDS)
+    assert any(para[k] != fields[k] for k in RESUME_FIELDS if fields[k])
+
+    with pytest.raises(RuntimeError):
+        paraphrase_resume_fields(fields, use_llm=True)
+
+    jd_fields = extract_jd_fields({"title": "NLP Engineer", "description": "Build BERT", "required_skills": ["Python"], "responsibilities": ["Train models"]})
+    assert set(jd_fields.keys()) == set(JD_FIELDS)
+
+    agg = HierarchicalFieldAggregator(hidden_dim=32, out_dim=32, num_layers=1, nhead=4, use_hierarchical=True)
+    jd_v = agg(torch.randn(4, 3, 32), torch.tensor([[4, 5, 6]] * 4), torch.ones(4, 3))
+    pos_v = agg(torch.randn(4, 4, 32), torch.tensor([[0, 1, 2, 3]] * 4), torch.ones(4, 4))
+    para_v = agg(torch.randn(4, 4, 32), torch.tensor([[0, 1, 2, 3]] * 4), torch.ones(4, 4))
+    neg_v = agg(torch.randn(8, 4, 32), torch.tensor([[0, 1, 2, 3]] * 8), torch.ones(8, 4)).view(4, 2, 32)
+
+    assert jd_v.shape == (4, 32)
+    assert torch.allclose(torch.norm(jd_v, dim=-1), torch.ones(4), atol=1e-4)
+
+    loss, info_nce, align = multiview_contrastive_loss(jd_v, pos_v, neg_v, para_v)
+    assert loss.item() > 0.0 and info_nce.item() > 0.0 and align.item() >= 0.0
+    loss.backward()
+    assert any(p.grad is not None for p in agg.parameters())
