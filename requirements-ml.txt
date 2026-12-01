@@ -1,0 +1,6 @@
+# Heavy ML / Deep Learning extras (>200 MB)
+# Separated so lightweight API-only deployments can omit these if using fallback mode.
+torch>=2.2.0
+transformers>=4.38.0
+sentence-transformers>=2.5.0
+gensim>=4.3.2

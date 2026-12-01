@@ -1,0 +1,103 @@
+# Project Completion Checklist — Resume Screening Major Project
+
+Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]`) only after direct verification, with evidence recorded inline.
+
+---
+
+## PHASE 0 — Setup & Checklist Creation
+- [x] Read audit reports (`audit-reports/01–09_*.md`; note `PROJECT_AUDIT_REPORT.md` not present in repo), both PDFs (`Automated_Resume_Screening_ABSTRACT.pdf`, `Automated_Resume_Screening_IEEE.pdf`), and codebase; summarize in 10 bullets — verified in Phase 0 summary output
+- [x] Create `PROJECT_CHECKLIST.md` containing every task from Phases 0–8 — `PROJECT_CHECKLIST.md`
+- [x] Repair single `requirements.txt` + `requirements-ml.txt` and remove duplicate `backend/requirements.txt` — `requirements.txt`, `requirements-ml.txt`, removed `backend/requirements.txt`; installed all wheel packages (`torch`, `transformers`, `sentence-transformers`, `PyPDF2`, `pdfminer.six`, `rank-bm25`, `pytesseract`, `pdf2image`, `pyyaml`) via `pip`; note `gensim` sdist requires MSVC 14.0+ on Python 3.14 Windows (works via wheels on Python 3.10–3.13 / Colab)
+- [x] Add NLTK data download step (`stopwords`, `punkt`, `wordnet`) to setup script — `scripts/setup_nltk.py` executed cleanly (`stopwords`, `punkt`, `punkt_tab`, `wordnet` downloaded)
+- [x] Make tests offline-safe: mock/stub encoder in tests and set `HF_HUB_OFFLINE=1` in test config — `backend/tests/conftest.py`, `pytest.ini`
+- [x] Run `pytest backend/tests` and record baseline pass/fail count and runtime — `python -m pytest backend/tests -v`: 27 passed / 0 failed in 4.80s (with ML deps installed)
+
+---
+
+## PHASE 1 — Fix Critical & High Bugs from the Audit
+- [ ] Embedding fallback visibility: log WARNING when sentence-transformers/transformers fails, return `embedding_source="hash_fallback"`, show UI badge ("Semantic model offline — lexical fallback"), production config uses real model
+- [ ] Cosine scaling: replace `(dot+1)/2` in `backend/app/services/nlp/matcher.py` with `max(0, cos)` clipped to [0, 1] and update affected tests
+- [ ] Weight-key mismatch: unify JD `scoring_weights` and `hybrid_scorer.DEFAULT_WEIGHTS` into one schema and add unit test proving weights sum to 1 over used components
+- [ ] Text-only candidates: drop sentiment/prosody/claim components when no video uploaded and renormalize remaining weights (no default 0.5 values); add unit test
+- [ ] Upload safety: enforce file size limits (10 MB resume, 100 MB video), validate extension/MIME type, return clean 400/413 errors
+- [ ] Basic protection: add configurable API key/admin token for DELETE/write routes via `.env`, remove placeholder Mongo credentials from `config.py`
+- [ ] Docstring fix: remove "TF-IDF" misnomer from hash fallback docstring
+- [ ] Verify all Phase 1 tests pass
+
+---
+
+## PHASE 2 — Abstract-Compliant Text Pipeline
+- [ ] PDF extraction: PyPDF2 primary, `pdfminer.six` fallback, PyMuPDF (`fitz`) last fallback
+- [ ] NLTK preprocessing actively used in matching/pipeline: URL/special-char removal, stopwords, lemmatization, preserving protected tech terms
+- [ ] OCR for scanned PDFs: if extracted text < 50 chars, run `pdf2image` + `pytesseract`; document Windows Tesseract setup; add test with scanned sample (skip if Tesseract missing)
+- [ ] `bert-base-uncased` encoder module (`backend/app/services/nlp/bert_encoder.py`): BERT tokenizer + mean pooling + L2 normalization (768-d), selectable via `EMBEDDING_BACKEND=bert|minilm|finetuned`
+- [ ] Pure-BERT ranking mode: endpoint/flag ranking candidates by `cosine(resume, JD)` alone in [0, 1] alongside hybrid enhanced mode
+- [ ] Document FastAPI vs Flask/Django choice in docs and abstract revision note (confirm preference with user)
+
+---
+
+## PHASE 3 — Dataset (500 resumes × 50 JDs, labelled)
+- [ ] Write `data/generate_dataset.py` for synthetic anonymized dataset: 50 JDs across ~8 tech roles, 500 resumes at relevance levels 2/1/0 (with paraphrased skills & keyword-stuffed negatives), TXT + sample PDF/DOCX, `data/labels.csv` (`jd_id, resume_id, relevance`)
+- [ ] Fixed random seed for full reproducibility (template-based by default; LLM only with user approval & key)
+- [ ] Split by JD with `GroupKFold (5 folds)` and save split file
+- [ ] Add leakage check script verifying no identical resume text across folds and no JD shared across train/test
+- [ ] Add `data/README.md` describing generation, label semantics, and synthetic limitations
+
+---
+
+## PHASE 4 — Baselines (Abstract requirement)
+- [ ] Create `experiments/metrics.py` with MAP, nDCG@10, P@1, P@3, P@5, Precision, Recall, F1, Accuracy (threshold tuned on train folds only), latency, and peak memory
+- [ ] Evaluate BM25 (`rank-bm25`) baseline on 5 folds
+- [ ] Evaluate TF-IDF + cosine (`scikit-learn`) baseline on 5 folds
+- [ ] Evaluate Word2Vec averaged embeddings + cosine (`gensim`) baseline on 5 folds
+- [ ] Evaluate Zero-shot `bert-base-uncased` mean-pooled + cosine on 5 folds
+- [ ] Evaluate Zero-shot MiniLM (`sentence-transformers`) on 5 folds
+- [ ] Save `results/baselines.json` and `results/baselines.csv` (mean ± std over folds)
+
+---
+
+## PHASE 5 — Reproduce the IEEE Base Paper (simplified)
+- [ ] Implement structured multi-field resume (summary, skills, experience, education) and JD fields (title+description, required skills, responsibilities) in `backend/app/services/nlp/multiview/`
+- [ ] Implement shared `bert-base-uncased` (or `distilbert` under `--quick`) dual encoder per field
+- [ ] Implement lightweight 1–2 layer Transformer hierarchical aggregator over field vectors + pooling
+- [ ] Implement learnable role-aware field-type embeddings
+- [ ] Implement contrastive InfoNCE loss with in-batch negatives
+- [ ] Implement hard-negative mining (BM25 / zero-shot top-ranked irrelevant resumes per JD)
+- [ ] Implement offline paraphrase augmentation (synonym/skill-alias substitution, sentence shuffling, optional back-translation; optional LLM flag disabled by default)
+- [ ] Implement multiview alignment loss (`InfoNCE + λ * alignment`)
+- [ ] Create `experiments/configs/multiview.yaml` and `experiments/train_multiview.py` (`--quick` and `--full`) plus `experiments/train_colab.ipynb`
+- [ ] Save checkpoint to git-ignored `models/multiview/` and document download/regeneration
+- [ ] Evaluate with 5-fold GroupKFold protocol and save `results/multiview.json`
+- [ ] Run ablation study (full; − alignment; − hard negatives; − hierarchical aggregation) and save `results/ablation.json`
+- [ ] Integrate fine-tuned model into backend as `EMBEDDING_BACKEND=finetuned` with visible fallback warning to zero-shot BERT
+
+---
+
+## PHASE 6 — Integrate Enhancements Cleanly
+- [ ] Expose two clear ranking modes in API & UI: "Base (Reproduced Paper Model)" and "Enhanced (Hybrid)"
+- [ ] Ensure skill-gap, fairness redaction, claim verification (opt-in with ethics note), prosody/sentiment (opt-in), and CSV/JSON export work end to end with new model
+- [ ] Run honest enhancement evaluations (fairness redaction MAP invariance; claim verifier on 20–30 labeled synthetic transcripts) and save `results/enhancements.json`
+- [ ] Write `experiments/benchmark_latency.py` measuring sec/resume per backend on CPU/GPU and save `results/latency.json`
+- [ ] Update frontend to show active embedding backend, 0–1 similarity score, rank, and a Results page dynamically loading `results/*.json` (no hard-coded numbers)
+
+---
+
+## PHASE 7 — Testing & Verification
+- [ ] Unit tests for parser (PyPDF2/pdfminer/OCR-skip), preprocessing, BERT encoder shape/norm, cosine range, weight schema, metrics vs hand-computed MAP/nDCG, and training loss step
+- [ ] API tests for upload → evaluate → leaderboard in both modes + error cases (bad file, oversize, missing JD)
+- [ ] `pytest` passes fully offline in under 2 minutes
+- [ ] `npm run build` in `frontend/` succeeds with zero TypeScript errors
+- [ ] Manual end-to-end walkthrough (5 resumes including 1 scanned) documented with screenshots in `docs/demo_walkthrough.md`
+- [ ] Re-run `experiments/` end to end with `--quick` from clean state and verify results regenerate
+
+---
+
+## PHASE 8 — Documentation & Submission Package
+- [ ] Update `README.md` with Windows setup, training/eval/run commands, architecture diagram, and results table from `results/`
+- [ ] Create `docs/RESULTS.md` with separate non-comparable column for published IEEE paper values
+- [ ] Create `docs/BASE_PAPER_REPRODUCTION.md` marking each paper component reproduced/simplified/omitted with justifications
+- [ ] Create `docs/ENHANCEMENTS.md` detailing each enhancement, code location, and measured evidence
+- [ ] Create `docs/ABSTRACT_REVISION.md` with measured F1/latency/dataset figures and FastAPI/MiniLM/BERT note
+- [ ] Create/update `audit-reports/PROJECT_AUDIT_REPORT.md` with "Resolution" column and file evidence
+- [ ] Create `docs/VIVA_NOTES.md` with 20 Q&As grounded in actual code and results
+- [ ] Final verification: every box in `PROJECT_CHECKLIST.md` ticked with evidence
