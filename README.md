@@ -118,6 +118,17 @@ npm install
 npm run build      # Runs the Vite production build
 ```
 
+### 4. Render Backend Deployment
+
+The repository pins Python `3.11.11` in `.python-version`, which keeps the ML dependency stack compatible with Render. Configure the web service with:
+
+```text
+Build Command: pip install -r backend/requirements.txt
+Start Command: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+```
+
+If Render defines `CORS_ORIGINS` as an environment variable, include `https://resume-screening-frontend-nine.vercel.app` in its JSON array.
+
 ---
 
 ## Training, Evaluation & Benchmarking Commands

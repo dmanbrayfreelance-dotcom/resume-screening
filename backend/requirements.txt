@@ -1,0 +1,4 @@
+# Compatibility entry point for hosts configured to install dependencies from
+# the backend directory. The root requirements file remains the single source
+# of truth for the application's dependency set.
+-r ../requirements.txt

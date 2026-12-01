@@ -22,7 +22,7 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
-        "https://frontend-seven-taupe-72.vercel.app",
+        "https://resume-screening-frontend-nine.vercel.app",
         "https://resume-screening-tvrt.onrender.com",
     ]
 
