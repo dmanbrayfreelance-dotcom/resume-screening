@@ -1,0 +1,16 @@
+CANDIDATE-0330
+candidate0330@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior Application Security Engineer with 6 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, FastAPI, REST APIs, CI/CD, Linux, OAuth2
+
+WORK EXPERIENCE
+Senior Application Security Engineer | Vertex Labs (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Perform threat modeling and code audits for document/video upload parsers
+
+EDUCATION
+Bachelor's in Cybersecurity or CS | Atlantic Polytechnic Institute, 2021

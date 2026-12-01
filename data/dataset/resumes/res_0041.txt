@@ -1,0 +1,21 @@
+CANDIDATE-0041
+candidate0041@anonymized.example | Remote
+
+SUMMARY
+Experienced MLOps & Foundation Model Deployer specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and reproducible containerized runtimes.
+
+TECHNICAL SKILLS
+MLOps, Docker, AWS, Prometheus, Python, Kubernetes, CI/CD
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Pythonic application development achieving 63% latency improvement.
+- Package Whisper, sentence-transformers, and BERT pipelines into containerized microservices
+- Collaborated on asynchronous REST microservices using FastAPI and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented Kubernetes cluster orchestration across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's Degree in Software Engineering or CS | Atlantic Polytechnic Institute, 2020

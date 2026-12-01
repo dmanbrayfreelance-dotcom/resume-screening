@@ -1,0 +1,16 @@
+CANDIDATE-0409
+candidate0409@anonymized.example | Remote
+
+SUMMARY
+Dedicated Native iOS & Video Capture Engineer (Swift) with 6 years specializing in SwiftUI mobile architecture.
+
+TECHNICAL SKILLS
+Swift, REST APIs, OAuth2, CI/CD, Computer Vision
+
+WORK EXPERIENCE
+Native iOS & Video Capture Engineer (Swift) | Summit Software (2021 - Present)
+- Executed domain projects centered on SwiftUI mobile architecture.
+- Optimize AVFoundation video/audio encoding for Whisper compatibility
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2020

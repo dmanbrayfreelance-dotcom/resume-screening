@@ -1,0 +1,16 @@
+CANDIDATE-0100
+candidate0100@anonymized.example | Remote
+
+SUMMARY
+Dedicated Principal Technical Product Manager (AI Platforms) with 4 years specializing in scalable high-availability systems.
+
+TECHNICAL SKILLS
+System Design, Agile, Scrum, REST APIs, Data Science
+
+WORK EXPERIENCE
+Principal Technical Product Manager (AI Platforms) | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on scalable high-availability systems.
+- Define functional requirements for cross-modal claim verification and skill-gap explainability
+
+EDUCATION
+Bachelor's or Master's in CS, Business, or Engineering | Midwest Technical University, 2018

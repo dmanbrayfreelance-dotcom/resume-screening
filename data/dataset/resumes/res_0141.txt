@@ -1,0 +1,21 @@
+CANDIDATE-0141
+candidate0141@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior DevOps & Infrastructure Engineer specialist with 7+ years delivering production solutions. Core focus includes Docker containerization and Kubernetes cluster orchestration.
+
+TECHNICAL SKILLS
+CI/CD, Python, AWS, Docker, FastAPI, Linux, Kubernetes
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated Docker containerization achieving 65% latency improvement.
+- Automate infrastructure provisioning using Terraform and GitHub Actions CI/CD
+- Collaborated on declarative Terraform cloud provisioning and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented continuous integration and automated delivery pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or IT | Metro Science College, 2020

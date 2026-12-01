@@ -1,0 +1,16 @@
+CANDIDATE-0259
+candidate0259@anonymized.example | Remote
+
+SUMMARY
+Dedicated Data Infrastructure Platform Architect with 6 years specializing in MongoDB aggregation and indexing.
+
+TECHNICAL SKILLS
+MongoDB, PostgreSQL, System Design, AWS, Python, Docker
+
+WORK EXPERIENCE
+Data Infrastructure Platform Architect | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on MongoDB aggregation and indexing.
+- Architect TLS-secured MongoDB Atlas clusters with automatic disaster recovery failover
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | Midwest Technical University, 2018

@@ -34,8 +34,9 @@ def test_semantic_matcher_and_skill_gap_explainability():
         jd_data=jd_data,
     )
 
-    # Check overall fit score
-    assert 60.0 <= result.overall_fit_score <= 100.0
+    # Check overall fit score (true clipped cosine with hash_fallback)
+    assert 0.0 < result.overall_fit_score <= 100.0
+    assert result.embedding_source == "hash_fallback"
     assert "skills" in result.section_scores
     assert "experience" in result.section_scores
     assert "education" in result.section_scores

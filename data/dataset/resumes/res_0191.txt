@@ -1,0 +1,21 @@
+CANDIDATE-0191
+candidate0191@anonymized.example | Remote
+
+SUMMARY
+Experienced Application Security Specialist & Pentester specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and FastAPI ASGI web endpoints.
+
+TECHNICAL SKILLS
+FastAPI, REST APIs, Python, React, Docker, Linux, JavaScript
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 56% latency improvement.
+- Perform rigorous penetration tests against FastAPI REST endpoints and React client assets
+- Collaborated on fault-tolerant distributed architecture design and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented POSIX kernel tuning and bash automation across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or InfoSec | Atlantic Polytechnic Institute, 2018

@@ -1,0 +1,21 @@
+CANDIDATE-0353
+candidate0353@anonymized.example | Remote
+
+SUMMARY
+Experienced Analytics & ETL Pipeline Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and structured relational querying and joins.
+
+TECHNICAL SKILLS
+ETL, Data Pipelines, PostgreSQL, Python, AWS, Docker, SQL
+
+WORK EXPERIENCE
+Senior Engineer | Beacon Security (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 63% latency improvement.
+- Author modular Python and SQL ETL jobs with automated schema checks
+- Collaborated on Apache Kafka event streaming and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented extract-transform-load ingestion jobs across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or Data Engineering | Pacific Institute of Engineering, 2018

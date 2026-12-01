@@ -1,0 +1,21 @@
+CANDIDATE-0362
+candidate0362@anonymized.example | Remote
+
+SUMMARY
+Experienced Quantitative Ranking & Experimentation Scientist specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and supervised and unsupervised predictive modeling.
+
+TECHNICAL SKILLS
+Pandas, Data Science, NumPy, Python, SQL, NLP, Machine Learning
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 37% latency improvement.
+- Implement GroupKFold cross-validation and Wilcoxon significance checks
+- Collaborated on classical ML pipelines using Scikit-Learn and automated deployment verification.
+
+Software Specialist | Vertex Labs (2019 - 2022)
+- Implemented quantitative analytics across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Ph.D. in Quantitative Field | Midwest Technical University, 2018

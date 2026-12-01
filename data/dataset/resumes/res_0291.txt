@@ -1,0 +1,21 @@
+CANDIDATE-0291
+candidate0291@anonymized.example | Remote
+
+SUMMARY
+Experienced Data Visualization Frontend Architect specialist with 5+ years delivering production solutions. Core focus includes modern React state-managed web UIs and static type-safe frontend engineering.
+
+TECHNICAL SKILLS
+TypeScript, Python, REST APIs, React, JavaScript, HTML5, CSS3
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 35% latency improvement.
+- Create responsive SVG and canvas charts for candidate skill-gap explainability
+- Collaborated on utility-first Tailwind styling and automated deployment verification.
+
+Software Specialist | Vertex Labs (2019 - 2022)
+- Implemented modern asynchronous JS modules across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2019

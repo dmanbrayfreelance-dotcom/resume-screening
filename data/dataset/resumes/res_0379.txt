@@ -1,0 +1,16 @@
+CANDIDATE-0379
+candidate0379@anonymized.example | Remote
+
+SUMMARY
+Dedicated Computer Vision Systems Engineer with 4 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, OpenCV, Computer Vision, PyTorch, C++
+
+WORK EXPERIENCE
+Computer Vision Systems Engineer | Vertex Labs (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Develop face tracking, movement stability, and eye-contact estimation routines
+
+EDUCATION
+Bachelor's in Computer Engineering / CS | Atlantic Polytechnic Institute, 2018

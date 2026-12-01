@@ -1,0 +1,21 @@
+CANDIDATE-0033
+candidate0033@anonymized.example | Remote
+
+SUMMARY
+Experienced Computer Vision Systems Engineer specialist with 7+ years delivering production solutions. Core focus includes Pythonic application development and computer vision image pipelines.
+
+TECHNICAL SKILLS
+Python, PyTorch, FFmpeg, MediaPipe, Computer Vision, OpenCV
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated Pythonic application development achieving 25% latency improvement.
+- Develop face tracking, movement stability, and eye-contact estimation routines
+- Collaborated on memory-safe low-latency native code and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented visual recognition and image processing across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Engineering / CS | Metro Science College, 2016

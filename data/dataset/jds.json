@@ -1,0 +1,1941 @@
+[
+  {
+    "job_id": "job-bench-001",
+    "title": "Senior AI / ML Research Engineer",
+    "department": "AI Research & Labs",
+    "location": "San Francisco, CA / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Master's or Ph.D. in Computer Science, AI, or equivalent",
+    "description": "Lead research and development of multimodal deep learning models, Whisper speech-to-text integration, and transformer architectures.",
+    "responsibilities": [
+      "Design and fine-tune multimodal LLMs and ASR speech processing pipelines",
+      "Optimize inference latency using TensorRT, ONNX Runtime, and quantization",
+      "Collaborate with product teams to evaluate candidate speech prosody and claim credibility"
+    ],
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "Whisper",
+      "Transformers",
+      "FastAPI",
+      "NLP"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Kubernetes",
+      "CUDA",
+      "TensorRT",
+      "Hugging Face"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-002",
+    "title": "Lead Multimodal Deep Learning Architect",
+    "department": "Core Intelligence",
+    "location": "New York, NY / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 6.0,
+    "education_level": "Master's Degree in Machine Learning or related field",
+    "description": "Architect high-throughput cross-modal neural networks fusing vision, audio acoustics, and text representations.",
+    "responsibilities": [
+      "Architect multimodal fusion representations bridging acoustic prosody and semantic text",
+      "Establish algorithmic fairness and debiasing benchmarks across screening runs",
+      "Mentor junior ML engineers and publish internal reproducible model architectures"
+    ],
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "Deep Learning",
+      "Computer Vision",
+      "NLP",
+      "System Design"
+    ],
+    "preferred_skills": [
+      "OpenCV",
+      "Whisper",
+      "C++",
+      "Triton Server",
+      "MLOps"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Backend & Distributed Systems"
+  },
+  {
+    "job_id": "job-bench-003",
+    "title": "NLP & Conversational AI Engineer",
+    "department": "Language Technologies",
+    "location": "Seattle, WA / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's or Master's in CS / Linguistics",
+    "description": "Develop domain-adapted BERT sentiment models and RAG knowledge retrieval for talent intelligence workflows.",
+    "responsibilities": [
+      "Fine-tune multilingual BERT models for sentiment polarity and vocal confidence analysis",
+      "Build semantic taxonomy matching algorithms mapping resume achievements to job competencies",
+      "Implement vector retrieval pipelines with Pinecone and FAISS"
+    ],
+    "required_skills": [
+      "Python",
+      "NLP",
+      "BERT",
+      "Transformers",
+      "FastAPI",
+      "Vector Embeddings"
+    ],
+    "preferred_skills": [
+      "LangChain",
+      "LlamaIndex",
+      "MongoDB",
+      "Scikit-Learn"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.15,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-004",
+    "title": "Computer Vision Systems Engineer",
+    "department": "Vision & Sensory AI",
+    "location": "Austin, TX / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.5,
+    "education_level": "Bachelor's in Computer Engineering / CS",
+    "description": "Build real-time video frame processing pipelines for non-verbal engagement and head-pose telemetry.",
+    "responsibilities": [
+      "Develop face tracking, movement stability, and eye-contact estimation routines",
+      "Deploy low-latency video chunking and frame sampling microservices",
+      "Benchmark vision metrics against demographic fairness standards"
+    ],
+    "required_skills": [
+      "Python",
+      "OpenCV",
+      "Computer Vision",
+      "PyTorch",
+      "C++"
+    ],
+    "preferred_skills": [
+      "FFmpeg",
+      "MediaPipe",
+      "CUDA",
+      "Docker",
+      "REST APIs"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.2,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-005",
+    "title": "MLOps & Foundation Model Deployer",
+    "department": "AI Platform Engineering",
+    "location": "Remote / San Francisco",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's Degree in Software Engineering or CS",
+    "description": "Construct scalable CI/CD pipelines, model monitoring, and automated retraining loops for screening AI.",
+    "responsibilities": [
+      "Package Whisper, sentence-transformers, and BERT pipelines into containerized microservices",
+      "Manage Prometheus/Grafana latency, memory, and model drift telemetry",
+      "Maintain high availability of inference APIs on AWS and Kubernetes"
+    ],
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "MLOps",
+      "CI/CD",
+      "FastAPI"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Prometheus",
+      "Terraform",
+      "GitLab CI",
+      "ONNX Runtime"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-006",
+    "title": "Senior Full-Stack AI Developer",
+    "department": "Talent Intelligence Studio",
+    "location": "Remote / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science or Equivalent",
+    "description": "Engineer interactive screening interfaces, candidate scorecards, and high-performance FastAPI backends.",
+    "responsibilities": [
+      "Build reactive React/TypeScript dashboards with Recharts data visualizers",
+      "Implement multipart file upload pipelines handling large MP4 video resumes and PDFs",
+      "Optimize MongoDB queries and client-side caching for instant candidate drawer loads"
+    ],
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "Tailwind CSS"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Node.js",
+      "REST APIs",
+      "Whisper",
+      "Vite"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.45,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-007",
+    "title": "Lead Backend Python / FastAPI Architect",
+    "department": "Platform Services",
+    "location": "Chicago, IL / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Bachelor's or Master's in Computer Science",
+    "description": "Architect asynchronous distributed backend services handling heavy NLP computation and database persistence.",
+    "responsibilities": [
+      "Design clean architecture async REST APIs with Pydantic v2 validation",
+      "Implement resilient MongoDB Atlas connection pooling with automatic local JSON fallback",
+      "Enforce strict algorithmic fairness and non-adverse action API compliance"
+    ],
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "PostgreSQL",
+      "Docker",
+      "System Design"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "RabbitMQ",
+      "Pytest",
+      "CI/CD",
+      "AWS"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Backend & Distributed Systems"
+  },
+  {
+    "job_id": "job-bench-008",
+    "title": "Frontend React / TypeScript UI Specialist",
+    "department": "Design & Frontend Engineering",
+    "location": "Remote / New York",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Design, CS, or Web Engineering",
+    "description": "Craft glassmorphic, accessible, and high-performance talent screening and rubric adjustment web applications.",
+    "responsibilities": [
+      "Develop smooth animations, sliders, and radar charts for multi-factor candidate ranking",
+      "Implement WCAG 2.1 accessibility and responsive mobile layouts with Tailwind CSS",
+      "Integrate dynamic client API state with optimistic UI updates and error boundaries"
+    ],
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+    "preferred_skills": [
+      "Vite",
+      "Next.js",
+      "Redux",
+      "REST APIs",
+      "GraphQL"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Full-Stack & Frontend"
+  },
+  {
+    "job_id": "job-bench-009",
+    "title": "Distributed Systems Core Engineer",
+    "department": "Infrastructure & Core Platform",
+    "location": "Boston, MA / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.5,
+    "education_level": "Bachelor's in CS / Distributed Systems",
+    "description": "Engineer low-latency worker queues, parallel multimodal batch scoring, and distributed event logs.",
+    "responsibilities": [
+      "Build message broker pipelines for asynchronous media processing and model batching",
+      "Optimize concurrency and memory overhead when loading dense embedding models",
+      "Ensure sub-second leaderboard re-ranking across thousands of candidate profiles"
+    ],
+    "required_skills": [
+      "Go",
+      "Python",
+      "Distributed Systems",
+      "Kafka",
+      "Docker",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "gRPC",
+      "Redis",
+      "PostgreSQL",
+      "C++"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.35,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Backend & Distributed Systems"
+  },
+  {
+    "job_id": "job-bench-010",
+    "title": "Mobile Application Engineer (React Native / iOS)",
+    "department": "Mobile Products",
+    "location": "Los Angeles, CA / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's Degree in Software Engineering",
+    "description": "Build cross-platform mobile video interview recording and candidate screening apps.",
+    "responsibilities": [
+      "Implement high-fidelity native camera and microphone capture for mobile video interviews",
+      "Integrate on-device audio compression and resilient chunked network uploads",
+      "Ensure smooth recruiter review workflows on iOS and Android devices"
+    ],
+    "required_skills": [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "REST APIs",
+      "HTML5"
+    ],
+    "preferred_skills": [
+      "Swift",
+      "Kotlin",
+      "Docker",
+      "FastAPI",
+      "Tailwind CSS"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Full-Stack & Frontend"
+  },
+  {
+    "job_id": "job-bench-011",
+    "title": "Principal Data Scientist",
+    "department": "Advanced Analytics",
+    "location": "Remote / Seattle",
+    "employment_type": "Full-time",
+    "experience_years_min": 6.0,
+    "education_level": "Ph.D. or Master's in Statistics, Data Science, or CS",
+    "description": "Formulate predictive hiring fit models, calibration drift metrics, and four-fifths adverse impact statistical audits.",
+    "responsibilities": [
+      "Audit candidate score spreads, variance distributions, and demographic proxy neutralizations",
+      "Develop explainable hybrid score synthesis balancing skill overlap and speaking confidence",
+      "Publish quarterly algorithmic fairness and statistical compliance audit reports"
+    ],
+    "required_skills": [
+      "Python",
+      "Data Science",
+      "Machine Learning",
+      "Pandas",
+      "NumPy",
+      "Scikit-Learn"
+    ],
+    "preferred_skills": [
+      "NLP",
+      "PyTorch",
+      "R",
+      "SQL",
+      "Deep Learning"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Data Science & Data Engineering"
+  },
+  {
+    "job_id": "job-bench-012",
+    "title": "Big Data & Real-Time Streaming Engineer",
+    "department": "Data Platform",
+    "location": "Atlanta, GA / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in CS / Information Systems",
+    "description": "Construct high-volume event ingestion pipelines processing resumes, transcripts, and telemetry data.",
+    "responsibilities": [
+      "Build ETL/ELT pipelines ingesting unstructured multimodal evaluation records into data lakes",
+      "Implement real-time analytics aggregation for candidate search indexing",
+      "Maintain database partitioning and query efficiency across millions of evaluations"
+    ],
+    "required_skills": [
+      "Python",
+      "SQL",
+      "ETL",
+      "Kafka",
+      "Data Pipelines",
+      "MongoDB"
+    ],
+    "preferred_skills": [
+      "PostgreSQL",
+      "Snowflake",
+      "BigQuery",
+      "Docker",
+      "AWS"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Data Science & Data Engineering"
+  },
+  {
+    "job_id": "job-bench-013",
+    "title": "Business Intelligence & Analytics Lead",
+    "department": "Talent Operations",
+    "location": "Denver, CO / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.5,
+    "education_level": "Bachelor's in Business Analytics, Statistics, or CS",
+    "description": "Create executive reporting dashboards visualizing candidate pipeline throughput, skill gap distributions, and recruiter decision times.",
+    "responsibilities": [
+      "Build automated CSV/JSON reporting feeds for HR leadership and enterprise ATS integrations",
+      "Analyze threshold sensitivity impact on candidate pool selection volumes",
+      "Partner with recruiting leads to optimize scoring rubric weights for key departments"
+    ],
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Data Pipelines",
+      "REST APIs",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "MongoDB",
+      "PostgreSQL",
+      "React",
+      "Docker"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.2,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Data Science & Data Engineering"
+  },
+  {
+    "job_id": "job-bench-014",
+    "title": "Data Infrastructure Platform Architect",
+    "department": "Enterprise Cloud Data",
+    "location": "Remote / San Jose, CA",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Bachelor's or Master's in Computer Engineering",
+    "description": "Design secure cloud storage, vector database indexes, and database encryption architectures.",
+    "responsibilities": [
+      "Architect TLS-secured MongoDB Atlas clusters with automatic disaster recovery failover",
+      "Design vector database indexing strategies (Pinecone, ChromaDB) for instant semantic candidate retrieval",
+      "Enforce GDPR and California privacy scrubbers on stored candidate PII"
+    ],
+    "required_skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "System Design",
+      "AWS",
+      "Python",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "Redis",
+      "Terraform",
+      "CI/CD",
+      "Vector Embeddings"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Data Science & Data Engineering"
+  },
+  {
+    "job_id": "job-bench-015",
+    "title": "Senior DevOps & Infrastructure Engineer",
+    "department": "Cloud Platform Operations",
+    "location": "Remote / Dallas, TX",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science or IT",
+    "description": "Deploy, scale, and maintain multi-cloud production clusters running multimodal screening microservices.",
+    "responsibilities": [
+      "Automate infrastructure provisioning using Terraform and GitHub Actions CI/CD",
+      "Maintain containerized deployments of FastAPI, Whisper workers, and React frontends on Render/AWS",
+      "Implement zero-downtime rolling updates and health check monitors"
+    ],
+    "required_skills": [
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "AWS",
+      "Linux",
+      "Terraform"
+    ],
+    "preferred_skills": [
+      "Python",
+      "FastAPI",
+      "Prometheus",
+      "Nginx",
+      "GitHub Actions"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.45,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Cloud, DevOps & SRE"
+  },
+  {
+    "job_id": "job-bench-016",
+    "title": "Site Reliability Engineer (SRE - Kubernetes)",
+    "department": "Platform Reliability",
+    "location": "Salt Lake City, UT / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.5,
+    "education_level": "Bachelor's in CS / Systems Administration",
+    "description": "Ensure 99.99% service availability, manage autoscaling for heavy GPU/CPU inference, and optimize latency.",
+    "responsibilities": [
+      "Configure Kubernetes horizontal pod autoscalers (HPA) responding to spikes in candidate video uploads",
+      "Establish Service Level Objectives (SLOs) and automated rollback triggers",
+      "Optimize container images to reduce build times and memory footprints"
+    ],
+    "required_skills": [
+      "Kubernetes",
+      "Docker",
+      "Linux",
+      "Prometheus",
+      "CI/CD",
+      "Python"
+    ],
+    "preferred_skills": [
+      "Grafana",
+      "AWS",
+      "GCP",
+      "Bash",
+      "Terraform"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Cloud, DevOps & SRE"
+  },
+  {
+    "job_id": "job-bench-017",
+    "title": "Cloud Solutions Architect (AWS / GCP Multi-Cloud)",
+    "department": "Enterprise Architecture",
+    "location": "Remote / Washington, D.C.",
+    "employment_type": "Full-time",
+    "experience_years_min": 6.0,
+    "education_level": "Bachelor's or Master's in Computer Engineering",
+    "description": "Design resilient multi-cloud architectures accommodating high-throughput enterprise hiring deployments.",
+    "responsibilities": [
+      "Architect hybrid cloud topologies connecting on-premise ATS with cloud AI screening microservices",
+      "Design cost-efficient serverless and spot instance architectures for batch resume parsing",
+      "Enforce security perimeters, IAM roles, and secret management across AWS and GCP"
+    ],
+    "required_skills": [
+      "AWS",
+      "GCP",
+      "System Design",
+      "Docker",
+      "Kubernetes",
+      "Terraform"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Microservices",
+      "CI/CD",
+      "Linux",
+      "PostgreSQL"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.35,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Cloud, DevOps & SRE"
+  },
+  {
+    "job_id": "job-bench-018",
+    "title": "Cloud Security & DevSecOps Engineer",
+    "department": "Information Security",
+    "location": "Remote / Boston, MA",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.5,
+    "education_level": "Bachelor's in Cybersecurity, CS, or IT Security",
+    "description": "Safeguard candidate media uploads, sanitize PII, and secure container images across build cycles.",
+    "responsibilities": [
+      "Integrate automated vulnerability scanning (SAST/DAST) into CI/CD deployment pipelines",
+      "Implement end-to-end encryption for candidate video interview storage and Whisper transcripts",
+      "Audit PII anonymization algorithms to ensure zero demographic data leakage"
+    ],
+    "required_skills": [
+      "CI/CD",
+      "Docker",
+      "Linux",
+      "AWS",
+      "Python",
+      "Kubernetes"
+    ],
+    "preferred_skills": [
+      "Terraform",
+      "PostgreSQL",
+      "MongoDB",
+      "REST APIs",
+      "GitHub Actions"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Cloud, DevOps & SRE"
+  },
+  {
+    "job_id": "job-bench-019",
+    "title": "Cyber Threat Intelligence & SOC Analyst",
+    "department": "Security Operations Center",
+    "location": "Phoenix, AZ / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 2.5,
+    "education_level": "Bachelor's in Cybersecurity or Information Assurance",
+    "description": "Monitor system endpoints, inspect unusual upload anomalies, and defend platform infrastructure.",
+    "responsibilities": [
+      "Investigate anomalous file submissions and prevent malicious script injection via resume uploads",
+      "Monitor authentication logs, rate limits, and cross-origin resource requests",
+      "Conduct quarterly incident response drills and penetration testing audits"
+    ],
+    "required_skills": [
+      "Linux",
+      "Python",
+      "REST APIs",
+      "SQL",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "AWS",
+      "Prometheus",
+      "CI/CD",
+      "FastAPI"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.15,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Cybersecurity & AppSec"
+  },
+  {
+    "job_id": "job-bench-020",
+    "title": "Application Security Specialist & Pentester",
+    "department": "Security Engineering",
+    "location": "San Diego, CA / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science or InfoSec",
+    "description": "Conduct deep application penetration testing, API vulnerability assessments, and secure code audits.",
+    "responsibilities": [
+      "Perform rigorous penetration tests against FastAPI REST endpoints and React client assets",
+      "Audit file parsing libraries (PyMuPDF, python-docx, moviepy) against buffer overflow exploits",
+      "Design secure API key authentication and role-based access controls for recruiter teams"
+    ],
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "Linux",
+      "REST APIs",
+      "Docker",
+      "System Design"
+    ],
+    "preferred_skills": [
+      "React",
+      "JavaScript",
+      "AWS",
+      "PostgreSQL",
+      "C++"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Cybersecurity & AppSec"
+  },
+  {
+    "job_id": "job-bench-021",
+    "title": "Principal Technical Product Manager (AI Platforms)",
+    "department": "Product Management",
+    "location": "Remote / San Francisco",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Bachelor's or Master's in CS, Business, or Engineering",
+    "description": "Define product strategy for talent intelligence studios, explainable AI scorecards, and recruiter workflows.",
+    "responsibilities": [
+      "Define functional requirements for cross-modal claim verification and skill-gap explainability",
+      "Gather feedback from talent acquisition leads to optimize hiring calibration metrics",
+      "Oversee roadmap execution across frontend, ML research, and backend engineering squads"
+    ],
+    "required_skills": [
+      "System Design",
+      "Agile",
+      "Scrum",
+      "REST APIs",
+      "Data Science"
+    ],
+    "preferred_skills": [
+      "Python",
+      "React",
+      "Machine Learning",
+      "FastAPI",
+      "MongoDB"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.3,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.2,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-022",
+    "title": "QA Automation Lead & SDET Engineer",
+    "department": "Quality Engineering",
+    "location": "Minneapolis, MN / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.5,
+    "education_level": "Bachelor's in Software Engineering / CS",
+    "description": "Develop automated end-to-end integration tests validating resume parsing, multimodal scoring, and API reliability.",
+    "responsibilities": [
+      "Design Pytest test suites covering edge cases in PDF/DOCX ingestion and Whisper transcription fallback",
+      "Build automated regression checks for leaderboard sorting and fairness calibration math",
+      "Establish continuous testing gates in GitHub Actions prior to staging deployments"
+    ],
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "Docker",
+      "CI/CD",
+      "REST APIs",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "React",
+      "TypeScript",
+      "MongoDB",
+      "PostgreSQL",
+      "PyTorch"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "QA Automation & Database Ops"
+  },
+  {
+    "job_id": "job-bench-023",
+    "title": "Database Administrator (MongoDB & PostgreSQL)",
+    "department": "Database Operations",
+    "location": "Columbus, OH / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Information Technology or CS",
+    "description": "Maintain enterprise database performance, index optimization, backup policies, and multi-region replication.",
+    "responsibilities": [
+      "Tune compound indexes on candidates and evaluation collections for sub-10ms query execution",
+      "Manage automated backup snapshots and point-in-time recovery on MongoDB Atlas and PostgreSQL",
+      "Design schema migration strategies accommodating evolving scoring models"
+    ],
+    "required_skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "SQL",
+      "Linux",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "AWS",
+      "Python",
+      "System Design",
+      "Terraform"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.45,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "Data Science & Data Engineering"
+  },
+  {
+    "job_id": "job-bench-024",
+    "title": "Generative AI Application Engineer",
+    "department": "Next-Gen AI Applications",
+    "location": "Remote / Seattle, WA",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Science or AI",
+    "description": "Construct autonomous interview question generators, resume claim cross-examiners, and RAG agents.",
+    "responsibilities": [
+      "Develop intelligent candidate interview probing agents using LangChain and transformer embeddings",
+      "Fine-tune prompt chains generating structured recruiter executive summaries",
+      "Implement guardrails preventing hallucinated skill matching or biased candidate ratings"
+    ],
+    "required_skills": [
+      "Python",
+      "Generative AI",
+      "NLP",
+      "FastAPI",
+      "Transformers",
+      "Prompt Engineering"
+    ],
+    "preferred_skills": [
+      "PyTorch",
+      "LangChain",
+      "Vector Embeddings",
+      "Docker",
+      "React"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "multimodal_presentation": 0.15,
+      "sentiment_engagement": 0.15,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-025",
+    "title": "Embedded Systems & Edge AI Engineer",
+    "department": "Edge Computing",
+    "location": "Portland, OR / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.5,
+    "education_level": "Bachelor's in Electrical Engineering or Computer Engineering",
+    "description": "Port speech and vision neural models to edge hardware with strict latency and memory constraints.",
+    "responsibilities": [
+      "Quantize Whisper and acoustic models for on-device integer inference via ONNX Runtime",
+      "Optimize memory usage and thermals on edge appliances running real-time speech evaluation",
+      "Develop C++/Python bindings for high-throughput sensor telemetry ingestion"
+    ],
+    "required_skills": [
+      "C++",
+      "Python",
+      "Linux",
+      "Deep Learning",
+      "Computer Vision"
+    ],
+    "preferred_skills": [
+      "CUDA",
+      "ONNX Runtime",
+      "PyTorch",
+      "Docker",
+      "FFmpeg"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.4,
+      "experience_match": 0.3,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.1,
+      "claim_credibility": 0.1
+    },
+    "status": "open",
+    "role_family": "AI / ML & NLP"
+  },
+  {
+    "job_id": "job-bench-026",
+    "role_family": "AI / ML & NLP",
+    "title": "Applied Speech & Audio ML Engineer",
+    "department": "Speech Intelligence",
+    "location": "Seattle, WA / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Master's or Bachelor's in Computer Science or Signal Processing",
+    "description": "Develop real-time automatic speech recognition, acoustic prosody analysis, and speaker embedding pipelines.",
+    "responsibilities": [
+      "Train and distill Whisper ASR pipelines for noisy interview audio",
+      "Extract vocal energy, pitch variance, and speaking cadence features",
+      "Deploy low-latency FastAPI inference endpoints in Docker"
+    ],
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "Whisper",
+      "FastAPI",
+      "NLP",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "Transformers",
+      "ONNX Runtime",
+      "Linux"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-027",
+    "role_family": "AI / ML & NLP",
+    "title": "Retrieval & Semantic Search Engineer",
+    "department": "Search & Ranking",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Science or AI",
+    "description": "Build neural information retrieval pipelines combining BM25 lexical signals with BERT bi-encoder embeddings.",
+    "responsibilities": [
+      "Fine-tune BERT dual-encoder models with hard-negative contrastive loss",
+      "Evaluate MAP, nDCG, and precision@k across multi-field candidate documents",
+      "Integrate vector retrieval microservices with MongoDB and FastAPI"
+    ],
+    "required_skills": [
+      "Python",
+      "BERT",
+      "Transformers",
+      "Vector Embeddings",
+      "NLP",
+      "PyTorch"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "MongoDB",
+      "Docker"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-028",
+    "role_family": "AI / ML & NLP",
+    "title": "LLM Evaluation & Alignment Engineer",
+    "department": "Responsible AI",
+    "location": "San Francisco, CA",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Master's in Machine Learning or Computer Science",
+    "description": "Design automated fairness audits, paraphrase robustness tests, and evaluation harnesses for foundation models.",
+    "responsibilities": [
+      "Audit demographic bias and score calibration drift in hiring models",
+      "Construct paraphrase augmentation benchmarks for semantic invariance",
+      "Collaborate on explainable AI scorecards and governance rules"
+    ],
+    "required_skills": [
+      "Python",
+      "Generative AI",
+      "Transformers",
+      "NLP",
+      "PyTorch",
+      "Prompt Engineering"
+    ],
+    "preferred_skills": [
+      "Scikit-Learn",
+      "FastAPI",
+      "GitHub Actions"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-029",
+    "role_family": "Full-Stack & Frontend",
+    "title": "Senior Full-Stack TypeScript & Node.js Engineer",
+    "department": "Product Engineering",
+    "location": "Austin, TX / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Software Engineering",
+    "description": "Deliver end-to-end SaaS recruitment dashboards using React, TypeScript, Node.js, and PostgreSQL.",
+    "responsibilities": [
+      "Architect reusable React component libraries with Tailwind CSS",
+      "Implement GraphQL and REST APIs backed by PostgreSQL and Redis",
+      "Optimize client bundle performance and accessibility compliance"
+    ],
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    "preferred_skills": [
+      "GraphQL",
+      "Redis",
+      "Docker"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-030",
+    "role_family": "Full-Stack & Frontend",
+    "title": "Data Visualization Frontend Architect",
+    "department": "Analytics UI",
+    "location": "Boston, MA",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Build interactive analytics workbenches, radar charts, and real-time dashboards in React and TypeScript.",
+    "responsibilities": [
+      "Create responsive SVG and canvas charts for candidate skill-gap explainability",
+      "Maintain strict TypeScript contracts with FastAPI backend endpoints",
+      "Ensure WCAG accessibility and cross-browser visual consistency"
+    ],
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS"
+    ],
+    "preferred_skills": [
+      "REST APIs",
+      "Python",
+      "Docker"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-031",
+    "role_family": "Full-Stack & Frontend",
+    "title": "Next.js Product Platform Engineer",
+    "department": "Growth Engineering",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Develop server-rendered web workflows with Next.js, TypeScript, and containerized Python APIs.",
+    "responsibilities": [
+      "Implement SSR/ISR pages in Next.js and React",
+      "Integrate OAuth2 authentication and role-based UI controls",
+      "Automate frontend regression testing in CI/CD"
+    ],
+    "required_skills": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "REST APIs",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS",
+      "Node.js",
+      "Docker"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-032",
+    "role_family": "Backend & Distributed Systems",
+    "title": "Senior Go & Kafka Microservices Engineer",
+    "department": "Core Messaging",
+    "location": "Chicago, IL / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Engineer high-throughput event-driven pipelines in Go, Kafka, and PostgreSQL with sub-10ms latency.",
+    "responsibilities": [
+      "Design idempotent Kafka consumers and dead-letter retry topologies",
+      "Optimize PostgreSQL partitioning and Redis caching tiers",
+      "Lead system design reviews for multi-region failover"
+    ],
+    "required_skills": [
+      "Go",
+      "Kafka",
+      "Distributed Systems",
+      "PostgreSQL",
+      "Docker",
+      "System Design"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Kubernetes",
+      "Linux"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-033",
+    "role_family": "Backend & Distributed Systems",
+    "title": "Async Python API & Workflow Engineer",
+    "department": "Backend Services",
+    "location": "New York, NY",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Build resilient asynchronous Python/FastAPI services orchestrating document parsing and scoring queues.",
+    "responsibilities": [
+      "Architect FastAPI endpoints with Pydantic validation and async Motor drivers",
+      "Implement Redis task queues and graceful fallback persistence",
+      "Maintain high test coverage with PyTest and CI/CD pipelines"
+    ],
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "Redis",
+      "Docker",
+      "REST APIs"
+    ],
+    "preferred_skills": [
+      "PostgreSQL",
+      "CI/CD",
+      "PyTest"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-034",
+    "role_family": "Backend & Distributed Systems",
+    "title": "API Platform & Identity Architect",
+    "department": "Core Infrastructure",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Bachelor's or Master's in Computer Science",
+    "description": "Design secure API gateways, OAuth2 authorization layers, and high-availability backend services.",
+    "responsibilities": [
+      "Standardize REST and GraphQL contracts across platform teams",
+      "Implement OAuth2/JWT token verification and rate limiting",
+      "Scale containerized API clusters on Kubernetes"
+    ],
+    "required_skills": [
+      "System Design",
+      "REST APIs",
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "OAuth2"
+    ],
+    "preferred_skills": [
+      "Go",
+      "GraphQL",
+      "PostgreSQL"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-035",
+    "role_family": "Data Science & Data Engineering",
+    "title": "Senior Machine Learning Analytics Scientist",
+    "department": "People Analytics",
+    "location": "Seattle, WA",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Master's in Data Science or Statistics",
+    "description": "Apply statistical modeling, calibration diagnostics, and ranking metrics to talent intelligence data.",
+    "responsibilities": [
+      "Design controlled A/B experiments and statistical significance tests",
+      "Build Scikit-Learn and Pandas feature pipelines for candidate scoring",
+      "Audit model threshold sensitivity and score dispersion"
+    ],
+    "required_skills": [
+      "Python",
+      "Data Science",
+      "Scikit-Learn",
+      "Pandas",
+      "NumPy",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Machine Learning",
+      "PyTorch",
+      "FastAPI"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-036",
+    "role_family": "Data Science & Data Engineering",
+    "title": "Analytics & ETL Pipeline Engineer",
+    "department": "Data Platform",
+    "location": "Denver, CO / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Science or Data Engineering",
+    "description": "Construct reliable batch and streaming ETL pipelines feeding warehouse and ML feature stores.",
+    "responsibilities": [
+      "Author modular Python and SQL ETL jobs with automated schema checks",
+      "Ingest Kafka event streams into PostgreSQL and cloud warehouses",
+      "Monitor pipeline SLAs and data lineage quality"
+    ],
+    "required_skills": [
+      "Python",
+      "SQL",
+      "ETL",
+      "Data Pipelines",
+      "PostgreSQL",
+      "Kafka"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Docker",
+      "Pandas"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-037",
+    "role_family": "Data Science & Data Engineering",
+    "title": "Quantitative Ranking & Experimentation Scientist",
+    "department": "Relevance Science",
+    "location": "San Jose, CA",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Master's or Ph.D. in Quantitative Field",
+    "description": "Develop ranking evaluation frameworks (MAP, nDCG) and calibration models for matching engines.",
+    "responsibilities": [
+      "Implement GroupKFold cross-validation and Wilcoxon significance checks",
+      "Analyze ranking bias and precision@k tradeoffs across cohorts",
+      "Partner with ML engineers to ship calibrated scoring models"
+    ],
+    "required_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science",
+      "NumPy",
+      "Pandas",
+      "Scikit-Learn"
+    ],
+    "preferred_skills": [
+      "SQL",
+      "NLP",
+      "PyTorch"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-038",
+    "role_family": "Cloud, DevOps & SRE",
+    "title": "Kubernetes & Terraform Platform Engineer",
+    "department": "Cloud Engineering",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Automate multi-region Kubernetes clusters and cloud networking via Terraform and GitHub Actions.",
+    "responsibilities": [
+      "Author reusable Terraform modules for AWS EKS and RDS",
+      "Build zero-downtime CI/CD pipelines with canary rollouts",
+      "Harden Linux container images and runtime security policies"
+    ],
+    "required_skills": [
+      "Kubernetes",
+      "Terraform",
+      "AWS",
+      "Docker",
+      "CI/CD",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Prometheus",
+      "Bash"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-039",
+    "role_family": "Cloud, DevOps & SRE",
+    "title": "Observability & Production SRE",
+    "department": "Site Reliability",
+    "location": "New York, NY / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Systems Engineering",
+    "description": "Own SLOs, Prometheus alerting, latency profiling, and automated incident remediation for ML APIs.",
+    "responsibilities": [
+      "Instrument FastAPI and GPU inference services with Prometheus metrics",
+      "Automate runbooks in Python and Bash for rapid fault recovery",
+      "Optimize Kubernetes autoscaling under burst workloads"
+    ],
+    "required_skills": [
+      "Linux",
+      "Prometheus",
+      "Kubernetes",
+      "Docker",
+      "Python",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "GCP",
+      "Bash"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-040",
+    "role_family": "Cloud, DevOps & SRE",
+    "title": "GCP Multi-Cluster Cloud Architect",
+    "department": "Enterprise Cloud",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 6.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Architect cost-efficient GCP and AWS hybrid cloud environments with automated IaC governance.",
+    "responsibilities": [
+      "Design resilient VPC networking and multi-cluster service meshes",
+      "Standardize Terraform state management and IAM least-privilege policies",
+      "Guide engineering teams on container portability and FinOps"
+    ],
+    "required_skills": [
+      "GCP",
+      "AWS",
+      "Terraform",
+      "Kubernetes",
+      "System Design",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "Linux",
+      "CI/CD",
+      "Python"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-041",
+    "role_family": "Cybersecurity & AppSec",
+    "title": "Senior Application Security Engineer",
+    "department": "Product Security",
+    "location": "San Francisco, CA",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Cybersecurity or CS",
+    "description": "Secure FastAPI microservices, file upload pipelines, and React clients against OWASP Top 10 threats.",
+    "responsibilities": [
+      "Perform threat modeling and code audits for document/video upload parsers",
+      "Enforce OAuth2, API key authentication, and strict MIME validation",
+      "Integrate automated SAST/DAST gates into CI/CD workflows"
+    ],
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "REST APIs",
+      "CI/CD",
+      "Linux",
+      "OAuth2"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Kubernetes",
+      "System Design"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-042",
+    "role_family": "Cybersecurity & AppSec",
+    "title": "Cloud Security & IAM Specialist",
+    "department": "Security Architecture",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Information Security",
+    "description": "Harden AWS/Kubernetes workloads, TLS configurations, and secrets management across cloud accounts.",
+    "responsibilities": [
+      "Automate cloud compliance checks using Python and Terraform",
+      "Audit container runtime isolation and network segmentation",
+      "Lead vulnerability triage and incident response playbooks"
+    ],
+    "required_skills": [
+      "AWS",
+      "Kubernetes",
+      "Docker",
+      "Linux",
+      "Terraform",
+      "Python"
+    ],
+    "preferred_skills": [
+      "CI/CD",
+      "Bash",
+      "OAuth2"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-043",
+    "role_family": "Cybersecurity & AppSec",
+    "title": "Privacy & AI Governance Security Analyst",
+    "department": "Trust & Privacy",
+    "location": "Washington, DC / Hybrid",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Cybersecurity or Data Privacy",
+    "description": "Audit PII redaction engines, demographic proxy scrubbing, and encrypted candidate data stores.",
+    "responsibilities": [
+      "Validate zero PII leakage in anonymized recruiter review views",
+      "Test MongoDB TLS enforcement and access-control boundaries",
+      "Maintain audit logs and regulatory compliance documentation"
+    ],
+    "required_skills": [
+      "Python",
+      "Linux",
+      "SQL",
+      "MongoDB",
+      "REST APIs",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "FastAPI",
+      "OAuth2"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-044",
+    "role_family": "QA Automation & Database Ops",
+    "title": "Principal SDET & API Test Architect",
+    "department": "Quality Engineering",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Build automated PyTest, Selenium, and CI/CD regression suites for ML-powered web platforms.",
+    "responsibilities": [
+      "Design offline-safe mock/stub harnesses for transformer and ASR endpoints",
+      "Automate end-to-end UI and REST API validation pipelines",
+      "Track flaky tests, latency regressions, and code coverage gates"
+    ],
+    "required_skills": [
+      "Python",
+      "PyTest",
+      "Selenium",
+      "REST APIs",
+      "CI/CD",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "TypeScript",
+      "Linux"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-045",
+    "role_family": "QA Automation & Database Ops",
+    "title": "Senior PostgreSQL & MongoDB Reliability DBA",
+    "department": "Data Reliability",
+    "location": "Austin, TX",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Manage high-availability MongoDB Atlas and PostgreSQL clusters, indexing strategies, and failover.",
+    "responsibilities": [
+      "Tune compound indexes and query execution plans for candidate search",
+      "Automate backup verification, TLS rotation, and schema migrations",
+      "Collaborate with backend teams on zero-downtime data modeling"
+    ],
+    "required_skills": [
+      "PostgreSQL",
+      "MongoDB",
+      "SQL",
+      "Linux",
+      "Docker",
+      "Python"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Terraform",
+      "Bash"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-046",
+    "role_family": "QA Automation & Database Ops",
+    "title": "ML Pipeline QA & Performance Engineer",
+    "department": "AI Quality",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Software Engineering",
+    "description": "Validate NLP extraction accuracy, deterministic fallbacks, and throughput SLAs under load.",
+    "responsibilities": [
+      "Build synthetic edge-case fixtures (PDF/DOCX/scanned OCR/video)",
+      "Benchmark CPU/GPU inference latency across embedding models",
+      "Enforce automated regression gates in GitHub Actions"
+    ],
+    "required_skills": [
+      "Python",
+      "PyTest",
+      "FastAPI",
+      "NLP",
+      "CI/CD",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "Scikit-Learn",
+      "Linux",
+      "REST APIs"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-047",
+    "role_family": "Mobile & Embedded Edge",
+    "title": "Senior Cross-Platform Mobile Engineer (Flutter)",
+    "department": "Mobile Experience",
+    "location": "San Diego, CA / Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Create responsive candidate interview recording and status tracking mobile apps using Flutter.",
+    "responsibilities": [
+      "Implement smooth camera/audio capture and chunked REST uploads",
+      "Maintain offline state synchronization and local caching",
+      "Collaborate with backend teams on low-latency API contracts"
+    ],
+    "required_skills": [
+      "Flutter",
+      "REST APIs",
+      "CI/CD",
+      "TypeScript",
+      "JavaScript"
+    ],
+    "preferred_skills": [
+      "Swift",
+      "Kotlin",
+      "Docker"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-048",
+    "role_family": "Mobile & Embedded Edge",
+    "title": "Native iOS & Video Capture Engineer (Swift)",
+    "department": "Mobile Video",
+    "location": "Los Angeles, CA",
+    "employment_type": "Full-time",
+    "experience_years_min": 4.0,
+    "education_level": "Bachelor's in Computer Science",
+    "description": "Build native iOS video interview recording, on-device speech preprocessing, and secure upload modules.",
+    "responsibilities": [
+      "Optimize AVFoundation video/audio encoding for Whisper compatibility",
+      "Implement OAuth2 keychain session security and background uploads",
+      "Profile memory and battery efficiency across iOS devices"
+    ],
+    "required_skills": [
+      "Swift",
+      "REST APIs",
+      "OAuth2",
+      "CI/CD",
+      "Computer Vision"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Flutter",
+      "C++"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-049",
+    "role_family": "Mobile & Embedded Edge",
+    "title": "Android & Edge Inference Engineer (Kotlin)",
+    "department": "Mobile AI",
+    "location": "Remote",
+    "employment_type": "Full-time",
+    "experience_years_min": 3.0,
+    "education_level": "Bachelor's in Computer Engineering",
+    "description": "Integrate on-device quantized neural models and real-time audio telemetry in Android Kotlin apps.",
+    "responsibilities": [
+      "Run quantized ONNX/PyTorch mobile models on Android edge devices",
+      "Stream real-time audio/video metadata to FastAPI backends",
+      "Write automated unit and instrumentation tests in CI/CD"
+    ],
+    "required_skills": [
+      "Kotlin",
+      "Android",
+      "REST APIs",
+      "Deep Learning",
+      "C++"
+    ],
+    "preferred_skills": [
+      "Python",
+      "PyTorch",
+      "CI/CD"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  },
+  {
+    "job_id": "job-bench-050",
+    "role_family": "Mobile & Embedded Edge",
+    "title": "Embedded C++ & Edge Computer Vision Architect",
+    "department": "Edge Systems",
+    "location": "Boston, MA",
+    "employment_type": "Full-time",
+    "experience_years_min": 5.0,
+    "education_level": "Master's or Bachelor's in ECE / CS",
+    "description": "Architect real-time embedded Linux computer vision pipelines in modern C++, OpenCV, and PyTorch.",
+    "responsibilities": [
+      "Optimize C++ multi-threaded frame capture and OpenCV preprocessing",
+      "Export and quantize PyTorch vision models for embedded accelerators",
+      "Maintain deterministic real-time Linux builds and hardware tests"
+    ],
+    "required_skills": [
+      "C++",
+      "Linux",
+      "OpenCV",
+      "Computer Vision",
+      "PyTorch",
+      "Python"
+    ],
+    "preferred_skills": [
+      "Deep Learning",
+      "Docker",
+      "System Design"
+    ],
+    "scoring_weights": {
+      "skill_match": 0.35,
+      "experience_match": 0.25,
+      "education_match": 0.05,
+      "semantic_fit": 0.1,
+      "multimodal_presentation": 0.1,
+      "sentiment_engagement": 0.05,
+      "claim_credibility": 0.1
+    },
+    "status": "open"
+  }
+]

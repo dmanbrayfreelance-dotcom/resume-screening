@@ -1,0 +1,21 @@
+CANDIDATE-0492
+candidate0492@anonymized.example | Remote
+
+SUMMARY
+Experienced Embedded C++ & Edge Computer Vision Architect specialist with 8+ years delivering production solutions. Core focus includes modern C++ systems programming and Linux systems administration and shell tooling.
+
+TECHNICAL SKILLS
+OpenCV, Docker, Deep Learning, Computer Vision, C++, Linux, PyTorch
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated modern C++ systems programming achieving 65% latency improvement.
+- Optimize C++ multi-threaded frame capture and OpenCV preprocessing
+- Collaborated on Pythonic application development and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented computer vision image pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Bachelor's in ECE / CS | Atlantic Polytechnic Institute, 2017

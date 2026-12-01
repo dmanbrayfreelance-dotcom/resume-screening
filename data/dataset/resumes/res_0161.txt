@@ -1,0 +1,21 @@
+CANDIDATE-0161
+candidate0161@anonymized.example | Remote
+
+SUMMARY
+Experienced Cloud Solutions Architect (AWS / GCP Multi-Cloud) specialist with 7+ years delivering production solutions. Core focus includes managed AWS compute and storage and Google Cloud Platform infrastructure.
+
+TECHNICAL SKILLS
+Python, System Design, Microservices, Kubernetes, Docker, GCP, AWS
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated managed AWS compute and storage achieving 65% latency improvement.
+- Architect hybrid cloud topologies connecting on-premise ATS with cloud AI screening microservices
+- Collaborated on declarative Terraform cloud provisioning and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented scalable high-availability systems across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | State University of Technology, 2020

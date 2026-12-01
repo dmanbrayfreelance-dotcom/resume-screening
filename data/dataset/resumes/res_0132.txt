@@ -1,0 +1,21 @@
+CANDIDATE-0132
+candidate0132@anonymized.example | Remote
+
+SUMMARY
+Experienced Data Infrastructure Platform Architect specialist with 7+ years delivering production solutions. Core focus includes NoSQL document modeling in MongoDB and relational schema design in PostgreSQL.
+
+TECHNICAL SKILLS
+MongoDB, PostgreSQL, Redis, Python, Kubernetes, AWS, System Design
+
+WORK EXPERIENCE
+Senior Engineer | Beacon Security (2022 - Present)
+- Designed and operated NoSQL document modeling in MongoDB achieving 57% latency improvement.
+- Architect TLS-secured MongoDB Atlas clusters with automatic disaster recovery failover
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented fault-tolerant distributed architecture design across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | Pacific Institute of Engineering, 2016

@@ -1,0 +1,21 @@
+CANDIDATE-0263
+candidate0263@anonymized.example | Remote
+
+SUMMARY
+Experienced Retrieval & Semantic Search Engineer specialist with 5+ years delivering production solutions. Core focus includes Pythonic application development and bidirectional encoder representations (BERT).
+
+TECHNICAL SKILLS
+MongoDB, Python, NLP, Transformers, Vector Embeddings, BERT, FastAPI
+
+WORK EXPERIENCE
+Senior Engineer | Beacon Security (2022 - Present)
+- Designed and operated Pythonic application development achieving 65% latency improvement.
+- Fine-tune BERT dual-encoder models with hard-negative contrastive loss
+- Collaborated on tensor-based deep learning in PyTorch and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented Hugging Face Transformer architectures across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or AI | Pacific Institute of Engineering, 2018

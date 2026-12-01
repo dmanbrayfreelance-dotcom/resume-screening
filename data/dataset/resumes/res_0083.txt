@@ -1,0 +1,21 @@
+CANDIDATE-0083
+candidate0083@anonymized.example | Remote
+
+SUMMARY
+Experienced Distributed Systems Core Engineer specialist with 5+ years delivering production solutions. Core focus includes low-latency Go backend services and Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Distributed Systems, gRPC, Go, Kubernetes, Kafka, Docker, Python
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated low-latency Go backend services achieving 45% latency improvement.
+- Build message broker pipelines for asynchronous media processing and model batching
+- Collaborated on POSIX kernel tuning and bash automation and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented consensus, sharding, and fault-tolerant nodes across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in CS / Distributed Systems | Midwest Technical University, 2021

@@ -1,0 +1,21 @@
+CANDIDATE-0203
+candidate0203@anonymized.example | Remote
+
+SUMMARY
+Experienced Principal Technical Product Manager (AI Platforms) specialist with 8+ years delivering production solutions. Core focus includes scalable high-availability systems and cross-functional Kanban delivery.
+
+TECHNICAL SKILLS
+REST APIs, Agile, System Design, React, Python, Scrum
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated scalable high-availability systems achieving 45% latency improvement.
+- Define functional requirements for cross-modal claim verification and skill-gap explainability
+- Collaborated on exploratory statistical modeling and hypothesis testing and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented sprint velocity planning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in CS, Business, or Engineering | Atlantic Polytechnic Institute, 2019

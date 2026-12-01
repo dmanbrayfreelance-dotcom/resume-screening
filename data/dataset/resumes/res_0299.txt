@@ -1,0 +1,16 @@
+CANDIDATE-0299
+candidate0299@anonymized.example | Remote
+
+SUMMARY
+Dedicated Application Security Specialist & Pentester with 3 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, FastAPI, Linux, REST APIs, Docker, System Design
+
+WORK EXPERIENCE
+Application Security Specialist & Pentester | Aether Systems (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Perform rigorous penetration tests against FastAPI REST endpoints and React client assets
+
+EDUCATION
+Bachelor's in Computer Science or InfoSec | Pacific Institute of Engineering, 2022

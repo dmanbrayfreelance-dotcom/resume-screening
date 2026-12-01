@@ -1,0 +1,16 @@
+CANDIDATE-0059
+candidate0059@anonymized.example | Remote
+
+SUMMARY
+Dedicated Lead Backend Python / FastAPI Architect with 4 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, FastAPI, MongoDB, PostgreSQL, Docker, System Design
+
+WORK EXPERIENCE
+Lead Backend Python / FastAPI Architect | Pulse Digital (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Design clean architecture async REST APIs with Pydantic v2 validation
+
+EDUCATION
+Bachelor's or Master's in Computer Science | State University of Technology, 2022

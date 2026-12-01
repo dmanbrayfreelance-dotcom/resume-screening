@@ -1,0 +1,16 @@
+CANDIDATE-0184
+candidate0184@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Cloud Security & IAM Specialist transitioning toward Cyber Threat Intelligence & SOC Analyst with 1 years of experience. Familiar with Pythonic application development and foundational tooling.
+
+TECHNICAL SKILLS
+Python, AWS, Kubernetes, Linux, Docker
+
+WORK EXPERIENCE
+Associate Engineer | Vertex Labs (2024 - Present)
+- Contributed to internal modules using Python 3 scripting and backend services.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2024

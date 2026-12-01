@@ -1,0 +1,16 @@
+CANDIDATE-0329
+candidate0329@anonymized.example | Remote
+
+SUMMARY
+Dedicated LLM Evaluation & Alignment Engineer with 4 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, Generative AI, Transformers, NLP, PyTorch, Prompt Engineering
+
+WORK EXPERIENCE
+LLM Evaluation & Alignment Engineer | NorthStar Cloud (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Audit demographic bias and score calibration drift in hiring models
+
+EDUCATION
+Master's in Machine Learning or Computer Science | Atlantic Polytechnic Institute, 2022

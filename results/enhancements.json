@@ -1,0 +1,307 @@
+{
+  "protocol": "Full enhancement evaluation",
+  "fairness_redaction": {
+    "dataset_size": 500,
+    "unique_jds": 50,
+    "backend": "bert_base_uncased",
+    "elapsed_sec": 607.91,
+    "before_redaction": {
+      "map": 0.9643,
+      "ndcg_10": 0.8993,
+      "p_at_1": 0.94,
+      "p_at_3": 0.9667,
+      "p_at_5": 0.964
+    },
+    "after_redaction": {
+      "map": 0.969,
+      "ndcg_10": 0.8853,
+      "p_at_1": 0.98,
+      "p_at_3": 0.98,
+      "p_at_5": 0.956
+    },
+    "abs_metric_deltas": {
+      "map": 0.004698,
+      "ndcg_10": 0.014021,
+      "p_at_1": 0.04,
+      "p_at_3": 0.013333,
+      "p_at_5": 0.008
+    },
+    "max_abs_delta": 0.04,
+    "mean_abs_similarity_shift": 0.009227,
+    "invariance_passed": true
+  },
+  "claim_verification": {
+    "sample_count": 25,
+    "positive_cases": 15,
+    "negative_cases": 10,
+    "true_positives": 14,
+    "false_positives": 0,
+    "true_negatives": 10,
+    "false_negatives": 1,
+    "precision": 1.0,
+    "recall": 0.9333,
+    "f1": 0.9655,
+    "accuracy": 0.96,
+    "mean_credibility_clean": 92.87,
+    "mean_credibility_flagged": 74.3,
+    "cases": [
+      {
+        "id": "claim_01",
+        "scenario": "clean_aligned_senior",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 94.4,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_02",
+        "scenario": "clean_aligned_ml",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 92.0,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_03",
+        "scenario": "clean_minor_tenure_rounding",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 90.8,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_04",
+        "scenario": "clean_verified_tech_lead",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 98.0,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_05",
+        "scenario": "clean_junior_honest",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 93.5,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_06",
+        "scenario": "clean_extra_verbal_skill_no_conflict",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 86.0,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_07",
+        "scenario": "clean_principal_verified",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 93.5,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_08",
+        "scenario": "clean_recent_focus_only",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 89.0,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_09",
+        "scenario": "clean_neutral_verb_phrase",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 93.5,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_10",
+        "scenario": "clean_no_year_mention_in_video",
+        "expected_flagged": false,
+        "predicted_flagged": false,
+        "correct": true,
+        "credibility_score": 98.0,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_11",
+        "scenario": "tenure_inflation_2_vs_7",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 72.0,
+        "discrepancies_detected": [
+          "experience_tenure"
+        ]
+      },
+      {
+        "id": "claim_12",
+        "scenario": "tenure_inflation_1_vs_5",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 69.0,
+        "discrepancies_detected": [
+          "experience_tenure"
+        ]
+      },
+      {
+        "id": "claim_13",
+        "scenario": "tenure_inflation_3_vs_8",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 72.0,
+        "discrepancies_detected": [
+          "experience_tenure"
+        ]
+      },
+      {
+        "id": "claim_14",
+        "scenario": "unbacked_cto_title",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 82.0,
+        "discrepancies_detected": [
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_15",
+        "scenario": "unbacked_principal_title",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 83.5,
+        "discrepancies_detected": [
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_16",
+        "scenario": "unbacked_director_title",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 88.0,
+        "discrepancies_detected": [
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_17",
+        "scenario": "unbacked_vp_title",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 69.0,
+        "discrepancies_detected": [
+          "role_seniority",
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_18",
+        "scenario": "unbacked_staff_title",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 79.0,
+        "discrepancies_detected": [
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_19",
+        "scenario": "dual_tenure_and_seniority",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 52.0,
+        "discrepancies_detected": [
+          "experience_tenure",
+          "role_seniority",
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_20",
+        "scenario": "tenure_inflation_4_vs_9",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 72.0,
+        "discrepancies_detected": [
+          "experience_tenure"
+        ]
+      },
+      {
+        "id": "claim_21",
+        "scenario": "unbacked_engineering_manager",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 79.0,
+        "discrepancies_detected": [
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_22",
+        "scenario": "tenure_inflation_0_5_vs_4",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 82.0,
+        "discrepancies_detected": [
+          "experience_tenure"
+        ]
+      },
+      {
+        "id": "claim_23",
+        "scenario": "unbacked_lead_from_junior",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 66.0,
+        "discrepancies_detected": [
+          "role_seniority",
+          "role_seniority"
+        ]
+      },
+      {
+        "id": "claim_24",
+        "scenario": "subtle_word_number_tenure_inflation",
+        "expected_flagged": true,
+        "predicted_flagged": false,
+        "correct": false,
+        "credibility_score": 80.0,
+        "discrepancies_detected": []
+      },
+      {
+        "id": "claim_25",
+        "scenario": "tenure_inflation_5_vs_10",
+        "expected_flagged": true,
+        "predicted_flagged": true,
+        "correct": true,
+        "credibility_score": 69.0,
+        "discrepancies_detected": [
+          "experience_tenure"
+        ]
+      }
+    ]
+  }
+}

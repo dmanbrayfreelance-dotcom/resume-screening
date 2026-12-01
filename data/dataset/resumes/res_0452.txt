@@ -1,0 +1,21 @@
+CANDIDATE-0452
+candidate0452@anonymized.example | Remote
+
+SUMMARY
+Experienced ML Pipeline QA & Performance Engineer specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and automated PyTest fixture and regression suites.
+
+TECHNICAL SKILLS
+CI/CD, FastAPI, Scikit-Learn, Python, PyTest, Linux, NLP
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated Pythonic application development achieving 34% latency improvement.
+- Build synthetic edge-case fixtures (PDF/DOCX/scanned OCR/video)
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented FastAPI ASGI web endpoints across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering | Atlantic Polytechnic Institute, 2020

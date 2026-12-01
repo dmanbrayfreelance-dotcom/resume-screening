@@ -32,10 +32,13 @@
     "React"
   ],
   "scoring_weights": {
-    "skill_match": 0.40,
+    "skill_match": 0.35,
     "experience_match": 0.25,
-    "multimodal_presentation": 0.20,
-    "sentiment_engagement": 0.15
+    "education_match": 0.05,
+    "semantic_fit": 0.10,
+    "multimodal_presentation": 0.10,
+    "sentiment_engagement": 0.05,
+    "claim_credibility": 0.10
   },
   "status": "open"
 }

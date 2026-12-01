@@ -1,0 +1,16 @@
+CANDIDATE-0416
+candidate0416@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Privacy & AI Governance Security Analyst transitioning toward Cloud Security & IAM Specialist with 2 years of experience. Familiar with analytical SQL window functions and foundational tooling.
+
+TECHNICAL SKILLS
+SQL, Docker, MongoDB, REST APIs, AWS, Kubernetes
+
+WORK EXPERIENCE
+Associate Engineer | Beacon Security (2024 - Present)
+- Contributed to internal modules using analytical SQL window functions.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2023

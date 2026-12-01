@@ -1,276 +1,199 @@
-# Multimodal Resume Intelligence & Screening Studio
+# Automated Resume-Screening and Candidate Ranking System Using BERT-based Contextual Embeddings
 
-An end-to-end recruitment intelligence platform combining textual resume parsing, OpenAI Whisper speech transcription, video sentiment and pacing analysis, cross-modal claim verification, section-weighted semantic matching, and algorithmic fairness auditing.
+*(Web Studio: **Multimodal Resume Intelligence & Screening Studio**)*
+
+An end-to-end final-year B.Tech major project combining a **reproducible simplified IEEE base-paper implementation** (*Čeović et al., IEEE Access, Vol. 14, pp. 106601–106614, 2026*) with full-stack recruitment intelligence enhancements: dual ranking modes (**Base Paper Cosine** vs **Enhanced Hybrid**), skill-gap analysis, PII/demographic-proxy fairness redaction, adjustable rubric weights, CSV/JSON export, and strictly opt-in video speech prosody, BERT sentiment, and cross-modal claim verification.
 
 ---
 
-## Architecture Overview
+## System Architecture
 
+```mermaid
+flowchart LR
+    UI["React 18 + Tailwind + Recharts Studio"] -->|"/api proxy / REST"| API["FastAPI Backend"]
+    subgraph Ingestion ["Document & Opt-In Media Ingestion"]
+        PDF["PyPDF2 -> pdfminer.six -> PyMuPDF -> Tesseract OCR"]
+        NLTK["NLTK Tokenizer & Lemmatizer (protected tech terms)"]
+        OPT["Opt-In Video (Whisper ASR + Prosody + Sentiment + Claim Verifier)"]
+    end
+    API --> Ingestion
+    subgraph Rankers ["Dual Ranking Engines"]
+        BASE["Base Mode: 0-1 Cosine Similarity (bert | minilm | finetuned Multiview)"]
+        HYB["Enhanced Hybrid Mode: Active-Weight Normalizer + Skill-Gap + Fairness Proxy Scrub"]
+    end
+    Ingestion --> Rankers
+    API -->|"Motor TLS / Timeout"| DB[("MongoDB Atlas or LocalJSON Fallback")]
+    EXP["experiments/*.py (5-Fold GroupKFold)"] -->|"results/*.json"| UI
 ```
-multimodal-resume-intelligence/
-├── README.md
+
+---
+
+## Repository Structure
+
+```text
+resume-screening/
+├── Automated_Resume_Screening_ABSTRACT.pdf
+├── Automated_Resume_Screening_IEEE.pdf
+├── PROJECT_CHECKLIST.md
+├── pytest.ini
+├── requirements.txt
+├── requirements-ml.txt
 ├── .env.example
-├── .gitignore
 ├── audit-reports/
-│   ├── 01_project_inventory.md
-│   ├── 02_abstract_requirement_matrix.md
-│   ├── 03_ieee_basepaper_comparison.md
-│   ├── 04_codebase_functional_audit.md
-│   ├── 05_experimental_results_comparison.md
-│   ├── 06_novelty_and_enhancements.md
-│   ├── 07_missing_features_and_gaps.md
-│   ├── 08_testing_and_reproducibility.md
-│   └── 09_final_audit_summary.md
-├── backend/
-│   ├── requirements.txt
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── core/
-│   │   │   ├── config.py
-│   │   │   └── database.py
-│   │   ├── models/
-│   │   │   ├── candidate.py
-│   │   │   └── job_profile.py
-│   │   ├── services/
-│   │   │   ├── ingestion/
-│   │   │   │   ├── resume_parser.py
-│   │   │   │   └── video_transcriber.py
-│   │   │   ├── nlp/
-│   │   │   │   ├── preprocessor.py
-│   │   │   │   ├── skill_extractor.py
-│   │   │   │   └── matcher.py
-│   │   │   ├── multimodal/
-│   │   │   │   ├── sentiment_analyzer.py
-│   │   │   │   ├── prosody_vision.py
-│   │   │   │   └── claim_verifier.py
-│   │   │   ├── ranking/
-│   │   │   │   ├── hybrid_scorer.py
-│   │   │   │   └── fairness_audit.py
-│   │   │   └── reporting/
-│   │   │       └── exporter.py
-│   │   └── api/routes/
-│   │       ├── health.py
-│   │       ├── jobs.py
-│   │       ├── candidates.py
-│   │       └── analytics.py
-│   └── tests/
-│       ├── test_config_and_db.py
-│       ├── test_ingestion_and_nlp.py
-│       ├── test_matching_and_multimodal.py
-│       ├── test_ranking_and_reporting.py
-│       ├── test_matcher.py
-│       ├── test_claim_verifier.py
-│       └── test_api.py
-├── frontend/
-│   ├── package.json
-│   ├── index.html
-│   ├── vite.config.ts
-│   ├── tailwind.config.js
-│   └── src/
-│       ├── api/
-│       │   └── client.ts
-│       ├── components/
-│       │   ├── Navbar.tsx
-│       │   ├── LeaderboardTable.tsx
-│       │   ├── UploadPanel.tsx
-│       │   ├── CandidateDrawer.tsx
-│       │   ├── SkillGapChart.tsx
-│       │   └── FairnessPanel.tsx
-│       └── pages/
-│           ├── DashboardPage.tsx
-│           └── JobRubricPage.tsx
-└── data/
-    ├── sample_resumes/
-    ├── sample_videos/
-    └── sample_jds/
+│   ├── PROJECT_AUDIT_REPORT.md        # Master consolidated audit + Resolution matrix
+│   └── 01..09_*.md                    # Detailed baseline audit modules
+├── backend/app/
+│   ├── main.py                        # FastAPI entry point
+│   ├── core/                          # config.py (.env), database.py (Atlas/JSON fallback), security.py
+│   ├── models/                        # candidate.py, job_profile.py (unified ScoringWeights)
+│   ├── api/routes/                    # health.py, jobs.py, candidates.py, analytics.py (/results, /export)
+│   └── services/
+│       ├── ingestion/                 # resume_parser.py (PyPDF2/pdfminer/OCR), video_transcriber.py
+│       ├── nlp/                       # preprocessor.py, skill_extractor.py, bert_encoder.py, matcher.py
+│       │   └── multiview/             # augmenter.py, model.py (MultiviewDualEncoder, Aggregator, InfoNCE)
+│       ├── multimodal/                # sentiment_analyzer.py, prosody_vision.py, claim_verifier.py
+│       ├── ranking/                   # hybrid_scorer.py, fairness_audit.py
+│       └── reporting/                 # exporter.py (mode-aware CSV / JSON export)
+├── backend/tests/                     # 7 offline test suites (44 passed, 1 OCR-binary skipped)
+├── data/
+│   ├── generate_dataset.py            # Reproducible seed-42 500-resume x 50-JD generator
+│   ├── check_leakage.py               # Verifies 0 JD overlap & 500 unique resume hashes
+│   ├── labels.csv                     # 500 relevance-labeled (jd_id, resume_id, relevance, fold) rows
+│   ├── dataset/                       # jds.json, resumes/*.txt, samples/*.{pdf,docx}
+│   ├── splits/group_kfold_5.json      # 5-fold GroupKFold split by jd_id
+│   └── README.md                      # Synthetic dataset methodology & limitations
+├── docs/
+│   ├── ABSTRACT_REVISION.md           # Revised submission abstract with measured numbers & FastAPI rationale
+│   ├── BASE_PAPER_REPRODUCTION.md     # Component matrix (Reproduced / Simplified / Omitted)
+│   ├── ENHANCEMENTS.md                # Full inventory of enhancements beyond IEEE base paper
+│   ├── RESULTS.md                     # Baselines, Multiview, Ablations, Fairness, Claim Verifier & Latency
+│   ├── VIVA_NOTES.md                  # 20 viva defense Q&As grounded in code & measured outputs
+│   ├── demo_walkthrough.md            # Live E2E walkthrough across 5 resumes (with 7 screenshots)
+│   └── OCR_WINDOWS_SETUP.md           # Windows Tesseract & Poppler setup for scanned PDFs
+├── experiments/
+│   ├── configs/multiview.yaml         # Hyperparameters & --quick / --full config
+│   ├── metrics.py                     # MAP, nDCG@10, P@k, train-only threshold F1/Acc
+│   ├── run_baselines.py               # BM25, TF-IDF, Word2Vec Skip-Gram, BERT, MiniLM
+│   ├── train_multiview.py             # Cached CPU or --finetune-backbone GPU + 4 ablations
+│   ├── eval_enhancements.py           # Fairness redaction invariance + 25 synthetic claim transcripts
+│   ├── benchmark_latency.py           # End-to-end sec/resume benchmark on CPU/GPU
+│   └── train_colab.ipynb              # Ready-to-run Google Colab T4 notebook
+├── frontend/                          # React 18 + Vite + Tailwind CSS + Recharts studio
+├── models/                            # Git-ignored checkpoints + models/README.md regeneration guide
+├── results/                           # baselines.{json,csv}, multiview.json, ablation.json, enhancements.json, latency.json
+└── scripts/setup_nltk.py              # Offline-friendly NLTK resource downloader
 ```
 
 ---
 
-## Core Capabilities
+## Windows Setup Guide
 
-### 1. Ingestion & NLP Preprocessing
-- **Multi-Format Resume Parsing**: Handles PDF (`pypdf` / `fitz`), DOCX (`python-docx`), and plaintext resumes. Segments text into structured sections (`summary`, `skills`, `experience_projects`, `education`).
-- **PII Redaction Engine**: Automatically extracts and strips personally identifiable attributes (`name`, `email`, `phone`, `location`) for demographic-neutral matching.
-- **ASR & Video Transcription**: Transcribes interview recordings (`MP4`, `WEBM`) via Whisper / `faster-whisper`, with deterministic fixture and synthetic fallback modes for offline environments.
-- **Protected Tech Taxonomy**: Recognizes specialized terms without token distortion (`C++`, `.NET`, `Node.js`, `Next.js`, `CI/CD`, `AI/ML`), extracting skills across 6 technical categories.
-
-### 2. Semantic Matching & Multimodal Telemetry
-- **Section-Weighted Dense Embeddings**: 384-dimensional dense embeddings (`all-MiniLM-L6-v2` with deterministic hash fallback) computing cosine similarities across skills, experience, and education.
-- **Skill-Gap Explainability**: Identifies matched skills, missing required skills, missing preferred skills, coverage percentage, and actionable learning recommendations.
-- **BERT Sentiment Analysis**: Powered by `nlptown/bert-base-multilingual-uncased-sentiment` (normalized to a 0.0–1.0 polarity scale) with an offline high-precision lexicon fallback.
-- **Acoustic & Vision Metrics**: Evaluates speaking pace (WPM), filler-word frequency, vocal energy variation, and visual face-tracking engagement with explicit telemetry source labels (`librosa_acoustic_measured`, `wave_pcm_measured`, `opencv_frame_measured`, or heuristic fallback).
-- **Cross-Modal Claim Verification**: Compares spoken claims in video transcripts against written resumes to verify credibility, detect tenure inflation, and flag unbacked executive seniority claims.
-
-### 3. Ranking, Governance & Reporting
-- **Transparent Hybrid Scoring**: Synthesizes 5 component scores into an explainable score card with recruiter executive summary, key strengths, and probing interview questions.
-- **Algorithmic Fairness Guardrails**: Strict compliance with AI recruitment regulations: all scores are **advisory-only** (auto-rejection strictly prohibited), PII is scrubbed in review views, and batch statistical drift is audited across threshold sensitivities (60%, 70%, 75%, 80%, 85%).
-- **Multi-Format Exports**: One-click download of candidate leaderboards, evaluation breakdowns, and fairness audit summaries as JSON and CSV payloads.
-
-### 4. Interactive Screening Studio Frontend
-- **React 18 + Vite + Tailwind CSS + Recharts**: Modern dark-mode recruiting studio.
-- **Screening Leaderboard**: Multi-column sorting, filtering by recommendation badge (`Strong Hire`, `Hire`, `Further Review`, `Hold / Revisit`), and search.
-- **Multi-Modal Candidate Drawer**: 5-tab deep drilldown (Scorecard, Skill Gap Radar & Bar, Speech & Video Telemetry, Claim Verifier, and Anonymized Fairness View).
-- **Rubric & Weight Editor**: Interactive sliders with live Recharts pie visualization and one-click candidate re-ranking.
-- **Ingest Dropzone**: Drag-and-drop resume documents with optional interview videos and live multi-stage progress tracking.
-
----
-
-## Quickstart Guide
-
-### 1. Prerequisites
-- Python 3.10+
-- Node.js 18+ (tested on Node.js 24)
-
-### 2. Backend Setup
-```bash
-cd backend
+### 1. Backend Environment
+```powershell
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux/macOS
-source venv/bin/activate
+.\venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
-```
+pip install -r requirements-ml.txt
 
-### 3. Environment Configuration
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
+# Download required NLTK resources (stopwords, punkt, punkt_tab, wordnet)
+python scripts/setup_nltk.py
 ```
-Key configuration parameters:
-- `MONGODB_URI`: MongoDB Atlas connection URI (`mongodb+srv://...`)
-- `ENABLE_LOCAL_FALLBACK_STORE`: Set to `true` (default) for zero-dependency local JSON storage if Atlas is offline.
-- `WHISPER_MODEL_SIZE`: Whisper model scale (`tiny`, `base`, `small`, `medium`).
-- `EMBEDDING_MODEL_NAME`: Dense embedding model (`all-MiniLM-L6-v2`).
-- `SENTIMENT_MODEL_NAME`: HuggingFace transformer model for sentiment classification.
+Optional scanned-PDF OCR support on Windows requires Tesseract & Poppler binaries — see [docs/OCR_WINDOWS_SETUP.md](docs/OCR_WINDOWS_SETUP.md). If omitted, digital PDF/DOCX/TXT extraction works normally and scanned image PDFs log a clean fallback warning.
 
-### 4. Running Backend
-```bash
-# From repository root
-python -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
+### 2. Configuration (`.env`)
+Copy `.env.example` to `.env` if you want custom credentials or backend overrides:
+```powershell
+Copy-Item .env.example .env
 ```
-- Interactive Swagger API Docs: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/api/v1/health`
+Key settings in `.env`:
+- `EMBEDDING_BACKEND`: `minilm` (default fast CPU neural), `bert` (`bert-base-uncased` 768-d), or `finetuned` (uses `models/multiview/multiview_best.pt`, falling back to `bert` with a logged warning if absent).
+- `MONGODB_URI`: Optional MongoDB Atlas URI (leave unset for zero-dependency offline JSON storage under `data/fallback_store/`).
+- `ADMIN_API_KEY`: Optional token guarding write & `DELETE` endpoints via `X-API-Key` or `Authorization: Bearer`.
 
-### 5. Running Frontend
-```bash
-cd frontend
+### 3. Frontend Setup
+```powershell
+Set-Location frontend
 npm install
-npm run dev
-```
-Open `http://localhost:5173` in your browser.
-
-To verify production bundle build:
-```bash
-cd frontend
-npm run build
+npm run build      # Runs the Vite production build
 ```
 
-### 6. Running Test Suite
-Execute the full pytest suite (27 unit & integration tests):
-```bash
-python -m pytest backend/tests/ -v
+### 4. Render Backend Deployment
+
+The repository pins Python `3.11.11` in `.python-version`, which keeps the deployed API compatible with Render. Configure the web service with:
+
+```text
+Build Command: pip install -r backend/requirements.txt
+Start Command: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+```
+
+If Render defines `CORS_ORIGINS` as an environment variable, include `https://resume-screening-frontend-nine.vercel.app` in its JSON array.
+
+The Render dependency profile intentionally excludes `requirements-ml.txt`: the 512 MB instance uses the API's deterministic hash-embedding, lexicon-sentiment, and fixture fallbacks. Install `requirements-ml.txt` locally when you need the optional Torch/Transformer-based experiments or models.
+
+---
+
+## Training, Evaluation & Benchmarking Commands
+
+Generate or verify the dataset (already pre-generated in `data/`):
+```powershell
+python data/generate_dataset.py
+python data/check_leakage.py
+```
+
+Run baselines, multiview training, enhancement checks, and latency benchmarks:
+```powershell
+# Use --quick for a fast subset smoke check, or --full for the complete 5-fold benchmark
+$env:HF_HUB_OFFLINE="1"
+python experiments/run_baselines.py --full
+python experiments/train_multiview.py --full
+python experiments/eval_enhancements.py --full
+python experiments/benchmark_latency.py --full
+```
+On Google Colab T4 GPU, open [experiments/train_colab.ipynb](experiments/train_colab.ipynb) to run `train_multiview.py --full --finetune-backbone`.
+
+---
+
+## Running the Web Application & Tests
+
+Start backend and frontend (two terminals from repository root):
+```powershell
+# Terminal 1 — FastAPI backend (port 8000)
+$env:HF_HUB_OFFLINE="1"; $env:EMBEDDING_BACKEND="finetuned"
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — React / Vite dev studio (port 5173, proxies /api -> 8000)
+Set-Location frontend; npm run dev -- --host 127.0.0.1 --port 5173
+```
+- Web Studio: `http://127.0.0.1:5173/` (see **Experiment Results** tab for live charts from `results/*.json`)
+- OpenAPI Swagger Docs: `http://127.0.0.1:8000/docs`
+
+Run the offline automated test suite (`44 passed, 1 skipped` in ~45s):
+```powershell
+python -m pytest backend/tests -v
 ```
 
 ---
 
-## Sample Data & Benchmark JDs
-- **25 Benchmark Job Descriptions**: Seeded automatically at startup across AI/ML, Software, Data Science, Cloud/DevOps, Cybersecurity, and Product/QA via `data/sample_jds/seed_25_jds.py` / `benchmark_25_jds.json`.
-- **Sample Resumes**: `data/sample_resumes/sarah_chen_ai_engineer.txt`, `data/sample_resumes/alex_rivera_fullstack.txt`
-- **Video Manifest**: `data/sample_videos/fixtures_manifest.json`
-- **Fixture Generator**:
-  ```bash
-  python data/sample_videos/generate_fixtures.py
-  ```
+## Measured Results Summary (`results/*.json`)
 
----
+Evaluated under **5-fold GroupKFold by `jd_id`** on our **500-resume × 50-JD** synthetic anonymized benchmark. The rightmost column lists the reference IEEE base paper figures **separately and strictly non-comparably** (different corpus, training budget, and curation).
 
-## Formal Project Audit & Compliance
+| Model | MAP (mean ± std) | nDCG@10 | P@1 | F1 (thr tuned) | Accuracy | CPU Latency (`s/res`) | IEEE Paper (published, different dataset — not directly comparable) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `bm25` | `0.9245 ± 0.0186` | `0.9888` | `1.0000` | `0.8224 ± 0.0358` | `0.7680` | `0.0108` | `0.365` MAP (Authors' IT); `0.787` (RJDB) |
+| `tfidf_cosine` | `0.8968 ± 0.0185` | `0.9845` | `1.0000` | `0.8452 ± 0.0106` | `0.7800` | `0.0167` | Not reported |
+| `word2vec_cosine` | `0.9902 ± 0.0082` | `0.9940` | `1.0000` | `0.8762 ± 0.0160` | `0.8300` | `0.1749` (fold eval) | Not reported |
+| `bert_base_uncased` | `0.9606 ± 0.0104` | `0.9776` | `0.9800` | `0.8546 ± 0.0436` | `0.8180` | `0.6801` | Not reported standalone |
+| `minilm_l6_v2` | `0.9808 ± 0.0076` | `0.9879` | `1.0000` | **`0.8743 ± 0.0213`** | **`0.8560`** | **`0.1013`** | Distilled CPU deployment choice |
+| **`multiview_full`** | **`0.9834 ± 0.0231`** | `0.9332` | **`1.0000`** | `0.8294 ± 0.0509` | `0.8260` | `0.7842` | **`0.852 ± 0.012` MAP / `0.922` nDCG@10** (IT); `0.892` MAP (RJDB) |
 
-An exhaustive end-to-end audit was conducted evaluating our implementation against the **approved project abstract** (*"Automated Resume-Screening and Candidate Ranking System Using BERT-based Contextual Embeddings"*) and the **reference IEEE base paper** (*Čeović et al., "Multiview Job–Resume Matching With Contrastive Learning and LLM-Based Paraphrase Augmentation", IEEE Access 2026*).
-
-### 1. Project Compliance Audit
-- **Total Abstract Requirements:** 22
-- **Fully Implemented:** 14 (63.6%)
-- **Partially Implemented:** 4 (18.2%)
-- **Implemented But Not Verified:** 1 (4.5%) (89.9% F1-score abstract claim requires standalone script)
-- **Not Implemented:** 2 (9.1%) (Bulk 500-resume dataset omitted from repo; OCR future enhancement)
-- **Not Applicable / Upgraded:** 1 (4.5%) (FastAPI modern ASGI framework deployed instead of Flask/Django)
-- **Core Functional Coverage:** **85.7%**
-
-### 2. IEEE Base Paper Comparison
-The reference IEEE base paper (Čeović et al., IEEE Access 2026) developed a dual-encoder transformer trained with contrastive InfoNCE loss, MSE paraphrase alignment, and hard-negative penalties on static text resumes.
-
-| Methodology Component | IEEE Base Paper | Our Project Implementation | Scientific Status |
-|---|---|---|---|
-| **Primary Domain** | Static text resume retrieval benchmark | Interactive multimodal recruitment screening studio | Extended System |
-| **Document Sections** | Summary, Skills, Experience, Education | Summary, Skills, Experience, Education | Exact Reproduction |
-| **Embedding Backbone** | Fine-tuned `bert-base-uncased` (768-d) | `sentence-transformers/all-MiniLM-L6-v2` (384-d) | Adapted for CPU Latency |
-| **Section Weighting** | Role-conditional static section weights | Dynamic recruiter-adjustable weights via UI/API | Extended Capability |
-| **Training Pipeline** | Contrastive training with hard negatives | Pre-trained zero-shot inference + hash fallback | Omitted Component |
-| **Input Modality** | Text-only (PDF resumes) | Multimodal: Resumes + Video/Audio Interviews | New Contribution |
-| **Cross-Modal Verification** | None | Cross-checks spoken claims vs resume text | New Contribution |
-| **Fairness & Governance** | Noted as future research in Section V | Demographic proxy masking & batch drift audit | New Contribution |
-
-### 3. Experimental Results & Comparability
-The IEEE base paper evaluates **ranking retrieval metrics** (Mean Average Precision and nDCG), whereas our approved abstract specifies a **binary screening classification F1-score**.
-
-| Metric | IEEE Base Paper (Čeović et al.) | Our Implementation | Better / Worse? | Fairly Comparable? |
-|---|---|---|---|---|
-| **MAP (Authors' IT Dataset)** | **0.852 ± 0.012** | Not Evaluated | N/A | **No** (Different task objective) |
-| **nDCG@10 (Authors' Dataset)** | **0.922 ± 0.008** | Not Evaluated | N/A | **No** (Different task objective) |
-| **MAP (Public RJDB Benchmark)** | **0.892 ± 0.009** | Not Evaluated | N/A | **No** (RJDB dataset not tested) |
-| **F1-Score (Screening Fit)** | Not Reported in Base Paper | **89.9%** (Abstract Claim) | N/A | **No** (Unverified in active repo) |
-| **Processing Latency** | ~0.45s (cached query ~0.05s) | **~0.28s** (full pipeline) | **Better** (-37.8% latency) | **Yes** (Operational latency) |
-
-> [!WARNING]
-> **Scientific Comparability Disclosure:** MAP and F1-score are mathematically non-equivalent. We do not claim higher ranking accuracy than Čeović et al. because our system evaluates candidate fitness using zero-shot multimodal inference rather than contrastive fine-tuning.
-
-### 4. Implemented Enhancements Beyond Base Paper
-1. **OpenAI Whisper Speech Transcription**: Ingests video and audio candidate interviews.
-2. **Cross-Modal Claim Verification**: Flags tenure inflation and unbacked executive titles between speech and resume.
-3. **Speech Prosody & Visual Engagement**: Quantifies speaking cadence (WPM), filler-word ratios, vocal energy, and facial attention.
-4. **Multilingual Transformer Sentiment Analysis**: BERT-driven candidate interview sentiment scoring.
-5. **Algorithmic Fairness Guardrails**: Demographic proxy scrubber (pronouns, older graduation years), advisory-only score enforcement.
-6. **Dual-Mode Resilient Storage**: MongoDB Atlas with automatic offline `LocalJSONDatabase` fallback.
-7. **Actionable Skill-Gap Coaching**: Recommends concrete portfolio projects to bridge missing skills.
-
-### 5. Research Novelty
-- **Defensible Research Contributions:**
-  1. *Cross-Modal Claim Credibility Verification:* Algorithmic reconciliation between audio transcripts and written resumes (`claim_verifier.py`).
-  2. *Algorithmic Bias Guardrails & Demographic Scrubbing:* Enforcing advisory-only status and masking proxy attributes (`fairness_audit.py`).
-- **Standard Engineering Improvements:**
-  - Modern FastAPI asynchronous backend, React 18 UI, and CSV/JSON export serializers.
-
-### 6. Missing Features and Known Limitations
-- The 500-resume evaluation dataset and benchmark script from the abstract are missing from the repo.
-- The contrastive fine-tuning training loop from Čeović et al. was omitted in favor of pre-trained embeddings.
-- Optical Character Recognition (OCR) for scanned image resumes is not implemented.
-- `generate_fixtures.py` must be executed to create media stubs prior to running pytest on clean checkouts.
-
-### 7. Testing and Validation Summary
-- **Pytest Suite:** 27 passed tests across 7 modules (100% pass rate in 4.79 seconds).
-- **Test Modules Covered:** API integration, claim verifier, config & database fallback, resume parser & NLP preprocessor, matcher & embeddings, multimodal prosody/sentiment, and ranking & fairness audits.
-
-### 8. Comprehensive Audit Reports
-All detailed audit reports are preserved in the [audit-reports/](file:///audit-reports/) directory:
-- [01_project_inventory.md](file:///audit-reports/01_project_inventory.md): Asset discovery, tech stack, and module inventory.
-- [02_abstract_requirement_matrix.md](file:///audit-reports/02_abstract_requirement_matrix.md): Granular traceability matrix against approved abstract.
-- [03_ieee_basepaper_comparison.md](file:///audit-reports/03_ieee_basepaper_comparison.md): Methodology comparison against Čeović et al. (IEEE Access 2026).
-- [04_codebase_functional_audit.md](file:///audit-reports/04_codebase_functional_audit.md): Complete functional audit of backend and frontend.
-- [05_experimental_results_comparison.md](file:///audit-reports/05_experimental_results_comparison.md): Numerical comparison, research validity rules, and metric warnings.
-- [06_novelty_and_enhancements.md](file:///audit-reports/06_novelty_and_enhancements.md): Enhancement classification and novelty level assessment.
-- [07_missing_features_and_gaps.md](file:///audit-reports/07_missing_features_and_gaps.md): Actionable gap matrix prioritized by P0–P3.
-- [08_testing_and_reproducibility.md](file:///audit-reports/08_testing_and_reproducibility.md): Reproducibility instructions and pytest execution logs.
-- [09_final_audit_summary.md](file:///audit-reports/09_final_audit_summary.md): Master summary answering the 12 audit questions and final verdict.
-
-### 9. Final Project Status & Readiness
-- **Abstract Compliance:** 85.7% (Core functional workflow complete; 500-resume dataset and OCR missing).
-- **Functional Correctness:** 100% (27/27 tests passed, 0 runtime errors).
-- **Experimental Validity:** Defensible on operational latency (<0.3s); unverified on 89.9% F1-score claim.
-- **Base-Paper Comparability:** Adapted & extended (textual matching adapted; multimodal and governance added).
-- **Novelty Evidence:** Supported by working code and unit tests (claim verifier and fairness auditor).
-- **Reproducibility:** High (fully functional with local zero-dependency fallback).
-- **Submission Readiness Verdict:** **READY WITH MINOR CORRECTIONS**
+### Key Documentation & Submission Package Links
+- **Complete Benchmark & Ablation Tables:** [docs/RESULTS.md](docs/RESULTS.md)
+- **IEEE Base Paper Reproduction Mapping:** [docs/BASE_PAPER_REPRODUCTION.md](docs/BASE_PAPER_REPRODUCTION.md)
+- **Enhancements & Verification Metrics:** [docs/ENHANCEMENTS.md](docs/ENHANCEMENTS.md)
+- **Revised Project Abstract:** [docs/ABSTRACT_REVISION.md](docs/ABSTRACT_REVISION.md)
+- **Live E2E Walkthrough & Screenshots:** [docs/demo_walkthrough.md](docs/demo_walkthrough.md)
+- **Viva Preparation (20 Q&As):** [docs/VIVA_NOTES.md](docs/VIVA_NOTES.md)
+- **Master Audit & Resolution Matrix:** [audit-reports/PROJECT_AUDIT_REPORT.md](audit-reports/PROJECT_AUDIT_REPORT.md)
+- **Complete Execution Checklist:** [PROJECT_CHECKLIST.md](PROJECT_CHECKLIST.md)

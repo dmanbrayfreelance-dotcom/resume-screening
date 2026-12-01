@@ -1,0 +1,16 @@
+CANDIDATE-0029
+candidate0029@anonymized.example | Remote
+
+SUMMARY
+Dedicated Next.js Product Platform Engineer with 3 years specializing in component-driven React interfaces.
+
+TECHNICAL SKILLS
+React, Next.js, TypeScript, JavaScript, REST APIs, CI/CD
+
+WORK EXPERIENCE
+Next.js Product Platform Engineer | HarborTech (2021 - Present)
+- Executed domain projects centered on component-driven React interfaces.
+- Implement SSR/ISR pages in Next.js and React
+
+EDUCATION
+Bachelor's in Computer Science | Midwest Technical University, 2020

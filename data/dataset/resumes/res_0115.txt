@@ -1,0 +1,16 @@
+CANDIDATE-0115
+candidate0115@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Business Intelligence & Analytics Lead transitioning toward Big Data & Real-Time Streaming Engineer with 2 years of experience. Familiar with RESTful HTTP service contracts and foundational tooling.
+
+TECHNICAL SKILLS
+REST APIs, ETL, Python, SQL, Pandas
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using JSON web API design and versioning.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2022

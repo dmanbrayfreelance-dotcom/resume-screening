@@ -1,0 +1,21 @@
+CANDIDATE-0211
+candidate0211@anonymized.example | Remote
+
+SUMMARY
+Experienced QA Automation Lead & SDET Engineer specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and asynchronous REST microservices using FastAPI.
+
+TECHNICAL SKILLS
+Docker, REST APIs, React, CI/CD, Python, FastAPI, TypeScript
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 44% latency improvement.
+- Design Pytest test suites covering edge cases in PDF/DOCX ingestion and Whisper transcription fallback
+- Collaborated on POSIX kernel tuning and bash automation and automated deployment verification.
+
+Software Specialist | Vertex Labs (2019 - 2022)
+- Implemented Docker containerization across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering / CS | State University of Technology, 2020

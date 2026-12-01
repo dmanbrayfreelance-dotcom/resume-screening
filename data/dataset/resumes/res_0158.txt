@@ -1,0 +1,19 @@
+CANDIDATE-0158
+candidate0158@anonymized.example | Onsite
+
+SUMMARY
+Digital Marketing & Social Media Campaign Specialist with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+SEO, Google Ads, Content Calendars, Copywriting, Email Newsletters
+
+WORK EXPERIENCE
+Digital Marketing & Social Media Campaign Specialist | Regional Services Group (2022 - 2024)
+- Managed paid social media campaigns and newsletter funnels across B2C consumer segments.
+- Coordinated influencer partnerships and tracked click-through conversion rates.
+
+EDUCATION
+Bachelor of Arts in Marketing and Communications | Pacific Institute of Engineering, 2019
+
+INTERESTS & SEARCH TAGS
+Interested in learning: Kubernetes, Docker, Linux, Prometheus, CI/CD, Python, Grafana, AWS, GCP, Bash, Terraform, Kubernetes, Docker, Linux.

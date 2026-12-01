@@ -1,0 +1,16 @@
+CANDIDATE-0289
+candidate0289@anonymized.example | Remote
+
+SUMMARY
+Dedicated Quantitative Ranking & Experimentation Scientist with 3 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, Machine Learning, Data Science, NumPy, Pandas, Scikit-Learn
+
+WORK EXPERIENCE
+Quantitative Ranking & Experimentation Scientist | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Implement GroupKFold cross-validation and Wilcoxon significance checks
+
+EDUCATION
+Master's or Ph.D. in Quantitative Field | Metro Science College, 2022

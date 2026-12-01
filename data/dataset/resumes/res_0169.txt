@@ -1,0 +1,16 @@
+CANDIDATE-0169
+candidate0169@anonymized.example | Remote
+
+SUMMARY
+Dedicated Data Visualization Frontend Architect with 4 years specializing in modern React state-managed web UIs.
+
+TECHNICAL SKILLS
+React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS
+
+WORK EXPERIENCE
+Data Visualization Frontend Architect | HarborTech (2021 - Present)
+- Executed domain projects centered on modern React state-managed web UIs.
+- Create responsive SVG and canvas charts for candidate skill-gap explainability
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2020

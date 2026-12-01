@@ -1,0 +1,16 @@
+CANDIDATE-0414
+candidate0414@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Application Security Specialist & Pentester transitioning toward Cloud Security & IAM Specialist with 2 years of experience. Familiar with asynchronous REST microservices using FastAPI and foundational tooling.
+
+TECHNICAL SKILLS
+FastAPI, System Design, Kubernetes, AWS, Docker, REST APIs
+
+WORK EXPERIENCE
+Associate Engineer | Beacon Security (2024 - Present)
+- Contributed to internal modules using asynchronous REST microservices using FastAPI.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2023

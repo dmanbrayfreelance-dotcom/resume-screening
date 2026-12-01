@@ -1,0 +1,16 @@
+CANDIDATE-0204
+candidate0204@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Generative AI Application Engineer transitioning toward Principal Technical Product Manager (AI Platforms) with 3 years of experience. Familiar with instruction-tuned synthesis workflows and foundational tooling.
+
+TECHNICAL SKILLS
+Generative AI, System Design, Agile, Python, NLP
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using instruction-tuned synthesis workflows.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2023

@@ -1,0 +1,16 @@
+CANDIDATE-0235
+candidate0235@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Principal Technical Product Manager (AI Platforms) transitioning toward Generative AI Application Engineer with 1 years of experience. Familiar with fault-tolerant distributed architecture design and foundational tooling.
+
+TECHNICAL SKILLS
+System Design, Scrum, Agile, Generative AI, Python, NLP
+
+WORK EXPERIENCE
+Associate Engineer | HarborTech (2024 - Present)
+- Contributed to internal modules using scalable high-availability systems.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2022

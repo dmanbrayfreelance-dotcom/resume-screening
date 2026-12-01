@@ -1,0 +1,16 @@
+CANDIDATE-0154
+candidate0154@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Kubernetes & Terraform Platform Engineer transitioning toward Site Reliability Engineer (SRE - Kubernetes) with 2 years of experience. Familiar with Docker containerization and foundational tooling.
+
+TECHNICAL SKILLS
+Docker, Terraform, AWS, Kubernetes, Linux
+
+WORK EXPERIENCE
+Associate Engineer | Lumen Analytics (2024 - Present)
+- Contributed to internal modules using reproducible containerized runtimes.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2024

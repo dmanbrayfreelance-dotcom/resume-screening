@@ -1,0 +1,21 @@
+CANDIDATE-0352
+candidate0352@anonymized.example | Remote
+
+SUMMARY
+Experienced Analytics & ETL Pipeline Engineer specialist with 6+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and structured relational querying and joins.
+
+TECHNICAL SKILLS
+Python, SQL, ETL, AWS, PostgreSQL, Data Pipelines, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 44% latency improvement.
+- Author modular Python and SQL ETL jobs with automated schema checks
+- Collaborated on Apache Kafka event streaming and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented batch and streaming data transformation across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or Data Engineering | Atlantic Polytechnic Institute, 2016

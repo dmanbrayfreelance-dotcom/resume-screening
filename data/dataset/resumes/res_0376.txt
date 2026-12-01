@@ -1,0 +1,16 @@
+CANDIDATE-0376
+candidate0376@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Site Reliability Engineer (SRE - Kubernetes) transitioning toward Kubernetes & Terraform Platform Engineer with 2 years of experience. Familiar with Kubernetes cluster orchestration and foundational tooling.
+
+TECHNICAL SKILLS
+Kubernetes, AWS, Prometheus, Python, Terraform
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using scalable K8s pod scheduling.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Atlantic Polytechnic Institute, 2022

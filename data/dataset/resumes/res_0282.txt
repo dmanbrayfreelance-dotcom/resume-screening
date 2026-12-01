@@ -1,0 +1,21 @@
+CANDIDATE-0282
+candidate0282@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Full-Stack TypeScript & Node.js Engineer specialist with 5+ years delivering production solutions. Core focus includes modern React state-managed web UIs and static type-safe frontend engineering.
+
+TECHNICAL SKILLS
+Node.js, GraphQL, Redis, TypeScript, PostgreSQL, React, Tailwind CSS
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 53% latency improvement.
+- Architect reusable React component libraries with Tailwind CSS
+- Collaborated on JSON web API design and versioning and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented event-driven Node.js server runtimes across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering | State University of Technology, 2018

@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1149 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+(CANDIDATE-0001) Tj
+T* (candidate0001@anonymized.example | Remote) Tj
+T* (SUMMARY) Tj
+T* (Experienced Senior AI / ML Research Engineer specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and PyTorch neural network training.) Tj
+T* (TECHNICAL SKILLS) Tj
+T* (Transformers, PyTorch, Whisper, Kubernetes, FastAPI, Python, Docker) Tj
+T* (WORK EXPERIENCE) Tj
+T* (Senior Engineer | Vertex Labs \(2022 - Present\)) Tj
+T* (- Designed and operated Python 3 scripting and backend services achieving 38% latency improvement.) Tj
+T* (- Design and fine-tune multimodal LLMs and ASR speech processing pipelines) Tj
+T* (- Collaborated on natural language processing and text mining and automated deployment verification.) Tj
+T* (Software Specialist | Aether Systems \(2019 - 2022\)) Tj
+T* (- Implemented Whisper ASR audio transcription across production workloads.) Tj
+T* (- Built measurable engineering telemetry and automated test suites.) Tj
+T* (EDUCATION) Tj
+T* (Master's or Ph.D. in Computer Science, AI, or equivalent | State University of Technology, 2017) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001441 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1511
+%%EOF

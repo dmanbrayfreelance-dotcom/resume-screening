@@ -1,0 +1,21 @@
+CANDIDATE-0491
+candidate0491@anonymized.example | Remote
+
+SUMMARY
+Experienced Embedded C++ & Edge Computer Vision Architect specialist with 7+ years delivering production solutions. Core focus includes memory-safe low-latency native code and POSIX kernel tuning and bash automation.
+
+TECHNICAL SKILLS
+Docker, PyTorch, Computer Vision, C++, OpenCV, Linux, Deep Learning
+
+WORK EXPERIENCE
+Senior Engineer | Beacon Security (2022 - Present)
+- Designed and operated memory-safe low-latency native code achieving 29% latency improvement.
+- Optimize C++ multi-threaded frame capture and OpenCV preprocessing
+- Collaborated on Python 3 scripting and backend services and automated deployment verification.
+
+Software Specialist | Aether Systems (2019 - 2022)
+- Implemented real-time frame processing with OpenCV across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Bachelor's in ECE / CS | State University of Technology, 2019

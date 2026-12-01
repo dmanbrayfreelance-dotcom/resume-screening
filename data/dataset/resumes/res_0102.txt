@@ -1,0 +1,21 @@
+CANDIDATE-0102
+candidate0102@anonymized.example | Remote
+
+SUMMARY
+Experienced Principal Data Scientist specialist with 9+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and quantitative analytics.
+
+TECHNICAL SKILLS
+Python, Data Science, NLP, Pandas, PyTorch, NumPy, Machine Learning
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 49% latency improvement.
+- Audit candidate score spreads, variance distributions, and demographic proxy neutralizations
+- Collaborated on cross-validated regression and trees and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented statistical learning algorithms across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Ph.D. or Master's in Statistics, Data Science, or CS | Pacific Institute of Engineering, 2019

@@ -1,0 +1,16 @@
+CANDIDATE-0134
+candidate0134@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Business Intelligence & Analytics Lead transitioning toward Data Infrastructure Platform Architect with 3 years of experience. Familiar with automated data movement pipelines and foundational tooling.
+
+TECHNICAL SKILLS
+Data Pipelines, PostgreSQL, System Design, SQL, REST APIs, MongoDB
+
+WORK EXPERIENCE
+Associate Engineer | NorthStar Cloud (2024 - Present)
+- Contributed to internal modules using fault-tolerant workflow orchestration and DAGs.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2023

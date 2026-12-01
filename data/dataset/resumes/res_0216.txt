@@ -1,0 +1,16 @@
+CANDIDATE-0216
+candidate0216@anonymized.example | Hybrid
+
+SUMMARY
+Early-career ML Pipeline QA & Performance Engineer transitioning toward QA Automation Lead & SDET Engineer with 2 years of experience. Familiar with unit and integration test harnesses and foundational tooling.
+
+TECHNICAL SKILLS
+PyTest, NLP, FastAPI, Docker, Python
+
+WORK EXPERIENCE
+Associate Engineer | Cobalt Data (2024 - Present)
+- Contributed to internal modules using automated PyTest fixture and regression suites.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2024

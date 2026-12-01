@@ -1,0 +1,21 @@
+CANDIDATE-0462
+candidate0462@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Cross-Platform Mobile Engineer (Flutter) specialist with 5+ years delivering production solutions. Core focus includes Dart reactive mobile interfaces and RESTful HTTP service contracts.
+
+TECHNICAL SKILLS
+Kotlin, Swift, CI/CD, TypeScript, REST APIs, Flutter
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Dart reactive mobile interfaces achieving 39% latency improvement.
+- Implement smooth camera/audio capture and chunked REST uploads
+- Collaborated on ES6+ browser and server JavaScript and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented continuous integration and automated delivery pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Midwest Technical University, 2018

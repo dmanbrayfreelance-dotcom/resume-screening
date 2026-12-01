@@ -1,0 +1,21 @@
+CANDIDATE-0392
+candidate0392@anonymized.example | Remote
+
+SUMMARY
+Experienced GCP Multi-Cluster Cloud Architect specialist with 9+ years delivering production solutions. Core focus includes Google Cloud Platform infrastructure and managed AWS compute and storage.
+
+TECHNICAL SKILLS
+Terraform, CI/CD, System Design, AWS, Linux, GCP, Kubernetes
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Google Cloud Platform infrastructure achieving 32% latency improvement.
+- Design resilient VPC networking and multi-cluster service meshes
+- Collaborated on reproducible containerized runtimes and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented declarative Terraform cloud provisioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2016

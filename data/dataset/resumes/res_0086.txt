@@ -1,0 +1,16 @@
+CANDIDATE-0086
+candidate0086@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Lead Backend Python / FastAPI Architect transitioning toward Distributed Systems Core Engineer with 2 years of experience. Familiar with low-latency Go backend services and foundational tooling.
+
+TECHNICAL SKILLS
+Go, Python, PostgreSQL, FastAPI, Distributed Systems, MongoDB
+
+WORK EXPERIENCE
+Associate Engineer | Vertex Labs (2024 - Present)
+- Contributed to internal modules using concurrent Golang microservices.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2023

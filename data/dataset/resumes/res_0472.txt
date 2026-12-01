@@ -1,0 +1,21 @@
+CANDIDATE-0472
+candidate0472@anonymized.example | Remote
+
+SUMMARY
+Experienced Native iOS & Video Capture Engineer (Swift) specialist with 6+ years delivering production solutions. Core focus includes SwiftUI mobile architecture and RESTful HTTP service contracts.
+
+TECHNICAL SKILLS
+REST APIs, Python, Flutter, OAuth2, CI/CD, Swift
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated SwiftUI mobile architecture achieving 38% latency improvement.
+- Optimize AVFoundation video/audio encoding for Whisper compatibility
+- Collaborated on convolutional perception models and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented token-based API authorization across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Midwest Technical University, 2020

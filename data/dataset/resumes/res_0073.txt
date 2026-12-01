@@ -1,0 +1,21 @@
+CANDIDATE-0073
+candidate0073@anonymized.example | Remote
+
+SUMMARY
+Experienced Frontend React / TypeScript UI Specialist specialist with 6+ years delivering production solutions. Core focus includes component-driven React interfaces and static type-safe frontend engineering.
+
+TECHNICAL SKILLS
+CSS3, Vite, React, TypeScript, Tailwind CSS, Next.js, HTML5
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated component-driven React interfaces achieving 50% latency improvement.
+- Develop smooth animations, sliders, and radar charts for multi-factor candidate ranking
+- Collaborated on modern asynchronous JS modules and automated deployment verification.
+
+Software Specialist | Aether Systems (2019 - 2022)
+- Implemented utility-first Tailwind styling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Design, CS, or Web Engineering | State University of Technology, 2019

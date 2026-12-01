@@ -1,0 +1,16 @@
+CANDIDATE-0199
+candidate0199@anonymized.example | Remote
+
+SUMMARY
+Dedicated Frontend React / TypeScript UI Specialist with 3 years specializing in modern React state-managed web UIs.
+
+TECHNICAL SKILLS
+React, TypeScript, Tailwind CSS, HTML5, CSS3, JavaScript
+
+WORK EXPERIENCE
+Frontend React / TypeScript UI Specialist | Beacon Security (2021 - Present)
+- Executed domain projects centered on modern React state-managed web UIs.
+- Develop smooth animations, sliders, and radar charts for multi-factor candidate ranking
+
+EDUCATION
+Bachelor's in Design, CS, or Web Engineering | Metro Science College, 2021

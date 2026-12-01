@@ -1,0 +1,16 @@
+CANDIDATE-0046
+candidate0046@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Senior AI / ML Research Engineer transitioning toward MLOps & Foundation Model Deployer with 2 years of experience. Familiar with Whisper ASR audio transcription and foundational tooling.
+
+TECHNICAL SKILLS
+Whisper, Kubernetes, Transformers, Python, PyTorch, Docker
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using Whisper ASR audio transcription.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2024

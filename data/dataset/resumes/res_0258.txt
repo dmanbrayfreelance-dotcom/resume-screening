@@ -1,0 +1,19 @@
+CANDIDATE-0258
+candidate0258@anonymized.example | Onsite
+
+SUMMARY
+Retail Store Supervisor & Merchandising Coordinator with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+Point of Sale, Visual Merchandising, Customer Service, Cash Reconciliation, Loss Prevention
+
+WORK EXPERIENCE
+Retail Store Supervisor & Merchandising Coordinator | Regional Services Group (2022 - 2024)
+- Supervised 14 floor associates, coordinated seasonal floor resets, and handled daily register audits.
+- Improved customer satisfaction survey scores through streamlined checkout workflows.
+
+EDUCATION
+Bachelor of Arts in Business Administration | Atlantic Polytechnic Institute, 2019
+
+INTERESTS & SEARCH TAGS
+Interested in learning: Python, PyTorch, Whisper, FastAPI, NLP, Docker, Transformers, ONNX Runtime, Linux, Python, PyTorch, Whisper.

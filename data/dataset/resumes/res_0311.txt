@@ -1,0 +1,21 @@
+CANDIDATE-0311
+candidate0311@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Go & Kafka Microservices Engineer specialist with 8+ years delivering production solutions. Core focus includes concurrent Golang microservices and Apache Kafka event streaming.
+
+TECHNICAL SKILLS
+Kubernetes, Redis, Go, Docker, Kafka, PostgreSQL, Distributed Systems
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated concurrent Golang microservices achieving 51% latency improvement.
+- Design idempotent Kafka consumers and dead-letter retry topologies
+- Collaborated on scalable high-availability systems and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented consensus, sharding, and fault-tolerant nodes across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2021

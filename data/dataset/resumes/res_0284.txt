@@ -1,0 +1,16 @@
+CANDIDATE-0284
+candidate0284@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Data Visualization Frontend Architect transitioning toward Senior Full-Stack TypeScript & Node.js Engineer with 2 years of experience. Familiar with modern React state-managed web UIs and foundational tooling.
+
+TECHNICAL SKILLS
+React, Node.js, JavaScript, TypeScript, CSS3, HTML5
+
+WORK EXPERIENCE
+Associate Engineer | Lumen Analytics (2024 - Present)
+- Contributed to internal modules using component-driven React interfaces.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2022

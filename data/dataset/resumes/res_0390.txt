@@ -1,0 +1,16 @@
+CANDIDATE-0390
+candidate0390@anonymized.example | Remote
+
+SUMMARY
+Dedicated Business Intelligence & Analytics Lead with 4 years specializing in analytical SQL window functions.
+
+TECHNICAL SKILLS
+SQL, Python, Data Pipelines, REST APIs, Pandas
+
+WORK EXPERIENCE
+Business Intelligence & Analytics Lead | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on analytical SQL window functions.
+- Build automated CSV/JSON reporting feeds for HR leadership and enterprise ATS integrations
+
+EDUCATION
+Bachelor's in Business Analytics, Statistics, or CS | Atlantic Polytechnic Institute, 2017

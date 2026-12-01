@@ -1,0 +1,21 @@
+CANDIDATE-0213
+candidate0213@anonymized.example | Remote
+
+SUMMARY
+Experienced QA Automation Lead & SDET Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and FastAPI ASGI web endpoints.
+
+TECHNICAL SKILLS
+React, FastAPI, Python, Docker, REST APIs, CI/CD, TypeScript
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 55% latency improvement.
+- Design Pytest test suites covering edge cases in PDF/DOCX ingestion and Whisper transcription fallback
+- Collaborated on POSIX kernel tuning and bash automation and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented reproducible containerized runtimes across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering / CS | Pacific Institute of Engineering, 2018

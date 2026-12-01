@@ -1,0 +1,21 @@
+CANDIDATE-0183
+candidate0183@anonymized.example | Remote
+
+SUMMARY
+Experienced Cyber Threat Intelligence & SOC Analyst specialist with 4+ years delivering production solutions. Core focus includes POSIX kernel tuning and bash automation and Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, SQL, REST APIs, Linux, AWS, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated POSIX kernel tuning and bash automation achieving 64% latency improvement.
+- Investigate anomalous file submissions and prevent malicious script injection via resume uploads
+- Collaborated on Unix command-line automation and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented JSON web API design and versioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity or Information Assurance | Pacific Institute of Engineering, 2021

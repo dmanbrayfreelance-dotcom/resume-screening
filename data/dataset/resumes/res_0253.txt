@@ -1,0 +1,21 @@
+CANDIDATE-0253
+candidate0253@anonymized.example | Remote
+
+SUMMARY
+Experienced Applied Speech & Audio ML Engineer specialist with 4+ years delivering production solutions. Core focus includes Pythonic application development and tensor-based deep learning in PyTorch.
+
+TECHNICAL SKILLS
+FastAPI, Python, Transformers, PyTorch, Whisper, NLP, ONNX Runtime
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Pythonic application development achieving 49% latency improvement.
+- Train and distill Whisper ASR pipelines for noisy interview audio
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented Whisper ASR audio transcription across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Bachelor's in Computer Science or Signal Processing | Pacific Institute of Engineering, 2021

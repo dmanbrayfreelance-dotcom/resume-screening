@@ -1,0 +1,16 @@
+CANDIDATE-0069
+candidate0069@anonymized.example | Remote
+
+SUMMARY
+Dedicated NLP & Conversational AI Engineer with 6 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, NLP, BERT, Transformers, FastAPI, Vector Embeddings
+
+WORK EXPERIENCE
+NLP & Conversational AI Engineer | Aether Systems (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Fine-tune multilingual BERT models for sentiment polarity and vocal confidence analysis
+
+EDUCATION
+Bachelor's or Master's in CS / Linguistics | Midwest Technical University, 2022

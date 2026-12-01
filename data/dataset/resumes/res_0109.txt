@@ -1,0 +1,16 @@
+CANDIDATE-0109
+candidate0109@anonymized.example | Remote
+
+SUMMARY
+Dedicated MLOps & Foundation Model Deployer with 5 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, Docker, Kubernetes, MLOps, CI/CD, FastAPI
+
+WORK EXPERIENCE
+MLOps & Foundation Model Deployer | NorthStar Cloud (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Package Whisper, sentence-transformers, and BERT pipelines into containerized microservices
+
+EDUCATION
+Bachelor's Degree in Software Engineering or CS | Pacific Institute of Engineering, 2017

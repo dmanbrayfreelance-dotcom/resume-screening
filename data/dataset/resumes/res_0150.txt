@@ -1,0 +1,16 @@
+CANDIDATE-0150
+candidate0150@anonymized.example | Remote
+
+SUMMARY
+Dedicated Embedded C++ & Edge Computer Vision Architect with 5 years specializing in memory-safe low-latency native code.
+
+TECHNICAL SKILLS
+C++, Linux, OpenCV, Computer Vision, PyTorch, Python
+
+WORK EXPERIENCE
+Embedded C++ & Edge Computer Vision Architect | Pulse Digital (2021 - Present)
+- Executed domain projects centered on memory-safe low-latency native code.
+- Optimize C++ multi-threaded frame capture and OpenCV preprocessing
+
+EDUCATION
+Master's or Bachelor's in ECE / CS | State University of Technology, 2017

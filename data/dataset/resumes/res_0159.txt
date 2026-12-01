@@ -1,0 +1,16 @@
+CANDIDATE-0159
+candidate0159@anonymized.example | Remote
+
+SUMMARY
+Dedicated NLP & Conversational AI Engineer with 6 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, NLP, BERT, Transformers, FastAPI, Vector Embeddings
+
+WORK EXPERIENCE
+NLP & Conversational AI Engineer | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Fine-tune multilingual BERT models for sentiment polarity and vocal confidence analysis
+
+EDUCATION
+Bachelor's or Master's in CS / Linguistics | Atlantic Polytechnic Institute, 2020

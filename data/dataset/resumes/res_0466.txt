@@ -1,0 +1,16 @@
+CANDIDATE-0466
+candidate0466@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Native iOS & Video Capture Engineer (Swift) transitioning toward Senior Cross-Platform Mobile Engineer (Flutter) with 1 years of experience. Familiar with cross-platform Flutter mobile widgets and foundational tooling.
+
+TECHNICAL SKILLS
+Flutter, REST APIs, OAuth2, Swift, Computer Vision
+
+WORK EXPERIENCE
+Associate Engineer | Cascade Robotics (2024 - Present)
+- Contributed to internal modules using cross-platform Flutter mobile widgets.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2024

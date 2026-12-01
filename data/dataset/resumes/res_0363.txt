@@ -1,0 +1,21 @@
+CANDIDATE-0363
+candidate0363@anonymized.example | Remote
+
+SUMMARY
+Experienced Quantitative Ranking & Experimentation Scientist specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and statistical learning algorithms.
+
+TECHNICAL SKILLS
+Python, Data Science, SQL, Machine Learning, NLP, Pandas, NumPy
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Pythonic application development achieving 30% latency improvement.
+- Implement GroupKFold cross-validation and Wilcoxon significance checks
+- Collaborated on cross-validated regression and trees and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented exploratory statistical modeling and hypothesis testing across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Ph.D. in Quantitative Field | Midwest Technical University, 2018

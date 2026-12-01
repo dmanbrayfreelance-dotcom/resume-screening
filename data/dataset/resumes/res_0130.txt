@@ -1,0 +1,16 @@
+CANDIDATE-0130
+candidate0130@anonymized.example | Remote
+
+SUMMARY
+Dedicated Site Reliability Engineer (SRE - Kubernetes) with 5 years specializing in scalable K8s pod scheduling.
+
+TECHNICAL SKILLS
+Kubernetes, Docker, Linux, Prometheus, CI/CD, Python
+
+WORK EXPERIENCE
+Site Reliability Engineer (SRE - Kubernetes) | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on scalable K8s pod scheduling.
+- Configure Kubernetes horizontal pod autoscalers (HPA) responding to spikes in candidate video uploads
+
+EDUCATION
+Bachelor's in CS / Systems Administration | Midwest Technical University, 2017

@@ -1,0 +1,21 @@
+CANDIDATE-0133
+candidate0133@anonymized.example | Remote
+
+SUMMARY
+Experienced Data Infrastructure Platform Architect specialist with 7+ years delivering production solutions. Core focus includes MongoDB aggregation and indexing and relational schema design in PostgreSQL.
+
+TECHNICAL SKILLS
+Redis, System Design, Kubernetes, MongoDB, Python, AWS, PostgreSQL
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated MongoDB aggregation and indexing achieving 41% latency improvement.
+- Architect TLS-secured MongoDB Atlas clusters with automatic disaster recovery failover
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented scalable high-availability systems across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | Pacific Institute of Engineering, 2018

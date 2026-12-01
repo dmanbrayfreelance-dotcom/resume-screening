@@ -1,0 +1,19 @@
+CANDIDATE-0288
+candidate0288@anonymized.example | Onsite
+
+SUMMARY
+Digital Marketing & Social Media Campaign Specialist with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+SEO, Google Ads, Content Calendars, Copywriting, Email Newsletters
+
+WORK EXPERIENCE
+Digital Marketing & Social Media Campaign Specialist | Regional Services Group (2022 - 2024)
+- Managed paid social media campaigns and newsletter funnels across B2C consumer segments.
+- Coordinated influencer partnerships and tracked click-through conversion rates.
+
+EDUCATION
+Bachelor of Arts in Marketing and Communications | Midwest Technical University, 2021
+
+INTERESTS & SEARCH TAGS
+Interested in learning: React, TypeScript, Node.js, PostgreSQL, Tailwind CSS, REST APIs, GraphQL, Redis, Docker, React, TypeScript, Node.js.

@@ -1,0 +1,16 @@
+CANDIDATE-0440
+candidate0440@anonymized.example | Remote
+
+SUMMARY
+Dedicated Observability & Production SRE with 3 years specializing in Linux systems administration and shell tooling.
+
+TECHNICAL SKILLS
+Linux, Prometheus, Kubernetes, Docker, Python, CI/CD
+
+WORK EXPERIENCE
+Observability & Production SRE | Beacon Security (2021 - Present)
+- Executed domain projects centered on Linux systems administration and shell tooling.
+- Instrument FastAPI and GPU inference services with Prometheus metrics
+
+EDUCATION
+Bachelor's in Systems Engineering | Metro Science College, 2021

@@ -1,0 +1,16 @@
+CANDIDATE-0140
+candidate0140@anonymized.example | Remote
+
+SUMMARY
+Dedicated MLOps & Foundation Model Deployer with 5 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, Docker, Kubernetes, MLOps, CI/CD, FastAPI
+
+WORK EXPERIENCE
+MLOps & Foundation Model Deployer | Pulse Digital (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Package Whisper, sentence-transformers, and BERT pipelines into containerized microservices
+
+EDUCATION
+Bachelor's Degree in Software Engineering or CS | State University of Technology, 2019

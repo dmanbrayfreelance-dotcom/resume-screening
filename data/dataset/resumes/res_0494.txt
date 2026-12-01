@@ -1,0 +1,16 @@
+CANDIDATE-0494
+candidate0494@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Android & Edge Inference Engineer (Kotlin) transitioning toward Embedded C++ & Edge Computer Vision Architect with 3 years of experience. Familiar with modern C++ systems programming and foundational tooling.
+
+TECHNICAL SKILLS
+C++, Kotlin, Linux, OpenCV, Android, REST APIs
+
+WORK EXPERIENCE
+Associate Engineer | Pulse Digital (2024 - Present)
+- Contributed to internal modules using memory-safe low-latency native code.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2023

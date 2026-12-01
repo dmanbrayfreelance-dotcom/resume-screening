@@ -1,0 +1,16 @@
+CANDIDATE-0459
+candidate0459@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior Full-Stack TypeScript & Node.js Engineer with 6 years specializing in modern React state-managed web UIs.
+
+TECHNICAL SKILLS
+React, TypeScript, Node.js, PostgreSQL, Tailwind CSS, REST APIs
+
+WORK EXPERIENCE
+Senior Full-Stack TypeScript & Node.js Engineer | Summit Software (2021 - Present)
+- Executed domain projects centered on modern React state-managed web UIs.
+- Architect reusable React component libraries with Tailwind CSS
+
+EDUCATION
+Bachelor's in Software Engineering | Midwest Technical University, 2018

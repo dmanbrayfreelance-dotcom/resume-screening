@@ -1,0 +1,21 @@
+CANDIDATE-0271
+candidate0271@anonymized.example | Remote
+
+SUMMARY
+Experienced LLM Evaluation & Alignment Engineer specialist with 7+ years delivering production solutions. Core focus includes Pythonic application development and instruction-tuned synthesis workflows.
+
+TECHNICAL SKILLS
+Generative AI, NLP, PyTorch, Scikit-Learn, FastAPI, Python, Transformers
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated Pythonic application development achieving 35% latency improvement.
+- Audit demographic bias and score calibration drift in hiring models
+- Collaborated on few-shot evaluation prompting and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented self-attention encoder models across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's in Machine Learning or Computer Science | State University of Technology, 2021

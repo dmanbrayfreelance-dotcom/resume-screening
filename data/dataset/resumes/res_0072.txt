@@ -1,0 +1,21 @@
+CANDIDATE-0072
+candidate0072@anonymized.example | Remote
+
+SUMMARY
+Experienced Frontend React / TypeScript UI Specialist specialist with 4+ years delivering production solutions. Core focus includes modern React state-managed web UIs and static type-safe frontend engineering.
+
+TECHNICAL SKILLS
+CSS3, HTML5, React, Vite, Next.js, Tailwind CSS, TypeScript
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 60% latency improvement.
+- Develop smooth animations, sliders, and radar charts for multi-factor candidate ranking
+- Collaborated on modern asynchronous JS modules and automated deployment verification.
+
+Software Specialist | Vertex Labs (2019 - 2022)
+- Implemented responsive CSS design systems across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Design, CS, or Web Engineering | State University of Technology, 2018

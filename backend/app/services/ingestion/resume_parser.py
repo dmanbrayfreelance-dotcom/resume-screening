@@ -1,10 +1,15 @@
 import io
+import logging
 import re
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
-from pydantic import BaseModel, Field
+from typing import Dict, List, Optional, Tuple, Union
+from pydantic import BaseModel
+
+logger = logging.getLogger("app.services.ingestion.resume_parser")
+
+MIN_PDF_TEXT_LEN_BEFORE_OCR = 50
 
 
 class ParsedContactInfo(BaseModel):
@@ -31,6 +36,8 @@ class ParsedResume(BaseModel):
     sections: ResumeSections
     raw_text: str
     file_type: str
+    extraction_method: str = "unknown"
+    ocr_used: bool = False
     anonymized_text: Optional[str] = None
 
 
@@ -81,8 +88,9 @@ LOCATION_REGEX = re.compile(
 
 class ResumeParserService:
     """
-    Parses PDF, DOCX, TXT, and Markdown resumes into structured sections,
-    extracts contact info, and enables robust PII anonymization for bias-free screening.
+    Parses PDF (PyPDF2 primary, pdfminer.six fallback, PyMuPDF last fallback, plus
+    pdf2image + pytesseract OCR when text < 50 chars), DOCX, and TXT resumes into
+    structured sections, extracts contact info, and enables PII anonymization.
     """
 
     def parse(
@@ -91,7 +99,7 @@ class ResumeParserService:
         filename: Optional[str] = None,
     ) -> ParsedResume:
         """Main entry point to parse a resume from a file path or raw bytes."""
-        raw_text, detected_type = self._extract_raw_text(file_input, filename)
+        raw_text, detected_type, method, ocr_used = self._extract_raw_text(file_input, filename)
         cleaned_text = self._clean_text(raw_text)
 
         contact_info = self._extract_contact_info(cleaned_text)
@@ -103,6 +111,8 @@ class ResumeParserService:
             sections=sections,
             raw_text=cleaned_text,
             file_type=detected_type,
+            extraction_method=method,
+            ocr_used=ocr_used,
             anonymized_text=anonymized,
         )
 
@@ -110,9 +120,8 @@ class ResumeParserService:
         self,
         file_input: Union[str, Path, bytes],
         filename: Optional[str] = None,
-    ) -> tuple[str, str]:
+    ) -> Tuple[str, str, str, bool]:
         """Extract text across supported formats: PDF, DOCX, TXT, MD."""
-        # Determine filename and raw bytes
         if isinstance(file_input, (str, Path)):
             path = Path(file_input)
             filename = filename or path.name
@@ -125,60 +134,93 @@ class ResumeParserService:
         ext = Path(filename).suffix.lower()
 
         if ext == ".pdf":
-            text = self._extract_pdf(content)
-            return text, "pdf"
+            text, method, ocr_used = self._extract_pdf(content)
+            return text, "pdf", method, ocr_used
         elif ext in [".docx", ".doc"]:
             text = self._extract_docx(content)
-            return text, "docx"
+            return text, "docx", "python_docx", False
         else:
-            # Plain text / Markdown fallback
             try:
                 text = content.decode("utf-8")
             except UnicodeDecodeError:
                 text = content.decode("latin-1", errors="replace")
-            return text, "txt"
+            return text, "txt", "plaintext", False
 
-    def _extract_pdf(self, content: bytes) -> str:
-        """Attempts PyMuPDF (fitz) or pdfplumber, falling back to pypdf."""
-        # 1. Try PyMuPDF (fitz)
+    def _extract_pdf(self, content: bytes) -> Tuple[str, str, bool]:
+        """
+        Extracts PDF text using:
+        1. PyPDF2 (primary, matching abstract)
+        2. pdfminer.six (fallback)
+        3. PyMuPDF / fitz (last text-layer fallback)
+        4. OCR via pdf2image + pytesseract if extracted text < 50 chars.
+        """
+        best_text = ""
+        method = "none"
+
+        # 1. Primary: PyPDF2
         try:
-            import fitz  # PyMuPDF
+            import PyPDF2
 
-            doc = fitz.open(stream=content, filetype="pdf")
-            text = "\n".join(page.get_text() for page in doc)
-            if text.strip():
-                return text
-        except ImportError:
-            pass
+            reader = PyPDF2.PdfReader(io.BytesIO(content))
+            text = "\n".join(page.extract_text() or "" for page in reader.pages).strip()
+            if len(text) > len(best_text):
+                best_text = text
+                method = "pypdf2"
+        except Exception as exc:
+            logger.debug(f"PyPDF2 extraction failed ({exc}); trying pdfminer.six.")
 
-        # 2. Try pdfplumber
+        # 2. Fallback: pdfminer.six (if < 50 chars extracted)
+        if len(best_text) < MIN_PDF_TEXT_LEN_BEFORE_OCR:
+            try:
+                from pdfminer.high_level import extract_text as pdfminer_extract_text
+
+                text = (pdfminer_extract_text(io.BytesIO(content)) or "").strip()
+                if len(text) > len(best_text):
+                    best_text = text
+                    method = "pdfminer"
+            except Exception as exc:
+                logger.debug(f"pdfminer.six extraction failed ({exc}); trying PyMuPDF.")
+
+        # 3. Last text-layer fallback: PyMuPDF (fitz)
+        if len(best_text) < MIN_PDF_TEXT_LEN_BEFORE_OCR:
+            try:
+                import fitz
+
+                doc = fitz.open(stream=content, filetype="pdf")
+                text = "\n".join(page.get_text() for page in doc).strip()
+                if len(text) > len(best_text):
+                    best_text = text
+                    method = "pymupdf"
+            except Exception as exc:
+                logger.debug(f"PyMuPDF extraction failed ({exc}).")
+
+        # 4. OCR fallback if scanned PDF (< 50 chars of selectable text)
+        if len(best_text) < MIN_PDF_TEXT_LEN_BEFORE_OCR:
+            ocr_text = self._extract_pdf_via_ocr(content)
+            if ocr_text and len(ocr_text.strip()) > len(best_text):
+                return ocr_text.strip(), "ocr_pytesseract", True
+
+        return best_text, method, False
+
+    def _extract_pdf_via_ocr(self, content: bytes) -> str:
+        """Runs pdf2image + pytesseract OCR on scanned PDFs."""
         try:
-            import pdfplumber
+            import pytesseract
+            from pdf2image import convert_from_bytes
 
-            with pdfplumber.open(io.BytesIO(content)) as pdf:
-                text = "\n".join(page.extract_text() or "" for page in pdf.pages)
-                if text.strip():
-                    return text
-        except ImportError:
-            pass
-
-        # 3. Try pypdf
-        try:
-            import pypdf
-
-            reader = pypdf.PdfReader(io.BytesIO(content))
-            text = "\n".join(page.extract_text() or "" for page in reader.pages)
-            if text.strip():
-                return text
-        except Exception:
-            pass
-
-        # 4. Fallback: string scan
-        return content.decode("utf-8", errors="replace")
+            images = convert_from_bytes(content)
+            page_texts = [pytesseract.image_to_string(img) for img in images]
+            return "\n".join(page_texts).strip()
+        except Exception as exc:
+            logger.warning(
+                f"Scanned PDF detected (<{MIN_PDF_TEXT_LEN_BEFORE_OCR} chars), "
+                f"but OCR via pdf2image/pytesseract failed ({exc}). "
+                "See docs/OCR_WINDOWS_SETUP.md for Tesseract & Poppler setup."
+            )
+            return ""
 
     def _extract_docx(self, content: bytes) -> str:
         """Attempts python-docx, falling back to XML zip extraction."""
-        # 1. Try python-docx
         try:
             import docx
 
@@ -194,7 +236,6 @@ class ResumeParserService:
         except Exception:
             pass
 
-        # 2. Resilient fallback: parse word/document.xml directly from docx zip
         try:
             with zipfile.ZipFile(io.BytesIO(content)) as z:
                 xml_content = z.read("word/document.xml")
@@ -211,7 +252,6 @@ class ResumeParserService:
         """Removes control chars, normalizes non-breaking spaces, and unifies linefeeds."""
         text = text.replace("\r\n", "\n").replace("\r", "\n")
         text = text.replace("\u00a0", " ").replace("\u200b", "")
-        # Remove consecutive whitespace while preserving line structure
         lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
         return "\n".join(lines).strip()
 
@@ -219,11 +259,9 @@ class ResumeParserService:
         """Extracts PII fields: name, email, phone, location, LinkedIn, GitHub, portfolio."""
         lines = [line.strip() for line in text.split("\n") if line.strip()]
 
-        # 1. Email
         emails = EMAIL_REGEX.findall(text)
         email = emails[0] if emails else None
 
-        # 2. Phone
         phones = PHONE_REGEX.findall(text)
         phone = None
         for p in phones:
@@ -232,15 +270,12 @@ class ResumeParserService:
                 phone = p.strip()
                 break
 
-        # 3. LinkedIn
         linkedin_matches = LINKEDIN_REGEX.findall(text)
         linkedin = linkedin_matches[0] if linkedin_matches else None
 
-        # 4. GitHub
         github_matches = GITHUB_REGEX.findall(text)
         github = github_matches[0] if github_matches else None
 
-        # 5. Portfolio
         portfolio = None
         portfolio_candidates = PORTFOLIO_REGEX.findall(text)
         for url in portfolio_candidates:
@@ -248,7 +283,6 @@ class ResumeParserService:
                 portfolio = url
                 break
 
-        # 6. Candidate Name heuristic (first 1-3 lines usually contain full name)
         name = None
         for line in lines[:4]:
             if line and not EMAIL_REGEX.search(line) and not PHONE_REGEX.search(line):
@@ -258,7 +292,6 @@ class ResumeParserService:
                     name = " ".join(words)
                     break
 
-        # 7. Location heuristic (e.g. San Francisco, CA)
         location = None
         loc_match = LOCATION_REGEX.search(text[:600])
         if loc_match:
@@ -293,7 +326,6 @@ class ResumeParserService:
             if not line_str:
                 continue
 
-            # Check if this line is a section header (short uppercase/titlecase line)
             is_header = False
             if len(line_str.split()) <= 5:
                 for sec_key, pattern in HEADING_PATTERNS.items():
@@ -321,17 +353,14 @@ class ResumeParserService:
         """
         sanitized = text
 
-        # 1. Redact emails first so name parts within email addresses do not break regex matching
         if contact_info.email:
             sanitized = sanitized.replace(contact_info.email, "[EMAIL_REDACTED]")
         sanitized = EMAIL_REGEX.sub("[EMAIL_REDACTED]", sanitized)
 
-        # 2. Redact phones
         if contact_info.phone:
             sanitized = sanitized.replace(contact_info.phone, "[PHONE_REDACTED]")
         sanitized = PHONE_REGEX.sub("[PHONE_REDACTED]", sanitized)
 
-        # 3. Redact social and portfolio links
         if contact_info.linkedin_url:
             sanitized = sanitized.replace(contact_info.linkedin_url, "[LINKEDIN_REDACTED]")
         sanitized = LINKEDIN_REGEX.sub("[LINKEDIN_REDACTED]", sanitized)
@@ -340,11 +369,9 @@ class ResumeParserService:
             sanitized = sanitized.replace(contact_info.github_url, "[GITHUB_REDACTED]")
         sanitized = GITHUB_REGEX.sub("[GITHUB_REDACTED]", sanitized)
 
-        # 4. Redact location
         if contact_info.location:
             sanitized = sanitized.replace(contact_info.location, "[LOCATION_REDACTED]")
 
-        # 5. Redact full name and individual name parts
         if contact_info.name:
             sanitized = re.sub(
                 re.escape(contact_info.name), "[CANDIDATE_NAME]", sanitized, flags=re.IGNORECASE
@@ -358,5 +385,4 @@ class ResumeParserService:
         return sanitized
 
 
-# Global singleton parser instance
 resume_parser = ResumeParserService()

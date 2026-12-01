@@ -1,0 +1,16 @@
+CANDIDATE-0339
+candidate0339@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior AI / ML Research Engineer with 4 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, PyTorch, Whisper, Transformers, FastAPI, NLP
+
+WORK EXPERIENCE
+Senior AI / ML Research Engineer | Summit Software (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Design and fine-tune multimodal LLMs and ASR speech processing pipelines
+
+EDUCATION
+Master's or Ph.D. in Computer Science, AI, or equivalent | Atlantic Polytechnic Institute, 2021

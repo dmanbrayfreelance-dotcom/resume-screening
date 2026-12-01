@@ -1,0 +1,16 @@
+CANDIDATE-0129
+candidate0129@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior PostgreSQL & MongoDB Reliability DBA with 5 years specializing in relational schema design in PostgreSQL.
+
+TECHNICAL SKILLS
+PostgreSQL, MongoDB, SQL, Linux, Docker, Python
+
+WORK EXPERIENCE
+Senior PostgreSQL & MongoDB Reliability DBA | Cobalt Data (2021 - Present)
+- Executed domain projects centered on relational schema design in PostgreSQL.
+- Tune compound indexes and query execution plans for candidate search
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2017

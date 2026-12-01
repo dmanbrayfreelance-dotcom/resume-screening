@@ -1,0 +1,16 @@
+CANDIDATE-0019
+candidate0019@anonymized.example | Remote
+
+SUMMARY
+Dedicated Cyber Threat Intelligence & SOC Analyst with 4 years specializing in Linux systems administration and shell tooling.
+
+TECHNICAL SKILLS
+Linux, Python, REST APIs, SQL, Bash
+
+WORK EXPERIENCE
+Cyber Threat Intelligence & SOC Analyst | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on Linux systems administration and shell tooling.
+- Investigate anomalous file submissions and prevent malicious script injection via resume uploads
+
+EDUCATION
+Bachelor's in Cybersecurity or Information Assurance | Atlantic Polytechnic Institute, 2022

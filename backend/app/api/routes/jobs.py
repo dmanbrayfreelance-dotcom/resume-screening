@@ -1,7 +1,8 @@
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
-from fastapi import APIRouter, HTTPException, status
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, status
 from backend.app.core.database import COLLECTION_JOBS, get_collection
+from backend.app.core.security import require_admin_token
 from backend.app.models.job_profile import (
     JobProfile,
     JobProfileCreate,
@@ -22,7 +23,12 @@ async def list_jobs(status_filter: Optional[str] = None):
     return jobs
 
 
-@router.post("/", response_model=JobProfile, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/",
+    response_model=JobProfile,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_admin_token)],
+)
 async def create_job(job_in: JobProfileCreate):
     """Create a new job screening profile with custom section/modality weights."""
     col = get_collection(COLLECTION_JOBS)
@@ -41,7 +47,11 @@ async def get_job(job_id: str):
     return doc
 
 
-@router.patch("/{job_id}/weights", response_model=JobProfile)
+@router.patch(
+    "/{job_id}/weights",
+    response_model=JobProfile,
+    dependencies=[Depends(require_admin_token)],
+)
 async def update_job_weights(job_id: str, weights: ScoringWeights):
     """Update section and modality scoring weights for candidate ranking."""
     col = get_collection(COLLECTION_JOBS)
@@ -61,7 +71,11 @@ async def update_job_weights(job_id: str, weights: ScoringWeights):
     return updated_doc
 
 
-@router.put("/{job_id}", response_model=JobProfile)
+@router.put(
+    "/{job_id}",
+    response_model=JobProfile,
+    dependencies=[Depends(require_admin_token)],
+)
 async def update_job(job_id: str, job_update: JobProfileUpdate):
     """Update general job profile fields."""
     col = get_collection(COLLECTION_JOBS)
@@ -78,7 +92,11 @@ async def update_job(job_id: str, job_update: JobProfileUpdate):
     return updated_doc
 
 
-@router.delete("/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{job_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_admin_token)],
+)
 async def delete_job(job_id: str):
     """Remove a job profile."""
     col = get_collection(COLLECTION_JOBS)

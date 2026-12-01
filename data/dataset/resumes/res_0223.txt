@@ -1,0 +1,21 @@
+CANDIDATE-0223
+candidate0223@anonymized.example | Remote
+
+SUMMARY
+Experienced Database Administrator (MongoDB & PostgreSQL) specialist with 5+ years delivering production solutions. Core focus includes NoSQL document modeling in MongoDB and ACID SQL query optimization.
+
+TECHNICAL SKILLS
+MongoDB, SQL, Redis, Linux, AWS, PostgreSQL
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated NoSQL document modeling in MongoDB achieving 30% latency improvement.
+- Tune compound indexes on candidates and evaluation collections for sub-10ms query execution
+- Collaborated on reproducible containerized runtimes and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented structured relational querying and joins across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Information Technology or CS | Atlantic Polytechnic Institute, 2021

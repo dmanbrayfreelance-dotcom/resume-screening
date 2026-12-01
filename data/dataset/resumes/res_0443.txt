@@ -1,0 +1,21 @@
+CANDIDATE-0443
+candidate0443@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior PostgreSQL & MongoDB Reliability DBA specialist with 6+ years delivering production solutions. Core focus includes ACID SQL query optimization and MongoDB aggregation and indexing.
+
+TECHNICAL SKILLS
+Docker, MongoDB, Linux, Terraform, PostgreSQL, SQL, AWS
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated ACID SQL query optimization achieving 36% latency improvement.
+- Tune compound indexes and query execution plans for candidate search
+- Collaborated on Python 3 scripting and backend services and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented analytical SQL window functions across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2019

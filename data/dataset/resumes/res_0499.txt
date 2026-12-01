@@ -1,0 +1,16 @@
+CANDIDATE-0499
+candidate0499@anonymized.example | Remote
+
+SUMMARY
+Dedicated Principal Data Scientist with 5 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, Data Science, Machine Learning, Pandas, NumPy, Scikit-Learn
+
+WORK EXPERIENCE
+Principal Data Scientist | Beacon Security (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Audit candidate score spreads, variance distributions, and demographic proxy neutralizations
+
+EDUCATION
+Ph.D. or Master's in Statistics, Data Science, or CS | Atlantic Polytechnic Institute, 2017

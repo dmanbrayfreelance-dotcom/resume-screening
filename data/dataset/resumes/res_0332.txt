@@ -1,0 +1,21 @@
+CANDIDATE-0332
+candidate0332@anonymized.example | Remote
+
+SUMMARY
+Experienced API Platform & Identity Architect specialist with 6+ years delivering production solutions. Core focus includes fault-tolerant distributed architecture design and RESTful HTTP service contracts.
+
+TECHNICAL SKILLS
+Go, GraphQL, System Design, REST APIs, Python, Docker, Kubernetes
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated fault-tolerant distributed architecture design achieving 62% latency improvement.
+- Standardize REST and GraphQL contracts across platform teams
+- Collaborated on OAuth2 and OpenID Connect identity flows and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented Python 3 scripting and backend services across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Science | Midwest Technical University, 2016

@@ -1,0 +1,21 @@
+CANDIDATE-0461
+candidate0461@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Cross-Platform Mobile Engineer (Flutter) specialist with 6+ years delivering production solutions. Core focus includes Dart reactive mobile interfaces and JSON web API design and versioning.
+
+TECHNICAL SKILLS
+Swift, TypeScript, CI/CD, Flutter, REST APIs, Kotlin
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated Dart reactive mobile interfaces achieving 38% latency improvement.
+- Implement smooth camera/audio capture and chunked REST uploads
+- Collaborated on modern asynchronous JS modules and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented automated build-test-deploy workflows across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2020

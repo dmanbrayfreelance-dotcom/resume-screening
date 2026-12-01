@@ -1,19 +1,44 @@
 import uuid
 from datetime import datetime, timezone
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 from pydantic import BaseModel, ConfigDict, Field
+
+TEXT_WEIGHT_KEYS: Tuple[str, ...] = (
+    "skill_match",
+    "experience_match",
+    "education_match",
+    "semantic_fit",
+)
+MULTIMODAL_WEIGHT_KEYS: Tuple[str, ...] = (
+    "multimodal_presentation",
+    "sentiment_engagement",
+    "claim_credibility",
+)
+ALL_WEIGHT_KEYS: Tuple[str, ...] = TEXT_WEIGHT_KEYS + MULTIMODAL_WEIGHT_KEYS
+
+UNIFIED_DEFAULT_WEIGHTS: Dict[str, float] = {
+    "skill_match": 0.35,
+    "experience_match": 0.25,
+    "education_match": 0.05,
+    "semantic_fit": 0.10,
+    "multimodal_presentation": 0.10,
+    "sentiment_engagement": 0.05,
+    "claim_credibility": 0.10,
+}
 
 
 class ScoringWeights(BaseModel):
-    """Configurable weights for ranking candidates against this job profile."""
+    """Unified configurable weights for semantic matching and hybrid candidate ranking."""
 
     skill_match: float = Field(default=0.35, ge=0.0, le=1.0)
     experience_match: float = Field(default=0.25, ge=0.0, le=1.0)
-    multimodal_presentation: float = Field(default=0.15, ge=0.0, le=1.0)
-    sentiment_engagement: float = Field(default=0.10, ge=0.0, le=1.0)
-    claim_credibility: float = Field(default=0.15, ge=0.0, le=1.0)
+    education_match: float = Field(default=0.05, ge=0.0, le=1.0)
+    semantic_fit: float = Field(default=0.10, ge=0.0, le=1.0)
+    multimodal_presentation: float = Field(default=0.10, ge=0.0, le=1.0)
+    sentiment_engagement: float = Field(default=0.05, ge=0.0, le=1.0)
+    claim_credibility: float = Field(default=0.10, ge=0.0, le=1.0)
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
 
 class JobProfileBase(BaseModel):
@@ -72,17 +97,12 @@ class JobProfile(JobProfileBase):
                 "responsibilities": [
                     "Design and deploy multimodal inference architectures",
                     "Fine-tune Whisper and LLM foundation models",
-                    "Collaborate with product and frontend engineering teams"
+                    "Collaborate with product and frontend engineering teams",
                 ],
                 "required_skills": ["Python", "PyTorch", "FastAPI", "MongoDB", "Whisper", "Transformers"],
                 "preferred_skills": ["Docker", "Kubernetes", "CUDA", "TensorRT"],
-                "scoring_weights": {
-                    "skill_match": 0.40,
-                    "experience_match": 0.25,
-                    "multimodal_presentation": 0.20,
-                    "sentiment_engagement": 0.15
-                },
-                "status": "open"
+                "scoring_weights": UNIFIED_DEFAULT_WEIGHTS,
+                "status": "open",
             }
         }
     )

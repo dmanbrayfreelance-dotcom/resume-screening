@@ -1,0 +1,21 @@
+CANDIDATE-0131
+candidate0131@anonymized.example | Remote
+
+SUMMARY
+Experienced Data Infrastructure Platform Architect specialist with 6+ years delivering production solutions. Core focus includes NoSQL document modeling in MongoDB and ACID SQL query optimization.
+
+TECHNICAL SKILLS
+MongoDB, System Design, Redis, AWS, PostgreSQL, Python, Kubernetes
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated NoSQL document modeling in MongoDB achieving 44% latency improvement.
+- Architect TLS-secured MongoDB Atlas clusters with automatic disaster recovery failover
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented fault-tolerant distributed architecture design across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | Midwest Technical University, 2021

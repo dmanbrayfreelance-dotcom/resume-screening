@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1144 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+(CANDIDATE-0002) Tj
+T* (candidate0002@anonymized.example | Remote) Tj
+T* (SUMMARY) Tj
+T* (Experienced Senior AI / ML Research Engineer specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and PyTorch neural network training.) Tj
+T* (TECHNICAL SKILLS) Tj
+T* (Docker, Whisper, FastAPI, Transformers, PyTorch, Python, Kubernetes) Tj
+T* (WORK EXPERIENCE) Tj
+T* (Senior Engineer | NorthStar Cloud \(2022 - Present\)) Tj
+T* (- Designed and operated Python 3 scripting and backend services achieving 31% latency improvement.) Tj
+T* (- Design and fine-tune multimodal LLMs and ASR speech processing pipelines) Tj
+T* (- Collaborated on computational linguistics pipelines and automated deployment verification.) Tj
+T* (Software Specialist | Lumen Analytics \(2019 - 2022\)) Tj
+T* (- Implemented Whisper ASR audio transcription across production workloads.) Tj
+T* (- Built measurable engineering telemetry and automated test suites.) Tj
+T* (EDUCATION) Tj
+T* (Master's or Ph.D. in Computer Science, AI, or equivalent | Midwest Technical University, 2016) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001436 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1506
+%%EOF

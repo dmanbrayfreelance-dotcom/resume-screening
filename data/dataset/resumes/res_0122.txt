@@ -1,0 +1,21 @@
+CANDIDATE-0122
+candidate0122@anonymized.example | Remote
+
+SUMMARY
+Experienced Business Intelligence & Analytics Lead specialist with 5+ years delivering production solutions. Core focus includes analytical SQL window functions and Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+SQL, REST APIs, Python, Data Pipelines, MongoDB, FastAPI
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated analytical SQL window functions achieving 52% latency improvement.
+- Build automated CSV/JSON reporting feeds for HR leadership and enterprise ATS integrations
+- Collaborated on vectorized analytical data wrangling and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented fault-tolerant workflow orchestration and DAGs across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Business Analytics, Statistics, or CS | Metro Science College, 2016

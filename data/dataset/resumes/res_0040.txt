@@ -1,0 +1,16 @@
+CANDIDATE-0040
+candidate0040@anonymized.example | Remote
+
+SUMMARY
+Dedicated Cloud Security & DevSecOps Engineer with 3 years specializing in automated build-test-deploy workflows.
+
+TECHNICAL SKILLS
+CI/CD, Docker, Linux, AWS, Python, Kubernetes
+
+WORK EXPERIENCE
+Cloud Security & DevSecOps Engineer | Beacon Security (2021 - Present)
+- Executed domain projects centered on automated build-test-deploy workflows.
+- Integrate automated vulnerability scanning (SAST/DAST) into CI/CD deployment pipelines
+
+EDUCATION
+Bachelor's in Cybersecurity, CS, or IT Security | Midwest Technical University, 2019

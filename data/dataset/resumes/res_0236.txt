@@ -1,0 +1,16 @@
+CANDIDATE-0236
+candidate0236@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Retrieval & Semantic Search Engineer transitioning toward Generative AI Application Engineer with 1 years of experience. Familiar with Pythonic application development and foundational tooling.
+
+TECHNICAL SKILLS
+Python, Vector Embeddings, Generative AI, BERT, PyTorch, NLP
+
+WORK EXPERIENCE
+Associate Engineer | Lumen Analytics (2024 - Present)
+- Contributed to internal modules using Pythonic application development.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2024

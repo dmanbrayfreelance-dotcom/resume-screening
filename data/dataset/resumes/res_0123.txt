@@ -1,0 +1,21 @@
+CANDIDATE-0123
+candidate0123@anonymized.example | Remote
+
+SUMMARY
+Experienced Business Intelligence & Analytics Lead specialist with 7+ years delivering production solutions. Core focus includes structured relational querying and joins and Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+SQL, FastAPI, Python, MongoDB, Data Pipelines, REST APIs
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated structured relational querying and joins achieving 45% latency improvement.
+- Build automated CSV/JSON reporting feeds for HR leadership and enterprise ATS integrations
+- Collaborated on tabular dataframe manipulation in Pandas and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented automated data movement pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Business Analytics, Statistics, or CS | Atlantic Polytechnic Institute, 2021

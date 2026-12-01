@@ -1,0 +1,21 @@
+CANDIDATE-0023
+candidate0023@anonymized.example | Remote
+
+SUMMARY
+Experienced NLP & Conversational AI Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and computational linguistics pipelines.
+
+TECHNICAL SKILLS
+Python, FastAPI, NLP, LangChain, LlamaIndex, BERT, Transformers
+
+WORK EXPERIENCE
+Senior Engineer | NorthStar Cloud (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 38% latency improvement.
+- Fine-tune multilingual BERT models for sentiment polarity and vocal confidence analysis
+- Collaborated on dense semantic vector representations and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented bidirectional encoder representations (BERT) across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in CS / Linguistics | Midwest Technical University, 2016

@@ -22,7 +22,10 @@ class ReportingExporterService:
             "Rank",
             "Candidate ID",
             "Candidate Name",
+            "Ranking Mode",
+            "Similarity Score (0-1)",
             "Overall Fit Score",
+            "Embedding Source",
             "Advisory Recommendation",
             "Skill Coverage %",
             "Matched Skills",
@@ -41,19 +44,26 @@ class ReportingExporterService:
 
             matched_skills_str = "; ".join(skill_gap.get("matched_skills", []))
             missing_skills_str = "; ".join(skill_gap.get("missing_required_skills", []))
+            has_multimodal = bool(
+                multimodal and multimodal.get("analysis_mode") != "text_only"
+            )
+            claims = eval_score.get("claim_verification") or {}
 
             writer.writerow([
                 idx,
                 item.get("candidate_id", ""),
                 contact.get("name", "Anonymized Candidate"),
+                item.get("ranking_mode", eval_score.get("ranking_mode", "hybrid")),
+                eval_score.get("similarity_score", item.get("similarity_score", "N/A")),
                 eval_score.get("overall_score", item.get("overall_fit_score", 0.0)),
+                eval_score.get("embedding_source", item.get("embedding_source", "unknown")),
                 eval_score.get("recommendation", "Review"),
                 skill_gap.get("coverage_pct", 0.0),
                 matched_skills_str,
                 missing_skills_str,
-                multimodal.get("speaking_pace", "optimal"),
-                multimodal.get("sentiment_label", "POSITIVE"),
-                eval_score.get("credibility_score", 90.0),
+                multimodal.get("speaking_pace", "N/A") if has_multimodal else "N/A (Text-Only)",
+                multimodal.get("sentiment_label", "N/A") if has_multimodal else "N/A",
+                claims.get("credibility_score", eval_score.get("credibility_score", "N/A")) if has_multimodal else "N/A",
             ])
 
         return output.getvalue()

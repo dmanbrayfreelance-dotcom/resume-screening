@@ -1,0 +1,16 @@
+CANDIDATE-0089
+candidate0089@anonymized.example | Remote
+
+SUMMARY
+Dedicated Data Infrastructure Platform Architect with 6 years specializing in NoSQL document modeling in MongoDB.
+
+TECHNICAL SKILLS
+MongoDB, PostgreSQL, System Design, AWS, Python, Docker
+
+WORK EXPERIENCE
+Data Infrastructure Platform Architect | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on NoSQL document modeling in MongoDB.
+- Architect TLS-secured MongoDB Atlas clusters with automatic disaster recovery failover
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | Metro Science College, 2017

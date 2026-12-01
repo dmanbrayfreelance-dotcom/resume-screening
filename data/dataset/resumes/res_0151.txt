@@ -1,0 +1,21 @@
+CANDIDATE-0151
+candidate0151@anonymized.example | Remote
+
+SUMMARY
+Experienced Site Reliability Engineer (SRE - Kubernetes) specialist with 6+ years delivering production solutions. Core focus includes scalable K8s pod scheduling and Docker containerization.
+
+TECHNICAL SKILLS
+Linux, Prometheus, CI/CD, Kubernetes, Grafana, AWS, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated scalable K8s pod scheduling achieving 27% latency improvement.
+- Configure Kubernetes horizontal pod autoscalers (HPA) responding to spikes in candidate video uploads
+- Collaborated on Python 3 scripting and backend services and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented Linux systems administration and shell tooling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in CS / Systems Administration | Metro Science College, 2021

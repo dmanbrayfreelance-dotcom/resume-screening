@@ -1,0 +1,16 @@
+CANDIDATE-0349
+candidate0349@anonymized.example | Remote
+
+SUMMARY
+Dedicated Android & Edge Inference Engineer (Kotlin) with 3 years specializing in coroutine-based mobile apps.
+
+TECHNICAL SKILLS
+Kotlin, Android, REST APIs, Deep Learning, C++
+
+WORK EXPERIENCE
+Android & Edge Inference Engineer (Kotlin) | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on coroutine-based mobile apps.
+- Run quantized ONNX/PyTorch mobile models on Android edge devices
+
+EDUCATION
+Bachelor's in Computer Engineering | State University of Technology, 2019

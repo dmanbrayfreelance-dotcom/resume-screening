@@ -1,0 +1,21 @@
+CANDIDATE-0053
+candidate0053@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Full-Stack AI Developer specialist with 6+ years delivering production solutions. Core focus includes modern React state-managed web UIs and strongly typed TypeScript codebases.
+
+TECHNICAL SKILLS
+Python, TypeScript, React, Docker, FastAPI, MongoDB, Node.js
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 59% latency improvement.
+- Build reactive React/TypeScript dashboards with Recharts data visualizers
+- Collaborated on utility-first Tailwind styling and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented Python 3 scripting and backend services across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or Equivalent | Atlantic Polytechnic Institute, 2021

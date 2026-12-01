@@ -1,0 +1,19 @@
+CANDIDATE-0437
+candidate0437@anonymized.example | Onsite
+
+SUMMARY
+Corporate Hospitality & Culinary Operations Manager with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+Menu Planning, Inventory Control, Food Safety, Vendor Negotiation, Staff Scheduling
+
+WORK EXPERIENCE
+Corporate Hospitality & Culinary Operations Manager | Regional Services Group (2022 - 2024)
+- Managed kitchen operations, supplier contracts, and banquet logistics for 300-seat venues.
+- Reduced perishable inventory waste by 18% through weekly supplier demand forecasting.
+
+EDUCATION
+Associate Degree in Hospitality Management | Midwest Technical University, 2019
+
+INTERESTS & SEARCH TAGS
+Interested in learning: Python, PyTest, Selenium, REST APIs, CI/CD, Docker, FastAPI, TypeScript, Linux, Python, PyTest, Selenium.

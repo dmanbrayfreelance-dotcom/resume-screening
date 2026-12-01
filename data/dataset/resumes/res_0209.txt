@@ -1,0 +1,16 @@
+CANDIDATE-0209
+candidate0209@anonymized.example | Remote
+
+SUMMARY
+Dedicated Cloud Security & IAM Specialist with 4 years specializing in Amazon Web Services cloud infrastructure.
+
+TECHNICAL SKILLS
+AWS, Kubernetes, Docker, Linux, Terraform, Python
+
+WORK EXPERIENCE
+Cloud Security & IAM Specialist | Aether Systems (2021 - Present)
+- Executed domain projects centered on Amazon Web Services cloud infrastructure.
+- Automate cloud compliance checks using Python and Terraform
+
+EDUCATION
+Bachelor's in Information Security | Pacific Institute of Engineering, 2020

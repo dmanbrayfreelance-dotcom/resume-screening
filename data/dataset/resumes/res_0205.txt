@@ -1,0 +1,16 @@
+CANDIDATE-0205
+candidate0205@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Computer Vision Systems Engineer transitioning toward Principal Technical Product Manager (AI Platforms) with 3 years of experience. Familiar with convolutional perception models and foundational tooling.
+
+TECHNICAL SKILLS
+Computer Vision, OpenCV, Agile, System Design, Python
+
+WORK EXPERIENCE
+Associate Engineer | Cascade Robotics (2024 - Present)
+- Contributed to internal modules using convolutional perception models.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Atlantic Polytechnic Institute, 2022

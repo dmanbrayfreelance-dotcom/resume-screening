@@ -1,0 +1,16 @@
+CANDIDATE-0224
+candidate0224@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Analytics & ETL Pipeline Engineer transitioning toward Database Administrator (MongoDB & PostgreSQL) with 2 years of experience. Familiar with MongoDB aggregation and indexing and foundational tooling.
+
+TECHNICAL SKILLS
+MongoDB, ETL, Python, PostgreSQL, Data Pipelines
+
+WORK EXPERIENCE
+Associate Engineer | Aether Systems (2024 - Present)
+- Contributed to internal modules using NoSQL document modeling in MongoDB.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2022

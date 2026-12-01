@@ -1,0 +1,21 @@
+CANDIDATE-0273
+candidate0273@anonymized.example | Remote
+
+SUMMARY
+Experienced LLM Evaluation & Alignment Engineer specialist with 7+ years delivering production solutions. Core focus includes Pythonic application development and instruction-tuned synthesis workflows.
+
+TECHNICAL SKILLS
+Generative AI, NLP, Transformers, PyTorch, Python, Scikit-Learn, FastAPI
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Pythonic application development achieving 54% latency improvement.
+- Audit demographic bias and score calibration drift in hiring models
+- Collaborated on few-shot evaluation prompting and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented Hugging Face Transformer architectures across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's in Machine Learning or Computer Science | Pacific Institute of Engineering, 2016

@@ -1,0 +1,21 @@
+CANDIDATE-0171
+candidate0171@anonymized.example | Remote
+
+SUMMARY
+Experienced Cloud Security & DevSecOps Engineer specialist with 6+ years delivering production solutions. Core focus includes continuous integration and automated delivery pipelines and reproducible containerized runtimes.
+
+TECHNICAL SKILLS
+PostgreSQL, AWS, Docker, Python, Terraform, Linux, CI/CD
+
+WORK EXPERIENCE
+Senior Engineer | NorthStar Cloud (2022 - Present)
+- Designed and operated continuous integration and automated delivery pipelines achieving 53% latency improvement.
+- Integrate automated vulnerability scanning (SAST/DAST) into CI/CD deployment pipelines
+- Collaborated on Kubernetes cluster orchestration and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented Linux systems administration and shell tooling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity, CS, or IT Security | Midwest Technical University, 2016

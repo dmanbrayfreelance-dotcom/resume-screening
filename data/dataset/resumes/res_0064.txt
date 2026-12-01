@@ -1,0 +1,16 @@
+CANDIDATE-0064
+candidate0064@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Async Python API & Workflow Engineer transitioning toward Lead Backend Python / FastAPI Architect with 3 years of experience. Familiar with JSON web API design and versioning and foundational tooling.
+
+TECHNICAL SKILLS
+REST APIs, Python, FastAPI, MongoDB, Redis
+
+WORK EXPERIENCE
+Associate Engineer | Aether Systems (2024 - Present)
+- Contributed to internal modules using RESTful HTTP service contracts.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2024

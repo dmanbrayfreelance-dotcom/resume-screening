@@ -1,0 +1,16 @@
+CANDIDATE-0400
+candidate0400@anonymized.example | Remote
+
+SUMMARY
+Dedicated Principal Data Scientist with 4 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, Data Science, Machine Learning, Pandas, NumPy, Scikit-Learn
+
+WORK EXPERIENCE
+Principal Data Scientist | Pulse Digital (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Audit candidate score spreads, variance distributions, and demographic proxy neutralizations
+
+EDUCATION
+Ph.D. or Master's in Statistics, Data Science, or CS | Atlantic Polytechnic Institute, 2017

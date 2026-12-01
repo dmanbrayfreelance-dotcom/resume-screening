@@ -1,0 +1,16 @@
+CANDIDATE-0215
+candidate0215@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Senior PostgreSQL & MongoDB Reliability DBA transitioning toward QA Automation Lead & SDET Engineer with 2 years of experience. Familiar with relational schema design in PostgreSQL and foundational tooling.
+
+TECHNICAL SKILLS
+PostgreSQL, MongoDB, Python, FastAPI, Docker, SQL
+
+WORK EXPERIENCE
+Associate Engineer | HarborTech (2024 - Present)
+- Contributed to internal modules using ACID SQL query optimization.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2023

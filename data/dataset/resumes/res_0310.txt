@@ -1,0 +1,16 @@
+CANDIDATE-0310
+candidate0310@anonymized.example | Remote
+
+SUMMARY
+Dedicated Business Intelligence & Analytics Lead with 4 years specializing in structured relational querying and joins.
+
+TECHNICAL SKILLS
+SQL, Python, Data Pipelines, REST APIs, Pandas
+
+WORK EXPERIENCE
+Business Intelligence & Analytics Lead | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on structured relational querying and joins.
+- Build automated CSV/JSON reporting feeds for HR leadership and enterprise ATS integrations
+
+EDUCATION
+Bachelor's in Business Analytics, Statistics, or CS | State University of Technology, 2022

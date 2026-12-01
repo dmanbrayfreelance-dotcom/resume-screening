@@ -1,0 +1,21 @@
+CANDIDATE-0343
+candidate0343@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Machine Learning Analytics Scientist specialist with 6+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and exploratory statistical modeling and hypothesis testing.
+
+TECHNICAL SKILLS
+NumPy, Machine Learning, Pandas, Data Science, Scikit-Learn, PyTorch, Python
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 46% latency improvement.
+- Design controlled A/B experiments and statistical significance tests
+- Collaborated on analytical SQL window functions and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented cross-validated regression and trees across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's in Data Science or Statistics | State University of Technology, 2020

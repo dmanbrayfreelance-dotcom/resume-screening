@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import os
@@ -243,19 +244,20 @@ class DatabaseManager:
 
     async def connect_to_mongo(self) -> None:
         """Initialize MongoDB Atlas connection with TLS/SSL or activate fallback."""
-        mongo_uri = settings.MONGODB_URI
+        mongo_uri = (settings.MONGODB_URI or "").strip()
         logger.info("Initializing database connection...")
 
-        # Guard: Check if uri contains placeholder or is dummy
-        is_placeholder = (
-            "sample_user" in mongo_uri
+        # Guard: Activate fallback if URI is empty or contains placeholder tokens
+        is_unconfigured = (
+            not mongo_uri
+            or "sample_user" in mongo_uri
             or "<username>" in mongo_uri
             or "cluster0.mongodb.net" in mongo_uri
         )
 
-        if is_placeholder and settings.ENABLE_LOCAL_FALLBACK_STORE:
+        if is_unconfigured and settings.ENABLE_LOCAL_FALLBACK_STORE:
             logger.warning(
-                "Placeholder MongoDB Atlas URI detected. Activating offline JSON/in-memory fallback store."
+                "MONGODB_URI not configured in .env. Activating offline JSON/in-memory fallback store."
             )
             self._activate_fallback()
             return

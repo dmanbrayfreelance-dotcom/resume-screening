@@ -1,0 +1,21 @@
+CANDIDATE-0382
+candidate0382@anonymized.example | Remote
+
+SUMMARY
+Experienced Observability & Production SRE specialist with 7+ years delivering production solutions. Core focus includes Linux systems administration and shell tooling and time-series observability with Prometheus.
+
+TECHNICAL SKILLS
+Prometheus, GCP, Linux, Kubernetes, AWS, Python, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated Linux systems administration and shell tooling achieving 54% latency improvement.
+- Instrument FastAPI and GPU inference services with Prometheus metrics
+- Collaborated on continuous integration and automated delivery pipelines and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented scalable K8s pod scheduling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Systems Engineering | Midwest Technical University, 2021

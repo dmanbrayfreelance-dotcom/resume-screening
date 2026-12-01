@@ -84,6 +84,7 @@ htmlcov/
 !data/sample_videos/*.txt
 
 # Machine Learning models & weights cache
+models/
 models_cache/
 .cache/
 *.onnx

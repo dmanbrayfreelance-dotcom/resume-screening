@@ -1,0 +1,16 @@
+CANDIDATE-0090
+candidate0090@anonymized.example | Remote
+
+SUMMARY
+Dedicated Cloud Security & DevSecOps Engineer with 4 years specializing in continuous integration and automated delivery pipelines.
+
+TECHNICAL SKILLS
+CI/CD, Docker, Linux, AWS, Python, Kubernetes
+
+WORK EXPERIENCE
+Cloud Security & DevSecOps Engineer | Aether Systems (2021 - Present)
+- Executed domain projects centered on continuous integration and automated delivery pipelines.
+- Integrate automated vulnerability scanning (SAST/DAST) into CI/CD deployment pipelines
+
+EDUCATION
+Bachelor's in Cybersecurity, CS, or IT Security | Atlantic Polytechnic Institute, 2020

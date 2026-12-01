@@ -1,0 +1,21 @@
+CANDIDATE-0241
+candidate0241@anonymized.example | Remote
+
+SUMMARY
+Experienced Embedded Systems & Edge AI Engineer specialist with 5+ years delivering production solutions. Core focus includes memory-safe low-latency native code and Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+C++, Deep Learning, Python, ONNX Runtime, Linux, CUDA
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated memory-safe low-latency native code achieving 35% latency improvement.
+- Quantize Whisper and acoustic models for on-device integer inference via ONNX Runtime
+- Collaborated on convolutional perception models and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented POSIX kernel tuning and bash automation across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Electrical Engineering or Computer Engineering | Midwest Technical University, 2017
