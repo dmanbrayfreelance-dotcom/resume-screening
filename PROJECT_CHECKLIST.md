@@ -83,12 +83,12 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 7 — Testing & Verification
-- [ ] Unit tests for parser (PyPDF2/pdfminer/OCR-skip), preprocessing, BERT encoder shape/norm, cosine range, weight schema, metrics vs hand-computed MAP/nDCG, and training loss step
-- [ ] API tests for upload → evaluate → leaderboard in both modes + error cases (bad file, oversize, missing JD)
-- [ ] `pytest` passes fully offline in under 2 minutes
-- [ ] `npm run build` in `frontend/` succeeds with zero TypeScript errors
-- [ ] Manual end-to-end walkthrough (5 resumes including 1 scanned) documented with screenshots in `docs/demo_walkthrough.md`
-- [ ] Re-run `experiments/` end to end with `--quick` from clean state and verify results regenerate
+- [x] Unit tests for parser (PyPDF2/pdfminer/OCR-skip), preprocessing, BERT encoder shape/norm, cosine range, weight schema, metrics vs hand-computed MAP/nDCG, and training loss step — `backend/tests/{test_experiments_metrics,test_ingestion_and_nlp,test_matcher,test_config_and_db}.py`
+- [x] API tests for upload → evaluate → leaderboard in both modes + error cases (bad file, oversize, missing JD) — `backend/tests/test_api.py` (`test_api_opt_in_multimodal_and_results_endpoint`, `test_api_upload_validation_and_size_limits`, `test_api_candidate_evaluate_and_rerank`)
+- [x] `pytest` passes fully offline in under 2 minutes — `python -m pytest backend/tests -v`: `44 passed, 1 skipped, 1 warning in 44.72s` (`test_resume_parser_scanned_pdf_ocr` skipped without Tesseract/Poppler)
+- [x] `npm run build` in `frontend/` succeeds with zero TypeScript errors — added `frontend/tsconfig.json` & `src/vite-env.d.ts`, `tsc --noEmit && vite build` passed (`✓ 2147 modules transformed` in `1m 47s`, `exit code 0`)
+- [x] Manual end-to-end walkthrough (5 resumes including 1 scanned) documented with screenshots in `docs/demo_walkthrough.md` — live Chrome CDP E2E run on `127.0.0.1:5173` (`EMBEDDING_BACKEND=finetuned`), 0 console errors, 7 screenshots in `docs/screenshots/`
+- [x] Re-run `experiments/` end to end with `--quick` from clean state and verify results regenerate — cleared `results/*.{json,csv}`, ran `run_baselines.py --quick`, `train_multiview.py --quick`, `eval_enhancements.py --quick`, `benchmark_latency.py --quick` (`exit code 0`), then restored full 5-fold artifacts
 
 ---
 

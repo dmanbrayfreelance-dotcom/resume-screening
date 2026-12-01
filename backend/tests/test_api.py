@@ -327,6 +327,48 @@ def test_api_opt_in_multimodal_and_results_endpoint(client):
     assert "active_models" in payload
     assert "embedding_backend" in payload["active_models"]
 
+    # 4. Video WITH explicit opt-in -> multimodal runs cleanly
+    r_yes_opt = client.post(
+        "/api/candidates/evaluate",
+        data={
+            "job_id": job_id,
+            "ranking_mode": "hybrid",
+            "enable_multimodal": "true",
+            "enable_prosody_sentiment": "true",
+            "enable_claim_verification": "true",
+        },
+        files={
+            "resume_file": ("alex2.txt", io.BytesIO(resume_bytes), "text/plain"),
+            "video_file": ("interview.wav", io.BytesIO(b"RIFFdemo"), "audio/wav"),
+        },
+    )
+    assert r_yes_opt.status_code == 201
+    d_yes = r_yes_opt.json()
+    assert d_yes["multimodal_opted_in"] is True
+    assert d_yes["has_multimodal"] is True
+    assert d_yes["claim_verification"] is not None
+
+    # 5. Leaderboard comparison in both modes for multiple candidates
+    lb_hybrid = client.get(f"/api/analytics/leaderboard/{job_id}?mode=hybrid")
+    lb_base = client.get(f"/api/analytics/leaderboard/{job_id}?mode=base")
+    assert lb_hybrid.status_code == 200
+    assert lb_base.status_code == 200
+    assert lb_hybrid.json()["ranking_mode"] == "hybrid"
+    assert lb_base.json()["ranking_mode"] == "base"
+    assert len(lb_hybrid.json()["leaderboard"]) == 2
+    assert lb_hybrid.json()["leaderboard"][0]["rank"] == 1
+    assert lb_base.json()["leaderboard"][0]["rank"] == 1
+
+    # 6. Missing JD error cases -> 404
+    r_missing = client.post(
+        "/api/candidates/evaluate",
+        data={"job_id": "jd-nonexistent-999"},
+        files={"resume_file": ("alex.txt", io.BytesIO(resume_bytes), "text/plain")},
+    )
+    assert r_missing.status_code == 404
+    assert client.get("/api/analytics/leaderboard/jd-nonexistent-999").status_code == 404
+
     client.delete(f"/api/candidates/{d_no['candidate_id']}")
+    client.delete(f"/api/candidates/{d_yes['candidate_id']}")
     client.delete(f"/api/jobs/{job_id}")
 

@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "https://resume-screening-tvrt.onrender.com/api"
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? "/api" : "https://resume-screening-tvrt.onrender.com/api")
 ).replace(/\/$/, "");
 
 export const apiClient = axios.create({
@@ -221,7 +222,7 @@ export const fetchHealth = async (): Promise<HealthStatus> => {
 };
 
 export const fetchJobs = async (): Promise<JobProfile[]> => {
-  const res = await apiClient.get<JobProfile[]>("/jobs");
+  const res = await apiClient.get<JobProfile[]>("/jobs/");
   return res.data;
 };
 
@@ -231,7 +232,7 @@ export const fetchJob = async (jobId: string): Promise<JobProfile> => {
 };
 
 export const createJob = async (jobData: Partial<JobProfile>): Promise<JobProfile> => {
-  const res = await apiClient.post<JobProfile>("/jobs", jobData);
+  const res = await apiClient.post<JobProfile>("/jobs/", jobData);
   return res.data;
 };
 
@@ -257,7 +258,7 @@ export const rerankCandidates = async (jobId: string): Promise<any[]> => {
 
 export const fetchCandidates = async (jobId?: string): Promise<Candidate[]> => {
   const params = jobId ? { job_id: jobId } : {};
-  const res = await apiClient.get<Candidate[]>("/candidates", { params });
+  const res = await apiClient.get<Candidate[]>("/candidates/", { params });
   return res.data;
 };
 

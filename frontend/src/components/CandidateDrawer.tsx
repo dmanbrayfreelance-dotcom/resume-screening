@@ -27,7 +27,7 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
     } as any);
 
   const multimodal = candidate.multimodal_analysis || {};
-  const claims = evaluation.claim_verification || { aligned: [], mentioned_only_in_video: [], mentioned_only_in_resume: [], potential_discrepancy: [], recruiter_notes: [] };
+  const claims = evaluation.claim_verification || { credibility_score: 0, aligned: [], mentioned_only_in_video: [], mentioned_only_in_resume: [], potential_discrepancy: [], recruiter_notes: [] };
 
   const getScoreBadge = (score: number) => {
     if (score >= 85) return { bg: "bg-gradient-to-b from-[#EF8A62]/10 to-[#EF8A62]/5 border-[#EF8A62]/40 text-[#c8603a]", label: "Strong Hire" };
