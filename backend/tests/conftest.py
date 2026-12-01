@@ -41,3 +41,11 @@ else:
     transformers.pipeline = MagicMock(
         side_effect=RuntimeError("Transformers pipeline disabled in offline test mode")
     )
+
+    class _OfflineAutoStub:
+        @classmethod
+        def from_pretrained(cls, *args, **kwargs):
+            raise RuntimeError("HuggingFace AutoModel/AutoTokenizer disabled in offline test mode")
+
+    transformers.AutoTokenizer = _OfflineAutoStub
+    transformers.AutoModel = _OfflineAutoStub

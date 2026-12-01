@@ -46,13 +46,13 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 4 — Baselines (Abstract requirement)
-- [ ] Create `experiments/metrics.py` with MAP, nDCG@10, P@1, P@3, P@5, Precision, Recall, F1, Accuracy (threshold tuned on train folds only), latency, and peak memory
-- [ ] Evaluate BM25 (`rank-bm25`) baseline on 5 folds
-- [ ] Evaluate TF-IDF + cosine (`scikit-learn`) baseline on 5 folds
-- [ ] Evaluate Word2Vec averaged embeddings + cosine (`gensim`) baseline on 5 folds
-- [ ] Evaluate Zero-shot `bert-base-uncased` mean-pooled + cosine on 5 folds
-- [ ] Evaluate Zero-shot MiniLM (`sentence-transformers`) on 5 folds
-- [ ] Save `results/baselines.json` and `results/baselines.csv` (mean ± std over folds)
+- [x] Create `experiments/metrics.py` with MAP, nDCG@10, P@1, P@3, P@5, Precision, Recall, F1, Accuracy (threshold tuned on train folds only), latency, and peak memory — `experiments/metrics.py`
+- [x] Evaluate BM25 (`rank-bm25`) baseline on 5 folds — `experiments/run_baselines.py` -> MAP `0.9245 ± 0.0186`, F1 `0.8224 ± 0.0358`, Acc `0.768` (`results/baselines.json`)
+- [x] Evaluate TF-IDF + cosine (`scikit-learn`) baseline on 5 folds — `experiments/run_baselines.py` -> MAP `0.8968 ± 0.0185`, F1 `0.8452 ± 0.0106`, Acc `0.780` (`results/baselines.json`)
+- [x] Evaluate Word2Vec averaged embeddings + cosine (`gensim` / PyTorch Skip-Gram on train folds) baseline on 5 folds — `experiments/run_baselines.py` (`pytorch_skipgram` fallback on Python 3.14) -> MAP `0.9902 ± 0.0082`, F1 `0.8762 ± 0.0160`, Acc `0.830` (`results/baselines.json`)
+- [x] Evaluate Zero-shot `bert-base-uncased` mean-pooled + cosine on 5 folds — `experiments/run_baselines.py` -> MAP `0.9606 ± 0.0104`, F1 `0.8546 ± 0.0436`, Acc `0.818`, `0.6021s/res` (`results/baselines.json`)
+- [x] Evaluate Zero-shot MiniLM (`sentence-transformers`) on 5 folds — `experiments/run_baselines.py` -> MAP `0.9808 ± 0.0076`, F1 `0.8743 ± 0.0213`, Acc `0.856`, `0.1238s/res` (`results/baselines.json`)
+- [x] Save `results/baselines.json` and `results/baselines.csv` (mean ± std over folds) — `results/baselines.json`, `results/baselines.csv`
 
 ---
 
