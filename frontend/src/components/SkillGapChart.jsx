@@ -13,13 +13,7 @@ import {
   PolarAngleAxis,
   PolarRadiusAxis,
 } from "recharts";
-import { CandidateEvaluation } from "../api/client";
-
-interface SkillGapChartProps {
-  evaluation: CandidateEvaluation;
-}
-
-export const SkillGapChart: React.FC<SkillGapChartProps> = ({ evaluation }) => {
+export const SkillGapChart = ({ evaluation }) => {
   const components = evaluation.component_breakdown || {};
 
   const radarData = [

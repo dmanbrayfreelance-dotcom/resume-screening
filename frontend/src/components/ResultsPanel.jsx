@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { fetchExperimentResults, ExperimentResultsResponse } from "../api/client";
+import { fetchExperimentResults } from "../api/client";
 import {
   BarChart,
   Bar,
@@ -12,17 +12,17 @@ import {
 } from "recharts";
 import { FlaskConical, RefreshCw, ShieldCheck, Cpu, Clock, AlertCircle } from "lucide-react";
 
-const formatMeanStd = (metric: any, decimals = 4): string => {
+const formatMeanStd = (metric, decimals = 4) => {
   if (!metric || metric.mean === undefined || metric.mean === null) return "—";
   const meanStr = Number(metric.mean).toFixed(decimals);
   if (metric.std === undefined || metric.std === null) return meanStr;
   return `${meanStr} ± ${Number(metric.std).toFixed(decimals)}`;
 };
 
-export const ResultsPanel: React.FC = () => {
-  const [data, setData] = useState<ExperimentResultsResponse | null>(null);
+export const ResultsPanel = () => {
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
 
   const loadResults = async () => {
     setLoading(true);
@@ -30,7 +30,7 @@ export const ResultsPanel: React.FC = () => {
     try {
       const res = await fetchExperimentResults();
       setData(res);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.detail || "Could not load experiment results from API.");
     } finally {
       setLoading(false);
@@ -63,14 +63,10 @@ export const ResultsPanel: React.FC = () => {
     );
   }
 
-  const comparisonRows: Array<{
-    name: string;
-    agg: Record<string, any>;
-    tag: string;
-  }> = [];
+  const comparisonRows = [];
 
   if (data.baselines?.models) {
-    Object.entries(data.baselines.models).forEach(([name, entry]: [string, any]) => {
+    Object.entries(data.baselines.models).forEach(([name, entry]) => {
       comparisonRows.push({
         name,
         agg: entry.aggregated || {},
@@ -229,7 +225,7 @@ export const ResultsPanel: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100 font-mono">
-                {ablationEntries.map(([variant, payload]: [string, any]) => {
+                {ablationEntries.map(([variant, payload]) => {
                   const agg = payload.aggregated || {};
                   return (
                     <tr key={variant}>
@@ -310,7 +306,7 @@ export const ResultsPanel: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono">
-                  {latencyEntries.map(([backend, info]: [string, any]) => (
+                  {latencyEntries.map(([backend, info]) => (
                     <tr key={backend}>
                       <td className="py-2.5 px-3 font-sans font-bold text-slate-800">{backend}</td>
                       <td className="py-2.5 px-3">

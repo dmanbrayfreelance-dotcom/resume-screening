@@ -1,22 +1,16 @@
 import React, { useState } from "react";
-import { Candidate, CandidateEvaluation } from "../api/client";
 import { SkillGapChart } from "./SkillGapChart";
 import {
   X, Award, Video, FileCheck2, ShieldCheck, CheckCircle2,
   AlertTriangle, Lightbulb, MessageSquare, Sparkles,
 } from "lucide-react";
 
-interface CandidateDrawerProps {
-  candidate: Candidate | null;
-  onClose: () => void;
-}
-
-export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onClose }) => {
-  const [activeTab, setActiveTab] = useState<"scorecard" | "skills" | "multimodal" | "claims" | "anonymized">("scorecard");
+export const CandidateDrawer = ({ candidate, onClose }) => {
+  const [activeTab, setActiveTab] = useState("scorecard");
 
   if (!candidate) return null;
 
-  const evaluation: CandidateEvaluation =
+  const evaluation =
     candidate.evaluations?.[0] || ({
       overall_fit_score: 75.0, recommendation: "Review", is_advisory_only: true,
       component_breakdown: {},
@@ -24,12 +18,12 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
       claim_verification: { credibility_score: 85.0, aligned: [], mentioned_only_in_video: [], mentioned_only_in_resume: [], potential_discrepancy: [], recruiter_notes: [] },
       strengths: [], areas_for_probing: [], recruiter_executive_summary: "",
       evaluated_at: new Date().toISOString(),
-    } as any);
+    });
 
   const multimodal = candidate.multimodal_analysis || {};
   const claims = evaluation.claim_verification || { credibility_score: 0, aligned: [], mentioned_only_in_video: [], mentioned_only_in_resume: [], potential_discrepancy: [], recruiter_notes: [] };
 
-  const getScoreBadge = (score: number) => {
+  const getScoreBadge = (score) => {
     if (score >= 85) return { bg: "bg-gradient-to-b from-[#EF8A62]/10 to-[#EF8A62]/5 border-[#EF8A62]/40 text-[#c8603a]", label: "Strong Hire" };
     if (score >= 70) return { bg: "bg-gradient-to-b from-[#67A9CF]/10 to-[#67A9CF]/5 border-[#67A9CF]/40 text-[#3f7fa0]", label: "Hire" };
     if (score >= 55) return { bg: "bg-amber-50 border-amber-300 text-amber-700", label: "Review" };
@@ -44,7 +38,7 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
     { id: "multimodal", label: "Speech", icon: Video },
     { id: "claims", label: "Claims", icon: FileCheck2 },
     { id: "anonymized", label: "Fairness", icon: ShieldCheck },
-  ] as const;
+  ];
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/50 backdrop-blur-sm flex justify-end">

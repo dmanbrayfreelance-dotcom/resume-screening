@@ -1,14 +1,9 @@
 import React, { useState } from "react";
-import { FairnessAuditReport, downloadExport } from "../api/client";
+import { downloadExport } from "../api/client";
 import { ShieldCheck, AlertTriangle, Download, TrendingUp } from "lucide-react";
 
-interface FairnessPanelProps {
-  jobId: string;
-  auditReport: FairnessAuditReport | null;
-}
-
-export const FairnessPanel: React.FC<FairnessPanelProps> = ({ jobId, auditReport }) => {
-  const [simulatedThreshold, setSimulatedThreshold] = useState<number>(75);
+export const FairnessPanel = ({ jobId, auditReport }) => {
+  const [simulatedThreshold, setSimulatedThreshold] = useState(75);
 
   if (!auditReport) {
     return (

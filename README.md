@@ -115,7 +115,7 @@ Key settings in `.env`:
 ```powershell
 Set-Location frontend
 npm install
-npm run build      # Runs strict tsc --noEmit && vite build
+npm run build      # Runs the Vite production build
 ```
 
 ---

@@ -1,14 +1,7 @@
 import React from "react";
-import { HealthStatus } from "../api/client";
 import { Sparkles, Zap, Briefcase } from "lucide-react";
 
-interface NavbarProps {
-  systemStatus: HealthStatus | null;
-  onOpenIngest?: () => void;
-  onOpenCreateJob?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({
+export const Navbar = ({
   systemStatus,
   onOpenIngest,
   onOpenCreateJob,

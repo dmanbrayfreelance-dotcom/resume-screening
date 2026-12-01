@@ -6,11 +6,6 @@ import {
   fetchFairnessAudit,
   fetchCandidate,
   downloadExport,
-  JobProfile,
-  HealthStatus,
-  LeaderboardItem,
-  FairnessAuditReport,
-  Candidate,
 } from "../api/client";
 import { LeaderboardTable } from "../components/LeaderboardTable";
 import { UploadPanel } from "../components/UploadPanel";
@@ -37,23 +32,18 @@ import {
   FlaskConical,
 } from "lucide-react";
 
-interface DashboardPageProps {
-  registerOpenCreateJob?: (fn: () => void) => void;
-  registerOpenIngest?: (fn: () => void) => void;
-}
+export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }) {
+  const [health, setHealth] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [currentJob, setCurrentJob] = useState(null);
+  const [leaderboard, setLeaderboard] = useState([]);
+  const [fairnessReport, setFairnessReport] = useState(null);
+  const [selectedCandidate, setSelectedCandidate] = useState(null);
+  const [rankingMode, setRankingMode] = useState("hybrid");
 
-export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: DashboardPageProps) {
-  const [health, setHealth] = useState<HealthStatus | null>(null);
-  const [jobs, setJobs] = useState<JobProfile[]>([]);
-  const [currentJob, setCurrentJob] = useState<JobProfile | null>(null);
-  const [leaderboard, setLeaderboard] = useState<LeaderboardItem[]>([]);
-  const [fairnessReport, setFairnessReport] = useState<FairnessAuditReport | null>(null);
-  const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
-  const [rankingMode, setRankingMode] = useState<"hybrid" | "base">("hybrid");
-
-  const [activeTab, setActiveTab] = useState<"leaderboard" | "ingest" | "rubric" | "fairness" | "results">("leaderboard");
+  const [activeTab, setActiveTab] = useState("leaderboard");
   const [loading, setLoading] = useState(true);
-  const [exporting, setExporting] = useState<"csv" | "json" | null>(null);
+  const [exporting, setExporting] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [showCreateJobModal, setShowCreateJobModal] = useState(false);
 
@@ -68,7 +58,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
           setJobs(jobsRes.value);
           setCurrentJob(jobsRes.value[0]);
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error("Dashboard init failed", err);
       } finally {
         setLoading(false);
@@ -87,7 +77,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     }
   }, [registerOpenCreateJob, registerOpenIngest]);
 
-  const loadJobData = useCallback(async (jobId: string, mode: "hybrid" | "base" = rankingMode) => {
+  const loadJobData = useCallback(async (jobId, mode = rankingMode) => {
     setRefreshing(true);
     try {
       const [lbRes, fairnessRes] = await Promise.allSettled([
@@ -109,7 +99,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     if (currentJob?.job_id) loadJobData(currentJob.job_id, rankingMode);
   }, [currentJob?.job_id, rankingMode, loadJobData]);
 
-  const handleSelectCandidate = async (candidateId: string) => {
+  const handleSelectCandidate = async (candidateId) => {
     try {
       const cand = await fetchCandidate(candidateId);
       setSelectedCandidate(cand);
@@ -118,7 +108,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     }
   };
 
-  const handleEvaluationComplete = async (evaluatedCandidate: any) => {
+  const handleEvaluationComplete = async (evaluatedCandidate) => {
     if (currentJob) await loadJobData(currentJob.job_id);
     if (evaluatedCandidate?.candidate_id) {
       try {
@@ -130,19 +120,19 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     }
   };
 
-  const handleJobUpdated = (updatedJob: JobProfile) => {
+  const handleJobUpdated = (updatedJob) => {
     setCurrentJob(updatedJob);
     setJobs((prev) => prev.map((j) => (j.job_id === updatedJob.job_id ? updatedJob : j)));
     loadJobData(updatedJob.job_id);
   };
 
-  const handleJobCreated = (newJob: JobProfile) => {
+  const handleJobCreated = (newJob) => {
     setJobs((prev) => [newJob, ...prev]);
     setCurrentJob(newJob);
     loadJobData(newJob.job_id);
   };
 
-  const handleExport = async (format: "csv" | "json") => {
+  const handleExport = async (format) => {
     if (!currentJob) return;
     setExporting(format);
     try {
@@ -168,7 +158,7 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     { id: "rubric", label: "Job Rubric & Weights", icon: Sliders },
     { id: "fairness", label: `Fairness Audit (${fairnessReport?.sample_size || 0})`, icon: ShieldCheck },
     { id: "results", label: "Experiment Results", icon: FlaskConical },
-  ] as const;
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">

@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { JobProfile, ScoringWeights, updateJobWeights, rerankCandidates } from "../api/client";
+import { updateJobWeights, rerankCandidates } from "../api/client";
 import { Sliders, RefreshCw, CheckCircle2, Plus } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { CreateJobModal } from "../components/CreateJobModal";
 
-interface JobRubricPageProps {
-  currentJob: JobProfile | null;
-  onJobUpdated: (updatedJob: JobProfile) => void;
-  onJobCreated?: (newJob: JobProfile) => void;
-}
-
 const COLORS = ["#EF8A62", "#67A9CF", "#f6b89f", "#9ecbe3", "#c8603a", "#4a8db5", "#e29578"];
 
-export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobUpdated, onJobCreated }) => {
-  const [weights, setWeights] = useState<ScoringWeights>({
+export const JobRubricPage = ({ currentJob, onJobUpdated, onJobCreated }) => {
+  const [weights, setWeights] = useState({
     skill_match: 0.35,
     experience_match: 0.25,
     education_match: 0.05,
@@ -41,7 +35,7 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
     }
   }, [currentJob]);
 
-  const handleSliderChange = (key: keyof ScoringWeights, val: number) => {
+  const handleSliderChange = (key, val) => {
     setWeights((prev) => ({ ...prev, [key]: Math.round(val * 100) / 100 }));
     setSaveSuccess(false);
   };
@@ -101,13 +95,13 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
   ];
 
   const sliders = [
-    { key: "skill_match" as const, label: "1. Skill Coverage & Taxonomy Overlap", desc: "Rewards exact required skills and adjacent framework taxonomy matches.", accent: "#EF8A62", max: 0.80 },
-    { key: "experience_match" as const, label: "2. Career Experience & Semantic Fit", desc: "Dense vector embedding similarity between project achievements and JD responsibilities.", accent: "#67A9CF", max: 0.80 },
-    { key: "education_match" as const, label: "3. Education & Qualifications Alignment", desc: "Degree and academic field alignment with target job education criteria.", accent: "#f6b89f", max: 0.40 },
-    { key: "semantic_fit" as const, label: "4. Holistic Resume-JD Semantic Similarity", desc: "Full-document contextual similarity against job overview and requirements.", accent: "#9ecbe3", max: 0.60 },
-    { key: "multimodal_presentation" as const, label: "5. Speech Cadence, Prosody & Delivery", desc: "Optimal speaking rate (115–165 WPM), low filler-word frequency, and acoustic clarity.", accent: "#EF8A62", max: 0.60 },
-    { key: "sentiment_engagement" as const, label: "6. Interview Sentiment & Constructive Tone", desc: "Verbal engagement, optimism, and proactive problem-solving sentiment during responses.", accent: "#67A9CF", max: 0.40 },
-    { key: "claim_credibility" as const, label: "7. Cross-Modal Claim Consistency", desc: "Penalizes inflated experience claims spoken in video but absent from written CV.", accent: "#c8603a", max: 0.50 },
+    { key: "skill_match", label: "1. Skill Coverage & Taxonomy Overlap", desc: "Rewards exact required skills and adjacent framework taxonomy matches.", accent: "#EF8A62", max: 0.80 },
+    { key: "experience_match", label: "2. Career Experience & Semantic Fit", desc: "Dense vector embedding similarity between project achievements and JD responsibilities.", accent: "#67A9CF", max: 0.80 },
+    { key: "education_match", label: "3. Education & Qualifications Alignment", desc: "Degree and academic field alignment with target job education criteria.", accent: "#f6b89f", max: 0.40 },
+    { key: "semantic_fit", label: "4. Holistic Resume-JD Semantic Similarity", desc: "Full-document contextual similarity against job overview and requirements.", accent: "#9ecbe3", max: 0.60 },
+    { key: "multimodal_presentation", label: "5. Speech Cadence, Prosody & Delivery", desc: "Optimal speaking rate (115–165 WPM), low filler-word frequency, and acoustic clarity.", accent: "#EF8A62", max: 0.60 },
+    { key: "sentiment_engagement", label: "6. Interview Sentiment & Constructive Tone", desc: "Verbal engagement, optimism, and proactive problem-solving sentiment during responses.", accent: "#67A9CF", max: 0.40 },
+    { key: "claim_credibility", label: "7. Cross-Modal Claim Consistency", desc: "Penalizes inflated experience claims spoken in video but absent from written CV.", accent: "#c8603a", max: 0.50 },
   ];
 
   return (

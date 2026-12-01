@@ -1,21 +1,15 @@
 import React, { useState, useRef } from "react";
-import { evaluateCandidate, JobProfile } from "../api/client";
+import { evaluateCandidate } from "../api/client";
 import { UploadCloud, FileText, Video, CheckCircle2, AlertCircle, Loader2, Sparkles } from "lucide-react";
 
-interface UploadPanelProps {
-  currentJob: JobProfile | null;
-  defaultRankingMode?: "hybrid" | "base";
-  onEvaluationComplete: (evaluatedCandidate: any) => void;
-}
-
-export const UploadPanel: React.FC<UploadPanelProps> = ({
+export const UploadPanel = ({
   currentJob,
   defaultRankingMode = "hybrid",
   onEvaluationComplete,
 }) => {
-  const [resumeFile, setResumeFile] = useState<File | null>(null);
-  const [videoFile, setVideoFile] = useState<File | null>(null);
-  const [rankingMode, setRankingMode] = useState<"hybrid" | "base">(defaultRankingMode);
+  const [resumeFile, setResumeFile] = useState(null);
+  const [videoFile, setVideoFile] = useState(null);
+  const [rankingMode, setRankingMode] = useState(defaultRankingMode);
   const [enableMultimodal, setEnableMultimodal] = useState(false);
   const [enableProsodySentiment, setEnableProsodySentiment] = useState(true);
   const [enableClaimVerification, setEnableClaimVerification] = useState(true);
@@ -25,15 +19,15 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({
   const [location, setLocation] = useState("");
 
   const [uploading, setUploading] = useState(false);
-  const [progressStage, setProgressStage] = useState<string>("");
+  const [progressStage, setProgressStage] = useState("");
   const [progressPct, setProgressPct] = useState(0);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [successData, setSuccessData] = useState<any | null>(null);
+  const [errorMsg, setErrorMsg] = useState(null);
+  const [successData, setSuccessData] = useState(null);
 
-  const resumeInputRef = useRef<HTMLInputElement>(null);
-  const videoInputRef = useRef<HTMLInputElement>(null);
+  const resumeInputRef = useRef(null);
+  const videoInputRef = useRef(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!currentJob) { setErrorMsg("Please select or create an active Job Description first."); return; }
     if (!resumeFile) { setErrorMsg("Please provide a resume document (PDF, DOCX, or TXT)."); return; }
@@ -84,7 +78,7 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({
       setName(""); setEmail(""); setPhone(""); setLocation("");
       if (resumeInputRef.current) resumeInputRef.current.value = "";
       if (videoInputRef.current) videoInputRef.current.value = "";
-    } catch (err: any) {
+    } catch (err) {
       console.error("Evaluation failed", err);
       setErrorMsg(err.response?.data?.detail || "Failed to process candidate submission.");
     } finally {

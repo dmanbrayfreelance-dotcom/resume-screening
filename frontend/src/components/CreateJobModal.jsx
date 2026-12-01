@@ -1,15 +1,8 @@
 import React, { useState } from "react";
-import { JobProfile, ScoringWeights, createJob } from "../api/client";
+import { createJob } from "../api/client";
 import { PlusCircle, X, Sparkles, Briefcase, MapPin, Building, GraduationCap, Award } from "lucide-react";
 
-interface CreateJobModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onJobCreated: (newJob: JobProfile) => void;
-  initialWeights?: ScoringWeights;
-}
-
-export const CreateJobModal: React.FC<CreateJobModalProps> = ({
+export const CreateJobModal = ({
   isOpen,
   onClose,
   onJobCreated,
@@ -27,11 +20,11 @@ export const CreateJobModal: React.FC<CreateJobModalProps> = ({
   const [responsibilities, setResponsibilities] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim()) {
       setErrorMsg("Job Title is required.");
@@ -95,7 +88,7 @@ export const CreateJobModal: React.FC<CreateJobModalProps> = ({
       setRequiredSkills("");
       setPreferredSkills("");
       setResponsibilities("");
-    } catch (err: any) {
+    } catch (err) {
       console.error("Failed to create job", err);
       setErrorMsg(err.response?.data?.detail || "Failed to create job profile.");
     } finally {

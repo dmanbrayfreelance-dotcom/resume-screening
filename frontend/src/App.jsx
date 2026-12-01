@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Navbar } from "./components/Navbar";
 import { DashboardPage } from "./pages/DashboardPage";
-import { fetchHealth, HealthStatus } from "./api/client";
+import { fetchHealth } from "./api/client";
 
 export default function App() {
-  const [systemStatus, setSystemStatus] = useState<HealthStatus | null>(null);
-  const openCreateJobRef = useRef<(() => void) | null>(null);
-  const openIngestRef = useRef<(() => void) | null>(null);
+  const [systemStatus, setSystemStatus] = useState(null);
+  const openCreateJobRef = useRef(null);
+  const openIngestRef = useRef(null);
 
   useEffect(() => {
     fetchHealth()

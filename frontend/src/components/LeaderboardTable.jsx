@@ -1,21 +1,14 @@
 import React, { useState } from "react";
-import { LeaderboardItem } from "../api/client";
 import { Search, AlertTriangle, CheckCircle, ChevronRight } from "lucide-react";
 
-interface LeaderboardTableProps {
-  items: LeaderboardItem[];
-  rankingMode?: "hybrid" | "base";
-  onSelectCandidate: (candidateId: string) => void;
-}
-
-export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
+export const LeaderboardTable = ({
   items,
   rankingMode = "hybrid",
   onSelectCandidate,
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [sortBy, setSortBy] = useState<"score" | "similarity" | "coverage" | "credibility">("score");
+  const [sortBy, setSortBy] = useState("score");
 
   const filteredItems = items
     .filter((item) => {
@@ -36,7 +29,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
       return b.overall_fit_score - a.overall_fit_score;
     });
 
-  const getBadgeStyle = (rec: string) => {
+  const getBadgeStyle = (rec) => {
     switch (rec.toLowerCase()) {
       case "strong hire":
         return "bg-gradient-to-r from-[#EF8A62]/15 to-[#EF8A62]/5 text-[#c8603a] border-[#EF8A62]/40";
@@ -49,7 +42,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
     }
   };
 
-  const getRankDisplay = (rank: number) => {
+  const getRankDisplay = (rank) => {
     if (rank === 1) return { style: "bg-gradient-to-br from-[#EF8A62] to-[#e06535] text-white shadow-md shadow-[#EF8A62]/30", label: "🥇" };
     if (rank === 2) return { style: "bg-gradient-to-br from-[#67A9CF] to-[#4a8db5] text-white shadow-md shadow-[#67A9CF]/30", label: "🥈" };
     if (rank === 3) return { style: "bg-gradient-to-br from-slate-400 to-slate-500 text-white shadow-md shadow-slate-400/30", label: "🥉" };
@@ -87,7 +80,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
 
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
+            onChange={(e) => setSortBy(e.target.value)}
             className="text-xs bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-slate-700 font-medium hover:border-slate-300 cursor-pointer"
           >
             <option value="score">
