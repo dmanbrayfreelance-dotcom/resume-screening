@@ -154,6 +154,7 @@ async def evaluate_candidate(
     job_id: str = Form(..., description="Target Job Profile ID"),
     resume_file: UploadFile = File(..., description="Candidate resume PDF/DOCX/TXT"),
     video_file: Optional[UploadFile] = File(None, description="Optional MP4/WEBM video resume"),
+    ranking_mode: str = Form("hybrid", description="'hybrid' (enhanced) or 'base' (pure cosine 0-1)"),
     name: Optional[str] = Form(None),
     email: Optional[str] = Form(None),
     phone: Optional[str] = Form(None),
@@ -162,8 +163,14 @@ async def evaluate_candidate(
     """
     End-to-end multimodal screening endpoint:
     Validates uploads, parses resume, extracts skills, optionally processes video interview,
-    and computes unified hybrid scoring (dropping multimodal weights for text-only candidates).
+    computes pure semantic 0-1 similarity alongside unified hybrid scoring.
     """
+    normalized_mode = ranking_mode.strip().lower()
+    if normalized_mode not in {"hybrid", "base"}:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="ranking_mode must be 'hybrid' or 'base'.",
+        )
     # 1. Verify Job Profile
     jobs_col = get_collection(COLLECTION_JOBS)
     job_doc = await jobs_col.find_one({"job_id": job_id})
@@ -246,10 +253,14 @@ async def evaluate_candidate(
                 except Exception:
                     pass
 
-    # 5. Semantic Matching against Job Description
+    # 5. Semantic Matching against Job Description (both pure 0-1 cosine and section-weighted)
     sections_dict = parsed_resume.sections.model_dump()
     sections_dict["raw_text"] = parsed_resume.raw_text
 
+    pure_semantic = semantic_matcher.evaluate_pure_semantic(
+        resume_text=parsed_resume.raw_text,
+        jd_data=job_doc,
+    )
     semantic_result = semantic_matcher.evaluate_match(
         candidate_sections=sections_dict,
         candidate_skills=candidate_skills,
@@ -266,6 +277,12 @@ async def evaluate_candidate(
         prosody=prosody_result,
         claim_verification=claim_result,
         custom_weights=job_doc.get("scoring_weights"),
+    )
+
+    effective_fit_score = (
+        pure_semantic["overall_fit_score"]
+        if normalized_mode == "base"
+        else hybrid_score.overall_score
     )
 
     # 7. Anonymized Fairness View
@@ -296,11 +313,16 @@ async def evaluate_candidate(
     evaluation_record = {
         "evaluation_id": f"eval-{uuid.uuid4().hex[:8]}",
         "job_id": job_id,
-        "overall_fit_score": hybrid_score.overall_score,
+        "ranking_mode": normalized_mode,
+        "similarity_score": pure_semantic["similarity_score"],
+        "overall_fit_score": effective_fit_score,
+        "hybrid_fit_score": hybrid_score.overall_score,
         "recommendation": hybrid_score.recommendation,
         "is_advisory_only": True,
         "has_multimodal": hybrid_score.has_multimodal,
         "embedding_source": semantic_result.embedding_source,
+        "extraction_method": parsed_resume.extraction_method,
+        "ocr_used": parsed_resume.ocr_used,
         "component_breakdown": {k: v.model_dump() for k, v in hybrid_score.components.items()},
         "skill_gap": semantic_result.skill_gap.model_dump(),
         "claim_verification": claim_dump,
@@ -355,11 +377,15 @@ async def evaluate_candidate(
         "candidate_id": candidate_id,
         "candidate_name": candidate_name,
         "job_id": job_id,
-        "overall_fit_score": hybrid_score.overall_score,
+        "ranking_mode": normalized_mode,
+        "similarity_score": pure_semantic["similarity_score"],
+        "overall_fit_score": effective_fit_score,
         "recommendation": hybrid_score.recommendation,
         "is_advisory_only": True,
         "has_multimodal": hybrid_score.has_multimodal,
         "embedding_source": semantic_result.embedding_source,
+        "extraction_method": parsed_resume.extraction_method,
+        "ocr_used": parsed_resume.ocr_used,
         "components": {k: v.model_dump() for k, v in hybrid_score.components.items()},
         "skill_gap": semantic_result.skill_gap.model_dump(),
         "claim_verification": claim_dump,

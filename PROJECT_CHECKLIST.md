@@ -27,12 +27,12 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 2 — Abstract-Compliant Text Pipeline
-- [ ] PDF extraction: PyPDF2 primary, `pdfminer.six` fallback, PyMuPDF (`fitz`) last fallback
-- [ ] NLTK preprocessing actively used in matching/pipeline: URL/special-char removal, stopwords, lemmatization, preserving protected tech terms
-- [ ] OCR for scanned PDFs: if extracted text < 50 chars, run `pdf2image` + `pytesseract`; document Windows Tesseract setup; add test with scanned sample (skip if Tesseract missing)
-- [ ] `bert-base-uncased` encoder module (`backend/app/services/nlp/bert_encoder.py`): BERT tokenizer + mean pooling + L2 normalization (768-d), selectable via `EMBEDDING_BACKEND=bert|minilm|finetuned`
-- [ ] Pure-BERT ranking mode: endpoint/flag ranking candidates by `cosine(resume, JD)` alone in [0, 1] alongside hybrid enhanced mode
-- [ ] Document FastAPI vs Flask/Django choice in docs and abstract revision note (confirm preference with user)
+- [x] PDF extraction: PyPDF2 primary, `pdfminer.six` fallback, PyMuPDF (`fitz`) last fallback — `backend/app/services/ingestion/resume_parser.py:_extract_pdf`, verified by `test_resume_parser_pdf_pypdf2_and_pdfminer_fallback`
+- [x] NLTK preprocessing actively used in matching/pipeline: URL/special-char removal, stopwords, lemmatization, preserving protected tech terms — `backend/app/services/nlp/preprocessor.py`, `backend/app/services/nlp/matcher.py`, verified by `test_nlp_preprocessor_strips_urls_and_lemmatizes` & `test_nlp_preprocessor_protected_tech_terms`
+- [x] OCR for scanned PDFs: if extracted text < 50 chars, run `pdf2image` + `pytesseract`; document Windows Tesseract setup; add test with scanned sample (skip if Tesseract missing) — `backend/app/services/ingestion/resume_parser.py:_extract_pdf_via_ocr`, `docs/OCR_WINDOWS_SETUP.md`, verified by `test_resume_parser_ocr_trigger_when_text_short` (PASSED) & `test_resume_parser_scanned_pdf_ocr` (SKIPPED cleanly when Tesseract/Poppler missing)
+- [x] `bert-base-uncased` encoder module (`backend/app/services/nlp/bert_encoder.py`): BERT tokenizer + mean pooling + L2 normalization (768-d), selectable via `EMBEDDING_BACKEND=bert|minilm|finetuned` — `backend/app/services/nlp/bert_encoder.py`, `backend/app/services/nlp/matcher.py`, `backend/app/core/config.py`, verified by `test_bert_encoder_shape_and_l2_normalization` & `test_embedding_backend_selector_options`
+- [x] Pure-BERT ranking mode: endpoint/flag ranking candidates by `cosine(resume, JD)` alone in [0, 1] alongside hybrid enhanced mode — `matcher.py:evaluate_pure_semantic`, `candidates.py` (`ranking_mode="base"|"hybrid"`), `analytics.py` (`GET /leaderboard/{job_id}?mode=base|hybrid`), verified by `test_pure_semantic_ranking_mode_returns_zero_to_one` & `test_api_candidate_evaluate_and_rerank`
+- [x] Document FastAPI vs Flask/Django choice in docs and abstract revision note (confirm preference with user) — `docs/ABSTRACT_REVISION.md`
 
 ---
 

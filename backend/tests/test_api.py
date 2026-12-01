@@ -148,12 +148,20 @@ def test_api_candidate_evaluate_and_rerank(client):
     assert len(reranked_list) >= 1
     assert reranked_list[0]["candidate_id"] == candidate_id
 
-    # 5. Analytics Leaderboard
+    # 5. Analytics Leaderboard (both hybrid and pure-BERT base mode)
     leaderboard_res = client.get(f"/api/analytics/leaderboard/{job_id}")
     assert leaderboard_res.status_code == 200
     lb_data = leaderboard_res.json()
+    assert lb_data["ranking_mode"] == "hybrid"
     assert lb_data["total_candidates"] >= 1
     assert lb_data["leaderboard"][0]["rank"] == 1
+    assert 0.0 <= lb_data["leaderboard"][0]["similarity_score"] <= 1.0
+
+    lb_base_res = client.get(f"/api/analytics/leaderboard/{job_id}?mode=base")
+    assert lb_base_res.status_code == 200
+    lb_base = lb_base_res.json()
+    assert lb_base["ranking_mode"] == "base"
+    assert 0.0 <= lb_base["leaderboard"][0]["similarity_score"] <= 1.0
 
     # 6. Analytics Fairness Audit
     fairness_res = client.get(f"/api/analytics/fairness/{job_id}")

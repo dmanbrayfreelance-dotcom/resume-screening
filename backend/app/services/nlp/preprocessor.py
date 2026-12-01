@@ -1,7 +1,10 @@
+import logging
 import re
 import unicodedata
 from typing import List, Set
 from pydantic import BaseModel, Field
+
+logger = logging.getLogger("app.services.nlp.preprocessor")
 
 # Protected technical terms that must NOT be aggressively split or stripped
 PROTECTED_TECH_TERMS = {
@@ -36,6 +39,9 @@ PROTECTED_TECH_TERMS = {
     "hugging face",
 }
 
+URL_REGEX = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
+EMAIL_STRIP_REGEX = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+
 # Standard English stopwords fallback
 DEFAULT_STOPWORDS: Set[str] = {
     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are",
@@ -54,10 +60,9 @@ DEFAULT_STOPWORDS: Set[str] = {
     "we'll", "we're", "we've", "were", "weren't", "what", "what's", "when", "when's", "where",
     "where's", "which", "while", "who", "who's", "whom", "why", "why's", "with", "won't",
     "would", "wouldn't", "you", "you'd", "you'll", "you're", "you've", "your", "yours",
-    "yourself", "yourselves"
+    "yourself", "yourselves",
 }
 
-# Suffixes for basic morphological lemmatizer fallback
 LEMMA_SUFFIX_RULES = [
     ("sses", "ss"),
     ("ies", "y"),
@@ -81,29 +86,32 @@ class PreprocessedOutput(BaseModel):
     filtered_tokens: List[str]
     lemmatized_tokens: List[str]
     preserved_tech_terms: List[str] = Field(default_factory=list)
+    preprocessed_text: str = ""
 
 
 class NLPPreprocessorService:
     """
-    Normalizes textual artifacts, cleans noisy formatting, extracts tokens while protecting
-    domain-critical technology terms (e.g. C++, .NET, CI/CD, Node.js), and applies lemmatization.
+    Normalizes textual artifacts, strips URLs and noisy special characters,
+    tokenizes using NLTK (with protected technical keywords intact), removes stopwords,
+    and applies WordNet lemmatization.
     """
 
     def __init__(self):
         self._stopwords = self._init_stopwords()
         self._lemmatizer = self._init_lemmatizer()
+        self._nltk_tokenizer = self._init_tokenizer()
 
     def _init_stopwords(self) -> Set[str]:
         try:
             from nltk.corpus import stopwords
 
             words = set(stopwords.words("english"))
-            # Ensure protected tech terms are NEVER filtered as stopwords
             for term in PROTECTED_TECH_TERMS:
                 words.discard(term)
                 words.discard(term.lower())
             return words
-        except Exception:
+        except Exception as exc:
+            logger.warning(f"NLTK stopwords unavailable ({exc}); using default stopword set.")
             return set(DEFAULT_STOPWORDS)
 
     def _init_lemmatizer(self):
@@ -111,36 +119,48 @@ class NLPPreprocessorService:
             from nltk.stem import WordNetLemmatizer
 
             lemmatizer = WordNetLemmatizer()
-            # Test if WordNet is downloaded
             lemmatizer.lemmatize("testing")
             return lemmatizer
-        except Exception:
+        except Exception as exc:
+            logger.warning(f"NLTK WordNetLemmatizer unavailable ({exc}); using suffix fallback.")
             return None
 
-    def clean_text(self, text: str) -> str:
+    def _init_tokenizer(self):
+        try:
+            from nltk.tokenize import word_tokenize
+
+            word_tokenize("check nltk punkt")
+            return word_tokenize
+        except Exception as exc:
+            logger.warning(f"NLTK word_tokenize unavailable ({exc}); using regex fallback.")
+            return None
+
+    def clean_text(self, text: str, strip_urls: bool = True) -> str:
         """
-        Removes noisy Unicode artifacts, smart quotes, bullet marks, and unified linebreaks.
+        Removes URLs, noisy Unicode artifacts, smart quotes, bullet marks, and extraneous symbols
+        while normalizing whitespace.
         """
         if not text:
             return ""
 
-        # Normalize unicode (NFKC)
         text = unicodedata.normalize("NFKC", text)
 
-        # Replace smart quotes and special typographical marks
+        if strip_urls:
+            text = URL_REGEX.sub(" ", text)
+            text = EMAIL_STRIP_REGEX.sub(" ", text)
+
         text = text.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
         text = text.replace("–", "-").replace("—", "-").replace("…", "...")
-        text = re.sub(r"[\u2022\u2023\u25E6\u2043\u2219▪•◆*]", " ", text)  # Bullet characters
+        text = re.sub(r"[\u2022\u2023\u25E6\u2043\u2219▪•◆*|_~`^]", " ", text)
 
-        # Normalize whitespace
         text = re.sub(r"[ \t]+", " ", text)
         text = re.sub(r"\n\s*\n+", "\n\n", text)
         return text.strip()
 
     def tokenize(self, text: str) -> tuple[List[str], List[str]]:
         """
-        Extracts tokens while preserving compound technical keywords.
-        Returns (tokens, preserved_tech_terms).
+        Extracts tokens via NLTK word_tokenize (or regex fallback) while preserving
+        compound technical keywords (C++, .NET, Node.js, CI/CD, etc.).
         """
         if not text:
             return [], []
@@ -148,38 +168,38 @@ class NLPPreprocessorService:
         cleaned = self.clean_text(text)
         lowered = cleaned.lower()
 
-        # Step 1: Detect and mask protected tech terms
         preserved_found: List[str] = []
         placeholder_map = {}
 
-        # Sort protected terms by length descending to match longest first (e.g. asp.net before .net)
         sorted_terms = sorted(PROTECTED_TECH_TERMS, key=len, reverse=True)
-
         masked_text = lowered
         for i, term in enumerate(sorted_terms):
             pattern = rf"(?<!\w){re.escape(term)}(?!\w)"
             if re.search(pattern, masked_text):
-                placeholder = f"__PROTECTED_TECH_{i}__"
-                placeholder_map[placeholder] = term
+                placeholder = f"PROTECTEDTECH{i}TOKEN"
+                placeholder_map[placeholder.lower()] = term
                 preserved_found.append(term)
                 masked_text = re.sub(pattern, f" {placeholder} ", masked_text)
 
-        # Step 2: Split remaining alphanumeric words
-        raw_tokens = re.findall(r"[A-Za-z0-9_#+.-]+|\S", masked_text)
+        if self._nltk_tokenizer is not None:
+            try:
+                raw_tokens = self._nltk_tokenizer(masked_text)
+            except Exception:
+                raw_tokens = re.findall(r"[A-Za-z0-9_#+.-]+|\S", masked_text)
+        else:
+            raw_tokens = re.findall(r"[A-Za-z0-9_#+.-]+|\S", masked_text)
 
-        # Step 3: Unmask placeholders
         final_tokens: List[str] = []
         for t in raw_tokens:
             cleaned_t = t.strip(".,;:()[]{}\"'")
             if not cleaned_t:
                 continue
 
-            if cleaned_t in placeholder_map:
-                final_tokens.append(placeholder_map[cleaned_t])
+            if cleaned_t.lower() in placeholder_map:
+                final_tokens.append(placeholder_map[cleaned_t.lower()])
             elif cleaned_t in PROTECTED_TECH_TERMS:
                 final_tokens.append(cleaned_t)
             else:
-                # Remove purely punctuation tokens
                 if re.match(r"^[^\w]+$", cleaned_t) and cleaned_t not in {"c++", "c#"}:
                     continue
                 final_tokens.append(cleaned_t)
@@ -198,9 +218,7 @@ class NLPPreprocessorService:
         return filtered
 
     def lemmatize(self, tokens: List[str]) -> List[str]:
-        """
-        Lemmatizes tokens to root form while strictly keeping tech terms intact.
-        """
+        """Lemmatizes tokens to root form while keeping protected tech terms intact."""
         lemmatized = []
         for token in tokens:
             t_lower = token.lower()
@@ -216,18 +234,17 @@ class NLPPreprocessorService:
         return lemmatized
 
     def _rule_based_lemma(self, word: str) -> str:
-        """Deterministic morphological stemming/lemmatization fallback."""
+        """Deterministic morphological lemmatization fallback."""
         w = word.lower()
         if len(w) <= 3:
             return word
-
         for suffix, replacement in LEMMA_SUFFIX_RULES:
             if w.endswith(suffix) and len(w) > len(suffix) + 2:
                 return w[: -len(suffix)] + replacement
         return word
 
     def preprocess(self, text: str) -> PreprocessedOutput:
-        """Full end-to-end NLP preprocessing pipeline."""
+        """Full end-to-end NLTK NLP preprocessing pipeline."""
         normalized = self.clean_text(text)
         tokens, preserved = self.tokenize(normalized)
         filtered = self.filter_stopwords(tokens)
@@ -239,8 +256,15 @@ class NLPPreprocessorService:
             filtered_tokens=filtered,
             lemmatized_tokens=lemmas,
             preserved_tech_terms=preserved,
+            preprocessed_text=" ".join(lemmas),
         )
 
+    def preprocess_for_matching(self, text: str) -> str:
+        """Returns cleaned, stopword-removed, lemmatized text ready for embedding/scoring."""
+        if not text or not text.strip():
+            return ""
+        out = self.preprocess(text)
+        return out.preprocessed_text or out.normalized_text
 
-# Global singleton preprocessor instance
+
 nlp_preprocessor = NLPPreprocessorService()

@@ -119,3 +119,89 @@ def test_matcher_full_coverage_scenario():
     assert result.skill_gap.coverage_pct == 100.0
     assert len(result.skill_gap.missing_required_skills) == 0
     assert any("full technical skill coverage" in r.lower() for r in result.skill_gap.recommendations)
+
+
+def test_bert_encoder_shape_and_l2_normalization(monkeypatch):
+    """Verify BertEncoder mean-pooling + L2 normalization returns unit 768-d vectors."""
+    import torch
+    import transformers
+    from backend.app.services.nlp.bert_encoder import BertEncoder
+
+    class _FakeTokenizer:
+        @classmethod
+        def from_pretrained(cls, name):
+            return cls()
+
+        def __call__(self, batch, **kwargs):
+            bsz = len(batch)
+            return {
+                "input_ids": torch.ones((bsz, 4), dtype=torch.long),
+                "attention_mask": torch.tensor([[1, 1, 1, 0]] * bsz, dtype=torch.long),
+            }
+
+    class _FakeOutput:
+        def __init__(self, bsz):
+            # Distinct token hidden states to test attention-masked mean pooling
+            self.last_hidden_state = torch.arange(1, bsz * 4 * 768 + 1, dtype=torch.float32).reshape(
+                bsz, 4, 768
+            )
+
+    class _FakeModel:
+        config = type("Cfg", (), {"hidden_size": 768})()
+
+        @classmethod
+        def from_pretrained(cls, name):
+            return cls()
+
+        def to(self, device):
+            return self
+
+        def eval(self):
+            return self
+
+        def __call__(self, **encoded):
+            bsz = encoded["input_ids"].shape[0]
+            return _FakeOutput(bsz)
+
+    monkeypatch.setattr(transformers, "AutoTokenizer", _FakeTokenizer, raising=False)
+    monkeypatch.setattr(transformers, "AutoModel", _FakeModel, raising=False)
+
+    enc = BertEncoder(model_name="bert-base-uncased", device="cpu")
+    vec = enc.encode("Python BERT NLP engineer")
+    assert vec.shape == (768,)
+    assert np.linalg.norm(vec) == pytest.approx(1.0, abs=1e-5)
+
+    batch_vecs = enc.encode(["Resume text A", ""])
+    assert batch_vecs.shape == (2, 768)
+    assert np.linalg.norm(batch_vecs[0]) == pytest.approx(1.0, abs=1e-5)
+    assert np.allclose(batch_vecs[1], 0.0)
+
+
+def test_pure_semantic_ranking_mode_returns_zero_to_one():
+    """Verify evaluate_pure_semantic computes NLTK-preprocessed cosine similarity in [0, 1]."""
+    jd = {
+        "title": "NLP Engineer",
+        "description": "Build BERT semantic search and Python FastAPI services.",
+        "required_skills": ["Python", "BERT", "FastAPI"],
+    }
+    res_good = semantic_matcher.evaluate_pure_semantic(
+        "Experienced Python NLP Engineer building BERT semantic search and FastAPI APIs.", jd
+    )
+    res_poor = semantic_matcher.evaluate_pure_semantic(
+        "Pastry chef specializing in sourdough baking and culinary hospitality.", jd
+    )
+    assert 0.0 <= res_good["similarity_score"] <= 1.0
+    assert 0.0 <= res_poor["similarity_score"] <= 1.0
+    assert res_good["similarity_score"] > res_poor["similarity_score"]
+
+
+def test_embedding_backend_selector_options(monkeypatch):
+    """Verify EMBEDDING_BACKEND=bert|minilm|finetuned routes cleanly with offline fallback."""
+    from backend.app.services.nlp.matcher import SemanticEmbeddingEngine
+
+    for backend in ("minilm", "bert", "finetuned"):
+        eng = SemanticEmbeddingEngine(backend=backend)
+        assert eng.backend == backend
+        assert eng.embedding_source == "hash_fallback"  # offline test mode
+        vec = eng.embed_text("Python machine learning")
+        assert vec.shape == (384,)

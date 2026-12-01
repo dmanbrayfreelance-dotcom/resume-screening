@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 from backend.app.core.config import settings
 from backend.app.models.job_profile import TEXT_WEIGHT_KEYS, UNIFIED_DEFAULT_WEIGHTS
+from backend.app.services.nlp.preprocessor import nlp_preprocessor
 from backend.app.services.nlp.skill_extractor import skill_extractor
 
 logger = logging.getLogger("app.services.nlp.matcher")
@@ -28,7 +29,7 @@ class MatchEvaluationResult(BaseModel):
     skill_gap: SkillGapReport
     embedding_source: str = Field(
         default="hash_fallback",
-        description="sentence_transformers or hash_fallback",
+        description="bert_base_uncased, sentence_transformers, multiview_finetuned, or hash_fallback",
     )
     fit_summary: str
 
@@ -44,39 +45,96 @@ CATEGORY_RECOMMENDATION_TEMPLATES = {
 
 class SemanticEmbeddingEngine:
     """
-    Produces dense semantic embeddings using sentence-transformers (all-MiniLM-L6-v2)
-    when available, with a deterministic n-gram hash projection fallback for offline use.
+    Configurable dense semantic encoder supporting:
+    - EMBEDDING_BACKEND=bert -> BertEncoder (bert-base-uncased, 768-d mean pooled)
+    - EMBEDDING_BACKEND=minilm -> SentenceTransformer (all-MiniLM-L6-v2, 384-d)
+    - EMBEDDING_BACKEND=finetuned -> Multiview checkpoint (falls back to bert if missing)
+    Falls back cleanly to deterministic n-gram feature hashing (hash_fallback) with WARNING logs.
     """
 
-    def __init__(self, model_name: Optional[str] = None):
+    def __init__(
+        self,
+        model_name: Optional[str] = None,
+        backend: Optional[str] = None,
+    ):
+        self.backend = (backend or settings.EMBEDDING_BACKEND or "minilm").strip().lower()
         self.model_name = model_name or settings.EMBEDDING_MODEL_NAME
-        self.dim = 384  # Standard all-MiniLM-L6-v2 embedding dimension
+        self.dim = 768 if self.backend in {"bert", "finetuned"} else 384
         self.model = None
+        self.bert_encoder = None
         self.is_fallback = True
         self.embedding_source = "hash_fallback"
         self._load_model()
 
     def _load_model(self):
-        try:
-            from sentence_transformers import SentenceTransformer
+        if self.backend == "finetuned":
+            # Phase 5 will plug the trained multiview checkpoint here; fallback to bert if missing
+            logger.warning(
+                "Finetuned multiview checkpoint not loaded yet; falling back to bert-base-uncased."
+            )
+            self._try_load_bert()
+            if not self.is_fallback:
+                return
 
-            self.model = SentenceTransformer(self.model_name)
+        if self.backend == "bert":
+            self._try_load_bert()
+            return
+
+        if self.backend == "minilm":
+            try:
+                from sentence_transformers import SentenceTransformer
+
+                self.model = SentenceTransformer(self.model_name)
+                self.dim = 384
+                self.is_fallback = False
+                self.embedding_source = "sentence_transformers"
+                logger.info(f"Loaded sentence-transformers model: {self.model_name}")
+                return
+            except Exception as e:
+                logger.warning(
+                    f"Semantic model '{self.model_name}' unavailable ({e}). "
+                    "Falling back to deterministic 384-d n-gram hash projection (hash_fallback)."
+                )
+        else:
+            logger.warning(
+                f"Unknown EMBEDDING_BACKEND '{self.backend}'; using hash_fallback."
+            )
+
+        self.model = None
+        self.bert_encoder = None
+        self.dim = 384
+        self.is_fallback = True
+        self.embedding_source = "hash_fallback"
+
+    def _try_load_bert(self):
+        try:
+            from backend.app.services.nlp.bert_encoder import BertEncoder
+
+            self.bert_encoder = BertEncoder(model_name="bert-base-uncased")
+            self.dim = self.bert_encoder.dim
             self.is_fallback = False
-            self.embedding_source = "sentence_transformers"
-            logger.info(f"Loaded sentence-transformers model: {self.model_name}")
+            self.embedding_source = "bert_base_uncased"
         except Exception as e:
             logger.warning(
-                f"Semantic model '{self.model_name}' unavailable ({e}). "
+                f"BertEncoder unavailable ({e}). "
                 "Falling back to deterministic 384-d n-gram hash projection (hash_fallback)."
             )
-            self.model = None
+            self.bert_encoder = None
+            self.dim = 384
             self.is_fallback = True
             self.embedding_source = "hash_fallback"
 
     def embed_text_with_source(self, text: str) -> tuple[np.ndarray, str]:
-        """Returns normalized 384-dimensional vector alongside actual embedding source."""
+        """Returns normalized dense vector alongside actual embedding source."""
         if not text or not text.strip():
             return np.zeros(self.dim, dtype=np.float32), self.embedding_source
+
+        if self.bert_encoder is not None:
+            try:
+                emb = self.bert_encoder.encode(text)
+                return emb.astype(np.float32), self.embedding_source
+            except Exception as exc:
+                logger.warning(f"BertEncoder encoding failed ({exc}); using hash_fallback.")
 
         if self.model is not None:
             try:
@@ -90,13 +148,13 @@ class SemanticEmbeddingEngine:
         return self._deterministic_hash_embedding(text), "hash_fallback"
 
     def embed_text(self, text: str) -> np.ndarray:
-        """Returns normalized 384-dimensional dense numpy vector."""
+        """Returns L2-normalized dense numpy vector."""
         vec, _ = self.embed_text_with_source(text)
         return vec
 
     def _deterministic_hash_embedding(self, text: str) -> np.ndarray:
         """
-        Creates a reproducible, L2-normalized 384-dimensional vector using
+        Creates a reproducible, L2-normalized dense vector using
         sub-word and bigram feature hashing (not TF-IDF).
         """
         words = text.lower().split()
@@ -143,12 +201,44 @@ class SemanticEmbeddingEngine:
 
 class SemanticMatcherService:
     """
-    Computes section-weighted semantic similarity between parsed candidate resumes
-    and job descriptions, generating skill-gap explainability and concrete recommendations.
+    Computes NLTK-preprocessed semantic similarity between candidate resumes and job
+    descriptions across both section-weighted matching and pure-BERT 0-1 cosine mode.
     """
 
     def __init__(self):
         self.embedding_engine = SemanticEmbeddingEngine()
+
+    def evaluate_pure_semantic(
+        self,
+        resume_text: str,
+        jd_data: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """
+        Abstract-compliant pure semantic ranking mode:
+        NLTK preprocesses resume & JD text -> embeds both -> returns cosine similarity in [0, 1].
+        """
+        clean_resume = nlp_preprocessor.preprocess_for_matching(resume_text)
+        jd_parts = [
+            jd_data.get("title", ""),
+            jd_data.get("description", ""),
+            " ".join(jd_data.get("required_skills", [])),
+            " ".join(jd_data.get("preferred_skills", [])),
+            " ".join(jd_data.get("responsibilities", [])),
+            jd_data.get("education_level", ""),
+        ]
+        clean_jd = nlp_preprocessor.preprocess_for_matching(" ".join(p for p in jd_parts if p))
+
+        emb_res, src_res = self.embedding_engine.embed_text_with_source(clean_resume)
+        emb_jd, src_jd = self.embedding_engine.embed_text_with_source(clean_jd)
+        similarity = self.embedding_engine.cosine_similarity(emb_res, emb_jd)
+        source = "hash_fallback" if "hash_fallback" in {src_res, src_jd} else src_res
+
+        return {
+            "similarity_score": similarity,
+            "overall_fit_score": round(similarity * 100.0, 1),
+            "embedding_source": source,
+            "preprocessed_resume_tokens": len(clean_resume.split()),
+        }
 
     def evaluate_match(
         self,
@@ -158,7 +248,7 @@ class SemanticMatcherService:
         scoring_weights: Optional[Dict[str, float]] = None,
     ) -> MatchEvaluationResult:
         """
-        Evaluates candidate against JD with unified section weights
+        Evaluates candidate against JD with NLTK preprocessing, unified section weights,
         and skill-gap analysis.
         """
         raw_weights = scoring_weights or jd_data.get("scoring_weights") or {}
@@ -186,35 +276,42 @@ class SemanticMatcherService:
         )
         skills_score = skill_report.overall_skill_score
 
-        # 2. Experience Section Semantic Similarity
-        cand_exp_text = candidate_sections.get("experience_projects", "") or candidate_sections.get(
+        # 2. Experience Section Semantic Similarity (NLTK-preprocessed)
+        raw_cand_exp = candidate_sections.get("experience_projects", "") or candidate_sections.get(
             "raw_text", ""
         )
+        cand_exp_text = nlp_preprocessor.preprocess_for_matching(raw_cand_exp)
         jd_responsibilities = " ".join(jd_data.get("responsibilities", []))
         jd_desc = jd_data.get("description", "")
-        jd_exp_target = f"{jd_desc} {jd_responsibilities}"
+        jd_exp_target = nlp_preprocessor.preprocess_for_matching(f"{jd_desc} {jd_responsibilities}")
 
         exp_emb_cand, src_exp = self.embedding_engine.embed_text_with_source(cand_exp_text)
         exp_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_exp_target)
         exp_similarity = self.embedding_engine.cosine_similarity(exp_emb_cand, exp_emb_jd)
         exp_score = round(exp_similarity * 100.0, 1)
 
-        # 3. Education Section Semantic Similarity
-        cand_edu_text = candidate_sections.get("education", "")
-        jd_edu_target = f"{jd_data.get('education_level', '')} {jd_data.get('title', '')}"
+        # 3. Education Section Semantic Similarity (NLTK-preprocessed)
+        cand_edu_text = nlp_preprocessor.preprocess_for_matching(
+            candidate_sections.get("education", "")
+        )
+        jd_edu_target = nlp_preprocessor.preprocess_for_matching(
+            f"{jd_data.get('education_level', '')} {jd_data.get('title', '')}"
+        )
         edu_emb_cand, src_edu = self.embedding_engine.embed_text_with_source(cand_edu_text)
         edu_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_edu_target)
         edu_similarity = self.embedding_engine.cosine_similarity(edu_emb_cand, edu_emb_jd)
         edu_score = round(edu_similarity * 100.0, 1)
 
-        # 4. Overall Holistic Semantic Fit
-        cand_full_text = candidate_sections.get("raw_text", "") or " ".join(
+        # 4. Overall Holistic Semantic Fit (NLTK-preprocessed)
+        raw_cand_full = candidate_sections.get("raw_text", "") or " ".join(
             candidate_sections.values()
         )
-        full_emb_cand, src_full = self.embedding_engine.embed_text_with_source(cand_full_text)
-        full_emb_jd, _ = self.embedding_engine.embed_text_with_source(
+        cand_full_text = nlp_preprocessor.preprocess_for_matching(raw_cand_full)
+        jd_full_target = nlp_preprocessor.preprocess_for_matching(
             f"{jd_desc} {' '.join(required_skills)}"
         )
+        full_emb_cand, src_full = self.embedding_engine.embed_text_with_source(cand_full_text)
+        full_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_full_target)
         sem_similarity = self.embedding_engine.cosine_similarity(full_emb_cand, full_emb_jd)
         sem_score = round(sem_similarity * 100.0, 1)
 
@@ -232,7 +329,7 @@ class SemanticMatcherService:
 
         coverage_pct = round(skill_report.required_match_ratio * 100.0, 1)
         sources = {src_exp, src_edu, src_full}
-        source = "hash_fallback" if "hash_fallback" in sources else "sentence_transformers"
+        source = "hash_fallback" if "hash_fallback" in sources else src_exp
 
         fit_summary = (
             f"Candidate achieved a {overall_fit}% overall match for '{jd_data.get('title', 'Target Role')}'. "

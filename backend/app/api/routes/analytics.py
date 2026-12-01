@@ -14,10 +14,14 @@ router = APIRouter()
 
 
 @router.get("/leaderboard/{job_id}")
-async def get_job_leaderboard(job_id: str):
+async def get_job_leaderboard(
+    job_id: str,
+    mode: str = Query("hybrid", pattern="^(hybrid|base)$"),
+):
     """
-    Returns ranked candidate leaderboard for a target Job Description
-    sorted by composite hybrid fit score.
+    Returns ranked candidate leaderboard for a target Job Description.
+    - mode='hybrid': ranks by enhanced composite hybrid fit score.
+    - mode='base': ranks strictly by pure cosine(resume, JD) similarity in [0, 1].
     """
     jobs_col = get_collection(COLLECTION_JOBS)
     job_doc = await jobs_col.find_one({"job_id": job_id})
@@ -31,7 +35,7 @@ async def get_job_leaderboard(job_id: str):
     leaderboard = []
     for cand in candidates_list:
         contact = cand.get("contact_info", {})
-        multimodal = cand.get("multimodal_analysis", {})
+        multimodal = cand.get("multimodal_analysis") or {}
 
         target_eval = None
         for ev in cand.get("evaluations", []):
@@ -42,7 +46,14 @@ async def get_job_leaderboard(job_id: str):
         if not target_eval:
             continue
 
-        score = float(target_eval.get("overall_fit_score", 0.0))
+        sim_score = target_eval.get("similarity_score")
+        if sim_score is None:
+            sim_score = round(float(target_eval.get("overall_fit_score", 0.0)) / 100.0, 4)
+        sim_score = round(max(0.0, min(1.0, float(sim_score))), 4)
+
+        hybrid_score = float(target_eval.get("hybrid_fit_score", target_eval.get("overall_fit_score", 0.0)))
+        effective_score = round(sim_score * 100.0, 1) if mode == "base" else hybrid_score
+
         skill_gap = target_eval.get("skill_gap", {})
         claims = target_eval.get("claim_verification") or {}
         has_multimodal = bool(
@@ -53,7 +64,9 @@ async def get_job_leaderboard(job_id: str):
             "candidate_id": cand.get("candidate_id"),
             "candidate_name": contact.get("name", "Candidate"),
             "email": contact.get("email"),
-            "overall_fit_score": score,
+            "ranking_mode": mode,
+            "similarity_score": sim_score,
+            "overall_fit_score": effective_score,
             "recommendation": target_eval.get("recommendation", "Review"),
             "is_advisory_only": True,
             "has_multimodal": has_multimodal,
@@ -68,16 +81,19 @@ async def get_job_leaderboard(job_id: str):
             "recruiter_executive_summary": target_eval.get("recruiter_executive_summary", ""),
         })
 
-    # Sort descending by overall score
-    leaderboard.sort(key=lambda x: x["overall_fit_score"], reverse=True)
+    # Sort descending by mode score (cosine similarity for 'base', hybrid score for 'hybrid')
+    leaderboard.sort(
+        key=lambda x: x["similarity_score"] if mode == "base" else x["overall_fit_score"],
+        reverse=True,
+    )
 
-    # Attach rank
     for rank, item in enumerate(leaderboard, start=1):
         item["rank"] = rank
 
     return {
         "job_id": job_id,
         "job_title": job_doc.get("title", ""),
+        "ranking_mode": mode,
         "total_candidates": len(leaderboard),
         "leaderboard": leaderboard,
     }

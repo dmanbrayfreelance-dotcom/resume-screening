@@ -1,5 +1,7 @@
 import io
+import shutil
 from pathlib import Path
+from unittest.mock import patch
 import pytest
 from backend.app.services.ingestion.resume_parser import resume_parser
 from backend.app.services.ingestion.video_transcriber import video_transcriber
@@ -160,3 +162,93 @@ def test_skill_extractor_matching_logic():
     assert report.required_match_ratio == 0.75  # 3 out of 4 required
     assert report.preferred_match_ratio == 0.5   # 1 out of 2 preferred
     assert 60.0 <= report.overall_skill_score <= 85.0
+
+
+def test_nlp_preprocessor_strips_urls_and_lemmatizes():
+    """Verify URL removal, special-char cleanup, lemmatization, and protected terms."""
+    raw = "Check https://github.com/candidate/repo & http://portfolio.dev! Building scalable Node.js and C++ services."
+    processed = nlp_preprocessor.preprocess(raw)
+    assert "https://github.com/candidate/repo" not in processed.normalized_text
+    assert "http://portfolio.dev" not in processed.normalized_text
+    assert "node.js" in processed.lemmatized_tokens
+    assert "c++" in processed.lemmatized_tokens
+    assert "building" not in processed.lemmatized_tokens or "build" in processed.preprocessed_text
+
+
+def test_resume_parser_pdf_pypdf2_and_pdfminer_fallback(monkeypatch):
+    """Verify PDF extraction uses PyPDF2 primary and falls back to pdfminer.six."""
+    import PyPDF2
+
+    sample_text = (
+        "JOHN CARTER\njohn.carter@example.com\nTECHNICAL SKILLS\n"
+        "Python, FastAPI, Docker, Kubernetes, PyTorch, PostgreSQL"
+    )
+
+    class _FakePage:
+        def extract_text(self):
+            return sample_text
+
+    class _FakeReader:
+        def __init__(self, stream):
+            self.pages = [_FakePage()]
+
+    monkeypatch.setattr(PyPDF2, "PdfReader", _FakeReader)
+    parsed_primary = resume_parser.parse(b"%PDF-1.4 fake", filename="john.pdf")
+    assert parsed_primary.file_type == "pdf"
+    assert parsed_primary.extraction_method == "pypdf2"
+    assert "Python" in parsed_primary.raw_text
+
+    # Force PyPDF2 to return short text -> must fall back to pdfminer.six
+    class _EmptyReader:
+        def __init__(self, stream):
+            self.pages = []
+
+    monkeypatch.setattr(PyPDF2, "PdfReader", _EmptyReader)
+    with patch("pdfminer.high_level.extract_text", return_value=sample_text):
+        parsed_fallback = resume_parser.parse(b"%PDF-1.4 scanned-ish", filename="john.pdf")
+        assert parsed_fallback.extraction_method == "pdfminer"
+        assert parsed_fallback.ocr_used is False
+        assert "FastAPI" in parsed_fallback.raw_text
+
+
+def test_resume_parser_ocr_trigger_when_text_short(monkeypatch):
+    """Verify <50 chars triggers OCR fallback hook cleanly."""
+    import PyPDF2
+
+    class _EmptyReader:
+        def __init__(self, stream):
+            self.pages = []
+
+    monkeypatch.setattr(PyPDF2, "PdfReader", _EmptyReader)
+    with (
+        patch("pdfminer.high_level.extract_text", return_value=""),
+        patch.object(
+            resume_parser,
+            "_extract_pdf_via_ocr",
+            return_value="ALICE OCR\nalice@example.com\nSKILLS\nPython, BERT, PyTorch, FastAPI, SQL",
+        ) as mock_ocr,
+    ):
+        parsed = resume_parser.parse(b"%PDF-1.4 image-only", filename="scanned.pdf")
+        assert mock_ocr.called
+        assert parsed.ocr_used is True
+        assert parsed.extraction_method == "ocr_pytesseract"
+        assert "ALICE OCR" in parsed.raw_text
+
+
+@pytest.mark.skipif(
+    shutil.which("tesseract") is None or shutil.which("pdftoppm") is None,
+    reason="Tesseract OCR or Poppler (pdftoppm) not installed on PATH",
+)
+def test_resume_parser_scanned_pdf_ocr():
+    """Real OCR integration test on a tiny scanned-image PDF (skipped if Tesseract missing)."""
+    from PIL import Image, ImageDraw
+
+    img = Image.new("RGB", (600, 200), color="white")
+    draw = ImageDraw.Draw(img)
+    draw.text((20, 40), "JANE DOE\nSKILLS: Python, BERT, FastAPI, Docker, PyTorch", fill="black")
+    pdf_buf = io.BytesIO()
+    img.save(pdf_buf, format="PDF")
+
+    parsed = resume_parser.parse(pdf_buf.getvalue(), filename="scanned_sample.pdf")
+    assert parsed.ocr_used is True
+    assert "Python" in parsed.raw_text or "FastAPI" in parsed.raw_text
