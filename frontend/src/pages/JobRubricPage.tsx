@@ -10,15 +10,17 @@ interface JobRubricPageProps {
   onJobCreated?: (newJob: JobProfile) => void;
 }
 
-const COLORS = ["#EF8A62", "#67A9CF", "#f6b89f", "#9ecbe3", "#c8603a"];
+const COLORS = ["#EF8A62", "#67A9CF", "#f6b89f", "#9ecbe3", "#c8603a", "#4a8db5", "#e29578"];
 
 export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobUpdated, onJobCreated }) => {
   const [weights, setWeights] = useState<ScoringWeights>({
     skill_match: 0.35,
     experience_match: 0.25,
-    multimodal_presentation: 0.15,
-    sentiment_engagement: 0.1,
-    claim_credibility: 0.15,
+    education_match: 0.05,
+    semantic_fit: 0.10,
+    multimodal_presentation: 0.10,
+    sentiment_engagement: 0.05,
+    claim_credibility: 0.10,
   });
 
   const [saving, setSaving] = useState(false);
@@ -30,9 +32,11 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
       setWeights({
         skill_match: currentJob.scoring_weights.skill_match ?? 0.35,
         experience_match: currentJob.scoring_weights.experience_match ?? 0.25,
-        multimodal_presentation: currentJob.scoring_weights.multimodal_presentation ?? 0.15,
-        sentiment_engagement: currentJob.scoring_weights.sentiment_engagement ?? 0.1,
-        claim_credibility: currentJob.scoring_weights.claim_credibility ?? 0.15,
+        education_match: currentJob.scoring_weights.education_match ?? 0.05,
+        semantic_fit: currentJob.scoring_weights.semantic_fit ?? 0.10,
+        multimodal_presentation: currentJob.scoring_weights.multimodal_presentation ?? 0.10,
+        sentiment_engagement: currentJob.scoring_weights.sentiment_engagement ?? 0.05,
+        claim_credibility: currentJob.scoring_weights.claim_credibility ?? 0.10,
       });
     }
   }, [currentJob]);
@@ -42,7 +46,7 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
     setSaveSuccess(false);
   };
 
-  const totalWeight = Object.values(weights).reduce((a, b) => a + b, 0);
+  const totalWeight = Object.values(weights).reduce((a, b) => a + (b ?? 0), 0);
   const isBalanced = Math.abs(totalWeight - 1.0) < 0.05;
 
   const handleSaveAndRerank = async () => {
@@ -87,19 +91,23 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
   }
 
   const pieData = [
-    { name: "Skill Match", value: Math.round(weights.skill_match * 100) },
-    { name: "Experience", value: Math.round(weights.experience_match * 100) },
-    { name: "Speech/Cadence", value: Math.round(weights.multimodal_presentation * 100) },
-    { name: "Sentiment/Tone", value: Math.round(weights.sentiment_engagement * 100) },
-    { name: "Claim Consistency", value: Math.round(weights.claim_credibility * 100) },
+    { name: "Skill Match", value: Math.round((weights.skill_match ?? 0) * 100) },
+    { name: "Experience", value: Math.round((weights.experience_match ?? 0) * 100) },
+    { name: "Education", value: Math.round((weights.education_match ?? 0) * 100) },
+    { name: "Semantic Fit", value: Math.round((weights.semantic_fit ?? 0) * 100) },
+    { name: "Speech/Cadence", value: Math.round((weights.multimodal_presentation ?? 0) * 100) },
+    { name: "Sentiment/Tone", value: Math.round((weights.sentiment_engagement ?? 0) * 100) },
+    { name: "Claim Consistency", value: Math.round((weights.claim_credibility ?? 0) * 100) },
   ];
 
   const sliders = [
     { key: "skill_match" as const, label: "1. Skill Coverage & Taxonomy Overlap", desc: "Rewards exact required skills and adjacent framework taxonomy matches.", accent: "#EF8A62", max: 0.80 },
     { key: "experience_match" as const, label: "2. Career Experience & Semantic Fit", desc: "Dense vector embedding similarity between project achievements and JD responsibilities.", accent: "#67A9CF", max: 0.80 },
-    { key: "multimodal_presentation" as const, label: "3. Speech Cadence, Prosody & Delivery", desc: "Optimal speaking rate (115–165 WPM), low filler-word frequency, and acoustic clarity.", accent: "#EF8A62", max: 0.60 },
-    { key: "sentiment_engagement" as const, label: "4. Interview Sentiment & Constructive Tone", desc: "Verbal engagement, optimism, and proactive problem-solving sentiment during responses.", accent: "#67A9CF", max: 0.40 },
-    { key: "claim_credibility" as const, label: "5. Cross-Modal Claim Consistency", desc: "Penalizes inflated experience claims spoken in video but absent from written CV.", accent: "#EF8A62", max: 0.50 },
+    { key: "education_match" as const, label: "3. Education & Qualifications Alignment", desc: "Degree and academic field alignment with target job education criteria.", accent: "#f6b89f", max: 0.40 },
+    { key: "semantic_fit" as const, label: "4. Holistic Resume-JD Semantic Similarity", desc: "Full-document contextual similarity against job overview and requirements.", accent: "#9ecbe3", max: 0.60 },
+    { key: "multimodal_presentation" as const, label: "5. Speech Cadence, Prosody & Delivery", desc: "Optimal speaking rate (115–165 WPM), low filler-word frequency, and acoustic clarity.", accent: "#EF8A62", max: 0.60 },
+    { key: "sentiment_engagement" as const, label: "6. Interview Sentiment & Constructive Tone", desc: "Verbal engagement, optimism, and proactive problem-solving sentiment during responses.", accent: "#67A9CF", max: 0.40 },
+    { key: "claim_credibility" as const, label: "7. Cross-Modal Claim Consistency", desc: "Penalizes inflated experience claims spoken in video but absent from written CV.", accent: "#c8603a", max: 0.50 },
   ];
 
   return (
@@ -162,18 +170,20 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
           </div>
 
           <div className="space-y-5">
-            {sliders.map(({ key, label, desc, accent, max }) => (
+            {sliders.map(({ key, label, desc, accent, max }) => {
+              const val = weights[key] ?? 0;
+              return (
               <div key={key} className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="font-semibold text-slate-700">{label}</span>
-                  <span className="font-black" style={{ color: accent }}>{Math.round(weights[key] * 100)}%</span>
+                  <span className="font-black" style={{ color: accent }}>{Math.round(val * 100)}%</span>
                 </div>
                 <input
                   type="range"
-                  min="0.05"
+                  min="0"
                   max={max}
                   step="0.05"
-                  value={weights[key]}
+                  value={val}
                   onChange={(e) => handleSliderChange(key, parseFloat(e.target.value))}
                   className="w-full h-2 rounded-lg cursor-pointer appearance-none bg-slate-100"
                   style={{ accentColor: accent }}
@@ -181,12 +191,13 @@ export const JobRubricPage: React.FC<JobRubricPageProps> = ({ currentJob, onJobU
                 <div className="relative h-1.5 bg-slate-100 rounded-full overflow-hidden -mt-1">
                   <div
                     className="absolute left-0 top-0 h-full rounded-full transition-all duration-300"
-                    style={{ width: `${(weights[key] / max) * 100}%`, background: `linear-gradient(90deg, ${accent}, ${accent}99)` }}
+                    style={{ width: `${(val / max) * 100}%`, background: `linear-gradient(90deg, ${accent}, ${accent}99)` }}
                   />
                 </div>
                 <p className="text-[11px] text-slate-400">{desc}</p>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

@@ -28,7 +28,10 @@ def test_api_health_endpoints(client):
     # API v1 /api/health
     res_api = client.get("/api/health")
     assert res_api.status_code == 200
-    assert res_api.json()["status"] == "healthy"
+    api_data = res_api.json()
+    assert api_data["status"] == "healthy"
+    assert api_data["active_models"]["embedding_source"] == "hash_fallback"
+    assert api_data["fallback_modes"]["is_embedding_fallback"] is True
 
 
 def test_api_job_lifecycle_and_patch_weights(client):
@@ -120,9 +123,12 @@ def test_api_candidate_evaluate_and_rerank(client):
     eval_data = eval_res.json()
     candidate_id = eval_data["candidate_id"]
 
-    assert eval_data["overall_fit_score"] > 60.0
+    assert 0.0 < eval_data["overall_fit_score"] <= 100.0
     assert eval_data["is_advisory_only"] is True
-    assert "components" in eval_data
+    assert eval_data["has_multimodal"] is False
+    assert eval_data["embedding_source"] == "hash_fallback"
+    assert "multimodal_presentation" not in eval_data["components"]
+    assert sum(c["weight"] for c in eval_data["components"].values()) == pytest.approx(1.0, abs=1e-4)
     assert "skill_gap" in eval_data
     assert "anonymized_view" in eval_data
 
@@ -172,3 +178,97 @@ def test_api_candidate_evaluate_and_rerank(client):
     # 9. Clean up candidate
     del_cand = client.delete(f"/api/candidates/{candidate_id}")
     assert del_cand.status_code == 204
+
+
+def test_api_upload_validation_and_size_limits(client, monkeypatch):
+    """Verify invalid extensions, MIME types, empty files, and oversized uploads return 400/413."""
+    from backend.app.core.config import settings
+
+    job_res = client.post(
+        "/api/jobs/",
+        json={
+            "title": "Upload Validation Test Job",
+            "description": "Test upload constraints",
+            "required_skills": ["Python"],
+        },
+    )
+    job_id = job_res.json()["job_id"]
+
+    # Bad extension -> 400
+    res_ext = client.post(
+        "/api/candidates/evaluate",
+        data={"job_id": job_id},
+        files={"resume_file": ("malware.exe", io.BytesIO(b"MZ"), "application/octet-stream")},
+    )
+    assert res_ext.status_code == 400
+
+    # Bad MIME type -> 400
+    res_mime = client.post(
+        "/api/candidates/evaluate",
+        data={"job_id": job_id},
+        files={"resume_file": ("resume.pdf", io.BytesIO(b"%PDF-1.4 test"), "image/png")},
+    )
+    assert res_mime.status_code == 400
+
+    # Empty file -> 400
+    res_empty = client.post(
+        "/api/candidates/evaluate",
+        data={"job_id": job_id},
+        files={"resume_file": ("resume.txt", io.BytesIO(b""), "text/plain")},
+    )
+    assert res_empty.status_code == 400
+
+    # Oversized resume -> 413
+    monkeypatch.setattr(settings, "MAX_RESUME_SIZE_MB", 1)
+    oversized = b"x" * (1024 * 1024 + 10)
+    res_big = client.post(
+        "/api/candidates/evaluate",
+        data={"job_id": job_id},
+        files={"resume_file": ("big.txt", io.BytesIO(oversized), "text/plain")},
+    )
+    assert res_big.status_code == 413
+
+
+def test_api_admin_token_protection(client, monkeypatch):
+    """Verify ADMIN_API_KEY protects write/DELETE endpoints when configured."""
+    from backend.app.core.config import settings
+
+    monkeypatch.setattr(settings, "ADMIN_API_KEY", "test-secret-token")
+
+    # GET remains public
+    res_get = client.get("/api/jobs/")
+    assert res_get.status_code == 200
+
+    # POST without token -> 401
+    res_no_auth = client.post(
+        "/api/jobs/",
+        json={"title": "Protected Job", "description": "Should require token"},
+    )
+    assert res_no_auth.status_code == 401
+
+    # POST with wrong token -> 401
+    res_bad_auth = client.post(
+        "/api/jobs/",
+        json={"title": "Protected Job", "description": "Should require token"},
+        headers={"X-API-Key": "wrong"},
+    )
+    assert res_bad_auth.status_code == 401
+
+    # POST with valid X-API-Key -> 201
+    res_ok = client.post(
+        "/api/jobs/",
+        json={"title": "Protected Job", "description": "Authorized"},
+        headers={"X-API-Key": "test-secret-token"},
+    )
+    assert res_ok.status_code == 201
+    created_id = res_ok.json()["job_id"]
+
+    # DELETE without token -> 401, with Bearer token -> 204
+    assert client.delete(f"/api/jobs/{created_id}").status_code == 401
+    assert (
+        client.delete(
+            f"/api/jobs/{created_id}",
+            headers={"Authorization": "Bearer test-secret-token"},
+        ).status_code
+        == 204
+    )

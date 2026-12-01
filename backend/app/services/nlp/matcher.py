@@ -2,9 +2,10 @@ import hashlib
 import logging
 import math
 import numpy as np
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 from backend.app.core.config import settings
+from backend.app.models.job_profile import TEXT_WEIGHT_KEYS, UNIFIED_DEFAULT_WEIGHTS
 from backend.app.services.nlp.skill_extractor import skill_extractor
 
 logger = logging.getLogger("app.services.nlp.matcher")
@@ -26,13 +27,12 @@ class MatchEvaluationResult(BaseModel):
     )
     skill_gap: SkillGapReport
     embedding_source: str = Field(
-        default="deterministic_hash_fallback",
-        description="sentence_transformers or deterministic_hash_fallback",
+        default="hash_fallback",
+        description="sentence_transformers or hash_fallback",
     )
     fit_summary: str
 
 
-# Recommendations templates for bridging specific skill categories
 CATEGORY_RECOMMENDATION_TEMPLATES = {
     "frameworks": "Build and showcase a hands-on project integrating {skills} (e.g. end-to-end API or dashboard).",
     "languages": "Complete core coding assessments or open-source PRs demonstrating proficiency in {skills}.",
@@ -44,14 +44,16 @@ CATEGORY_RECOMMENDATION_TEMPLATES = {
 
 class SemanticEmbeddingEngine:
     """
-    Produces dense semantic embeddings. Uses sentence-transformers (all-MiniLM-L6-v2)
-    when available, with a deterministic TF-IDF / hash projection fallback for offline/CI use.
+    Produces dense semantic embeddings using sentence-transformers (all-MiniLM-L6-v2)
+    when available, with a deterministic n-gram hash projection fallback for offline use.
     """
 
     def __init__(self, model_name: Optional[str] = None):
         self.model_name = model_name or settings.EMBEDDING_MODEL_NAME
         self.dim = 384  # Standard all-MiniLM-L6-v2 embedding dimension
         self.model = None
+        self.is_fallback = True
+        self.embedding_source = "hash_fallback"
         self._load_model()
 
     def _load_model(self):
@@ -59,31 +61,43 @@ class SemanticEmbeddingEngine:
             from sentence_transformers import SentenceTransformer
 
             self.model = SentenceTransformer(self.model_name)
+            self.is_fallback = False
+            self.embedding_source = "sentence_transformers"
             logger.info(f"Loaded sentence-transformers model: {self.model_name}")
         except Exception as e:
-            logger.info(
-                f"sentence-transformers not available ({e}). Using deterministic 384-d dense hash embedding engine."
+            logger.warning(
+                f"Semantic model '{self.model_name}' unavailable ({e}). "
+                "Falling back to deterministic 384-d n-gram hash projection (hash_fallback)."
             )
             self.model = None
+            self.is_fallback = True
+            self.embedding_source = "hash_fallback"
 
-    def embed_text(self, text: str) -> np.ndarray:
-        """Returns normalized 384-dimensional dense numpy vector."""
+    def embed_text_with_source(self, text: str) -> tuple[np.ndarray, str]:
+        """Returns normalized 384-dimensional vector alongside actual embedding source."""
         if not text or not text.strip():
-            return np.zeros(self.dim, dtype=np.float32)
+            return np.zeros(self.dim, dtype=np.float32), self.embedding_source
 
         if self.model is not None:
             try:
                 emb = self.model.encode(text, convert_to_numpy=True, normalize_embeddings=True)
-                return emb.astype(np.float32)
-            except Exception:
-                pass
+                return emb.astype(np.float32), "sentence_transformers"
+            except Exception as exc:
+                logger.warning(
+                    f"SentenceTransformer encoding failed ({exc}); falling back to hash_fallback."
+                )
 
-        return self._deterministic_hash_embedding(text)
+        return self._deterministic_hash_embedding(text), "hash_fallback"
+
+    def embed_text(self, text: str) -> np.ndarray:
+        """Returns normalized 384-dimensional dense numpy vector."""
+        vec, _ = self.embed_text_with_source(text)
+        return vec
 
     def _deterministic_hash_embedding(self, text: str) -> np.ndarray:
         """
-        Creates a reproducible, normalized 384-dimensional semantic projection using
-        sub-word n-gram hashing and character TF frequencies.
+        Creates a reproducible, L2-normalized 384-dimensional vector using
+        sub-word and bigram feature hashing (not TF-IDF).
         """
         words = text.lower().split()
         if not words:
@@ -93,9 +107,7 @@ class SemanticEmbeddingEngine:
         total_tokens = len(words)
 
         for idx, word in enumerate(words):
-            # Positional decay & frequency weighting
             weight = 1.0 / (1.0 + math.log1p(idx / total_tokens))
-            # Multi-hash projection into 384 dimensions
             h1 = int(hashlib.md5(word.encode("utf-8")).hexdigest(), 16)
             h2 = int(hashlib.sha256(word.encode("utf-8")).hexdigest(), 16)
 
@@ -107,7 +119,6 @@ class SemanticEmbeddingEngine:
             vec[bucket1] += sign1 * weight
             vec[bucket2] += sign2 * weight * 0.5
 
-            # Word bigrams
             if idx > 0:
                 bigram = f"{words[idx-1]}_{word}"
                 hb = int(hashlib.md5(bigram.encode("utf-8")).hexdigest(), 16)
@@ -115,18 +126,19 @@ class SemanticEmbeddingEngine:
                 sign_b = 1.0 if (hb & 1) else -1.0
                 vec[bucket_b] += sign_b * weight * 1.5
 
-        # L2 normalize
         norm = np.linalg.norm(vec)
         if norm > 0:
             vec = vec / norm
         return vec
 
     def cosine_similarity(self, v1: np.ndarray, v2: np.ndarray) -> float:
-        """Calculates cosine similarity bounded between 0.0 and 1.0."""
-        dot = float(np.dot(v1, v2))
-        # Scale [-1, 1] to [0, 1]
-        sim = max(0.0, min(1.0, (dot + 1.0) / 2.0))
-        return round(sim, 4)
+        """Calculates true cosine similarity clipped to [0.0, 1.0]."""
+        n1 = float(np.linalg.norm(v1))
+        n2 = float(np.linalg.norm(v2))
+        if n1 == 0.0 or n2 == 0.0:
+            return 0.0
+        cos = float(np.dot(v1, v2) / (n1 * n2))
+        return round(max(0.0, min(1.0, cos)), 4)
 
 
 class SemanticMatcherService:
@@ -146,25 +158,22 @@ class SemanticMatcherService:
         scoring_weights: Optional[Dict[str, float]] = None,
     ) -> MatchEvaluationResult:
         """
-        Evaluates candidate against JD with section-weighted similarity
+        Evaluates candidate against JD with unified section weights
         and skill-gap analysis.
         """
-        weights = scoring_weights or jd_data.get("scoring_weights", {})
-        w_skills = weights.get("skill_match", 0.40)
-        w_exp = weights.get("experience_match", 0.30)
-        w_edu = weights.get("education_match", 0.15)
-        w_sem = weights.get("semantic_fit", 0.15)
-
-        # Normalize weights to sum to 1.0
-        total_w = w_skills + w_exp + w_edu + w_sem
-        if total_w <= 0:
-            total_w = 1.0
-        w_skills, w_exp, w_edu, w_sem = (
-            w_skills / total_w,
-            w_exp / total_w,
-            w_edu / total_w,
-            w_sem / total_w,
-        )
+        raw_weights = scoring_weights or jd_data.get("scoring_weights") or {}
+        text_weights = {
+            k: max(0.0, float(raw_weights.get(k, UNIFIED_DEFAULT_WEIGHTS[k])))
+            for k in TEXT_WEIGHT_KEYS
+        }
+        total_w = sum(text_weights.values())
+        if total_w <= 0.0:
+            w_skills = w_exp = w_edu = w_sem = 0.25
+        else:
+            w_skills = text_weights["skill_match"] / total_w
+            w_exp = text_weights["experience_match"] / total_w
+            w_edu = text_weights["education_match"] / total_w
+            w_sem = text_weights["semantic_fit"] / total_w
 
         required_skills = jd_data.get("required_skills", [])
         preferred_skills = jd_data.get("preferred_skills", [])
@@ -175,7 +184,7 @@ class SemanticMatcherService:
             required_skills=required_skills,
             preferred_skills=preferred_skills,
         )
-        skills_score = skill_report.overall_skill_score  # 0 to 100
+        skills_score = skill_report.overall_skill_score
 
         # 2. Experience Section Semantic Similarity
         cand_exp_text = candidate_sections.get("experience_projects", "") or candidate_sections.get(
@@ -185,16 +194,16 @@ class SemanticMatcherService:
         jd_desc = jd_data.get("description", "")
         jd_exp_target = f"{jd_desc} {jd_responsibilities}"
 
-        exp_emb_cand = self.embedding_engine.embed_text(cand_exp_text)
-        exp_emb_jd = self.embedding_engine.embed_text(jd_exp_target)
+        exp_emb_cand, src_exp = self.embedding_engine.embed_text_with_source(cand_exp_text)
+        exp_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_exp_target)
         exp_similarity = self.embedding_engine.cosine_similarity(exp_emb_cand, exp_emb_jd)
         exp_score = round(exp_similarity * 100.0, 1)
 
         # 3. Education Section Semantic Similarity
         cand_edu_text = candidate_sections.get("education", "")
         jd_edu_target = f"{jd_data.get('education_level', '')} {jd_data.get('title', '')}"
-        edu_emb_cand = self.embedding_engine.embed_text(cand_edu_text)
-        edu_emb_jd = self.embedding_engine.embed_text(jd_edu_target)
+        edu_emb_cand, src_edu = self.embedding_engine.embed_text_with_source(cand_edu_text)
+        edu_emb_jd, _ = self.embedding_engine.embed_text_with_source(jd_edu_target)
         edu_similarity = self.embedding_engine.cosine_similarity(edu_emb_cand, edu_emb_jd)
         edu_score = round(edu_similarity * 100.0, 1)
 
@@ -202,12 +211,13 @@ class SemanticMatcherService:
         cand_full_text = candidate_sections.get("raw_text", "") or " ".join(
             candidate_sections.values()
         )
-        full_emb_cand = self.embedding_engine.embed_text(cand_full_text)
-        full_emb_jd = self.embedding_engine.embed_text(f"{jd_desc} {' '.join(required_skills)}")
+        full_emb_cand, src_full = self.embedding_engine.embed_text_with_source(cand_full_text)
+        full_emb_jd, _ = self.embedding_engine.embed_text_with_source(
+            f"{jd_desc} {' '.join(required_skills)}"
+        )
         sem_similarity = self.embedding_engine.cosine_similarity(full_emb_cand, full_emb_jd)
         sem_score = round(sem_similarity * 100.0, 1)
 
-        # Weighted aggregate score
         overall_fit = (
             (skills_score * w_skills)
             + (exp_score * w_exp)
@@ -216,17 +226,13 @@ class SemanticMatcherService:
         )
         overall_fit = max(0.0, min(100.0, round(overall_fit, 1)))
 
-        # 5. Generate Concrete Learning & Project Recommendations
         recommendations = self._generate_recommendations(
             skill_report.missing_required, skill_report.missing_preferred
         )
 
         coverage_pct = round(skill_report.required_match_ratio * 100.0, 1)
-        source = (
-            "sentence_transformers"
-            if self.embedding_engine.model is not None
-            else "deterministic_hash_fallback"
-        )
+        sources = {src_exp, src_edu, src_full}
+        source = "hash_fallback" if "hash_fallback" in sources else "sentence_transformers"
 
         fit_summary = (
             f"Candidate achieved a {overall_fit}% overall match for '{jd_data.get('title', 'Target Role')}'. "
@@ -262,7 +268,6 @@ class SemanticMatcherService:
             recs.append("Candidate demonstrates full technical skill coverage for this role.")
             return recs
 
-        # Group missing required skills by category
         grouped_required: Dict[str, List[str]] = {}
         for skill in missing_required:
             cat = skill_extractor.category_map.get(skill, "frameworks")
@@ -284,5 +289,4 @@ class SemanticMatcherService:
         return recs
 
 
-# Global singleton semantic matcher instance
 semantic_matcher = SemanticMatcherService()

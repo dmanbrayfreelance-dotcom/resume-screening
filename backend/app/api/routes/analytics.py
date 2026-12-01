@@ -44,7 +44,10 @@ async def get_job_leaderboard(job_id: str):
 
         score = float(target_eval.get("overall_fit_score", 0.0))
         skill_gap = target_eval.get("skill_gap", {})
-        claims = target_eval.get("claim_verification", {})
+        claims = target_eval.get("claim_verification") or {}
+        has_multimodal = bool(
+            multimodal and multimodal.get("analysis_mode") != "text_only"
+        )
 
         leaderboard.append({
             "candidate_id": cand.get("candidate_id"),
@@ -53,13 +56,15 @@ async def get_job_leaderboard(job_id: str):
             "overall_fit_score": score,
             "recommendation": target_eval.get("recommendation", "Review"),
             "is_advisory_only": True,
+            "has_multimodal": has_multimodal,
+            "embedding_source": target_eval.get("embedding_source", "unknown"),
             "skill_coverage_pct": skill_gap.get("coverage_pct", 0.0),
             "matched_skills": skill_gap.get("matched_skills", []),
             "missing_required_skills": skill_gap.get("missing_required_skills", []),
-            "speaking_pace": multimodal.get("speaking_pace", "optimal"),
-            "sentiment_label": multimodal.get("sentiment_label", "POSITIVE"),
-            "credibility_score": claims.get("credibility_score", 90.0),
-            "discrepancies_count": len(claims.get("potential_discrepancy", [])),
+            "speaking_pace": multimodal.get("speaking_pace") if has_multimodal else None,
+            "sentiment_label": multimodal.get("sentiment_label") if has_multimodal else None,
+            "credibility_score": claims.get("credibility_score") if (has_multimodal and claims) else None,
+            "discrepancies_count": len(claims.get("potential_discrepancy", [])) if (has_multimodal and claims) else 0,
             "recruiter_executive_summary": target_eval.get("recruiter_executive_summary", ""),
         })
 

@@ -15,14 +15,14 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 1 — Fix Critical & High Bugs from the Audit
-- [ ] Embedding fallback visibility: log WARNING when sentence-transformers/transformers fails, return `embedding_source="hash_fallback"`, show UI badge ("Semantic model offline — lexical fallback"), production config uses real model
-- [ ] Cosine scaling: replace `(dot+1)/2` in `backend/app/services/nlp/matcher.py` with `max(0, cos)` clipped to [0, 1] and update affected tests
-- [ ] Weight-key mismatch: unify JD `scoring_weights` and `hybrid_scorer.DEFAULT_WEIGHTS` into one schema and add unit test proving weights sum to 1 over used components
-- [ ] Text-only candidates: drop sentiment/prosody/claim components when no video uploaded and renormalize remaining weights (no default 0.5 values); add unit test
-- [ ] Upload safety: enforce file size limits (10 MB resume, 100 MB video), validate extension/MIME type, return clean 400/413 errors
-- [ ] Basic protection: add configurable API key/admin token for DELETE/write routes via `.env`, remove placeholder Mongo credentials from `config.py`
-- [ ] Docstring fix: remove "TF-IDF" misnomer from hash fallback docstring
-- [ ] Verify all Phase 1 tests pass
+- [x] Embedding fallback visibility: log WARNING when sentence-transformers/transformers fails, return `embedding_source="hash_fallback"`, show UI badge ("Semantic model offline — lexical fallback"), production config uses real model — `backend/app/services/nlp/matcher.py`, `backend/app/api/routes/health.py`, `frontend/src/components/Navbar.tsx`, `frontend/src/pages/DashboardPage.tsx`, verified by `test_embedding_engine_properties` & `test_api_health_endpoints`
+- [x] Cosine scaling: replace `(dot+1)/2` in `backend/app/services/nlp/matcher.py` with `max(0, cos)` clipped to [0, 1] and update affected tests — `backend/app/services/nlp/matcher.py:130-137`, verified by `test_embedding_engine_properties` (orthogonal/opposite/zero vectors return `0.0`)
+- [x] Weight-key mismatch: unify JD `scoring_weights` and `hybrid_scorer.DEFAULT_WEIGHTS` into one schema and add unit test proving weights sum to 1 over used components — `backend/app/models/job_profile.py`, `backend/app/services/nlp/matcher.py`, `backend/app/services/ranking/hybrid_scorer.py`, verified by `test_hybrid_scorer_ignores_unused_keys_and_sums_to_one`
+- [x] Text-only candidates: drop sentiment/prosody/claim components when no video uploaded and renormalize remaining weights (no default 0.5 values); add unit test — `backend/app/services/ranking/hybrid_scorer.py`, `backend/app/api/routes/candidates.py`, `backend/app/api/routes/analytics.py`, `frontend/src/components/LeaderboardTable.tsx`, `frontend/src/components/CandidateDrawer.tsx`, verified by `test_hybrid_scorer_text_only_renormalizes_and_drops_multimodal` & `test_api_candidate_evaluate_and_rerank`
+- [x] Upload safety: enforce file size limits (10 MB resume, 100 MB video), validate extension/MIME type, return clean 400/413 errors — `backend/app/core/config.py`, `backend/app/api/routes/candidates.py:_read_validated_upload`, verified by `test_api_upload_validation_and_size_limits`
+- [x] Basic protection: add configurable API key/admin token for DELETE/write routes via `.env`, remove placeholder Mongo credentials from `config.py` — `backend/app/core/security.py`, `backend/app/core/config.py`, `.env.example`, `backend/app/api/routes/jobs.py`, `backend/app/api/routes/candidates.py`, verified by `test_api_admin_token_protection` & `test_settings_configuration`
+- [x] Docstring fix: remove "TF-IDF" misnomer from hash fallback docstring — `backend/app/services/nlp/matcher.py:45-49,88-93`
+- [x] Verify all Phase 1 tests pass — `python -m pytest backend/tests -v`: 31 passed / 0 failed in 57.06s
 
 ---
 

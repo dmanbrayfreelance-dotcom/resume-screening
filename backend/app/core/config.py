@@ -1,4 +1,3 @@
-from pathlib import Path
 from typing import List, Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -27,16 +26,30 @@ class Settings(BaseSettings):
         "https://resume-screening-tvrt.onrender.com",
     ]
 
-    # Database Configuration (MongoDB Atlas & Local JSON Fallback)
-    MONGODB_URI: str = "mongodb+srv://sample_user:sample_password@cluster0.mongodb.net/?retryWrites=true&w=majority"
+    # Database Configuration (MongoDB Atlas via .env + Local JSON Fallback)
+    MONGODB_URI: str = ""
     MONGODB_DB_NAME: str = "multimodal_resume_intel"
     ENABLE_LOCAL_FALLBACK_STORE: bool = True
     FALLBACK_DATA_DIR: str = "./data/fallback_store"
 
+    # Security & Upload Limits
+    ADMIN_API_KEY: str = ""
+    MAX_RESUME_SIZE_MB: int = 10
+    MAX_VIDEO_SIZE_MB: int = 100
+
     # Multimodal & NLP Model Configuration
     WHISPER_MODEL_SIZE: str = "base"
+    EMBEDDING_BACKEND: str = "minilm"
     EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
     SENTIMENT_MODEL_NAME: str = "nlptown/bert-base-multilingual-uncased-sentiment"
+
+    @property
+    def max_resume_size_bytes(self) -> int:
+        return self.MAX_RESUME_SIZE_MB * 1024 * 1024
+
+    @property
+    def max_video_size_bytes(self) -> int:
+        return self.MAX_VIDEO_SIZE_MB * 1024 * 1024
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod

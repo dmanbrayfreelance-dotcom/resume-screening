@@ -41,6 +41,10 @@ class ReportingExporterService:
 
             matched_skills_str = "; ".join(skill_gap.get("matched_skills", []))
             missing_skills_str = "; ".join(skill_gap.get("missing_required_skills", []))
+            has_multimodal = bool(
+                multimodal and multimodal.get("analysis_mode") != "text_only"
+            )
+            claims = eval_score.get("claim_verification") or {}
 
             writer.writerow([
                 idx,
@@ -51,9 +55,9 @@ class ReportingExporterService:
                 skill_gap.get("coverage_pct", 0.0),
                 matched_skills_str,
                 missing_skills_str,
-                multimodal.get("speaking_pace", "optimal"),
-                multimodal.get("sentiment_label", "POSITIVE"),
-                eval_score.get("credibility_score", 90.0),
+                multimodal.get("speaking_pace", "N/A") if has_multimodal else "N/A (Text-Only)",
+                multimodal.get("sentiment_label", "N/A") if has_multimodal else "N/A",
+                claims.get("credibility_score", eval_score.get("credibility_score", "N/A")) if has_multimodal else "N/A",
             ])
 
         return output.getvalue()

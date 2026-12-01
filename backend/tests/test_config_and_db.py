@@ -15,12 +15,15 @@ from backend.app.models.job_profile import JobProfile
 def test_settings_configuration():
     """Verify all required environment variables and model configs are parsed."""
     assert settings.PROJECT_NAME == "Multimodal Resume Intelligence & Screening Studio"
-    assert settings.MONGODB_URI is not None
+    assert settings.MONGODB_URI == "" or "sample_user" not in settings.MONGODB_URI
     assert settings.MONGODB_DB_NAME == "multimodal_resume_intel"
     assert settings.ENABLE_LOCAL_FALLBACK_STORE is True
     assert settings.WHISPER_MODEL_SIZE == "base"
+    assert settings.EMBEDDING_BACKEND == "minilm"
     assert settings.EMBEDDING_MODEL_NAME == "sentence-transformers/all-MiniLM-L6-v2"
     assert settings.SENTIMENT_MODEL_NAME == "nlptown/bert-base-multilingual-uncased-sentiment"
+    assert settings.MAX_RESUME_SIZE_MB == 10
+    assert settings.MAX_VIDEO_SIZE_MB == 100
 
 
 @pytest.mark.asyncio

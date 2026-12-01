@@ -76,9 +76,11 @@ export const CreateJobModal: React.FC<CreateJobModalProps> = ({
         scoring_weights: initialWeights || {
           skill_match: 0.35,
           experience_match: 0.25,
-          multimodal_presentation: 0.15,
-          sentiment_engagement: 0.1,
-          claim_credibility: 0.15,
+          education_match: 0.05,
+          semantic_fit: 0.10,
+          multimodal_presentation: 0.10,
+          sentiment_engagement: 0.05,
+          claim_credibility: 0.10,
         },
         status: "open",
       };

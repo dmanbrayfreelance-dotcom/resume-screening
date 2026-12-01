@@ -73,19 +73,91 @@ def test_hybrid_scorer_breakdown_and_explainability(mock_evaluation_components):
 
     assert 80.0 <= result.overall_score <= 100.0
     assert result.is_advisory_only is True
+    assert result.has_multimodal is True
     assert result.recommendation in ["Strong Hire", "Hire"]
 
-    # Verify transparent component breakdown
-    assert "skill_match" in result.components
-    assert "experience_match" in result.components
-    assert "multimodal_presentation" in result.components
-    assert "sentiment_engagement" in result.components
-    assert "claim_credibility" in result.components
+    # Verify transparent component breakdown across all 7 unified components
+    for key in [
+        "skill_match",
+        "experience_match",
+        "education_match",
+        "semantic_fit",
+        "multimodal_presentation",
+        "sentiment_engagement",
+        "claim_credibility",
+    ]:
+        assert key in result.components
+
+    # Weights must sum to 1.0 over the components actually used
+    assert sum(c.weight for c in result.components.values()) == pytest.approx(1.0, abs=1e-4)
 
     # Verify status and details are present
     assert result.components["skill_match"].status in ["Strong", "Excellent"]
     assert len(result.strengths) > 0
     assert "Sarah Chen" in result.recruiter_executive_summary
+
+
+def test_hybrid_scorer_text_only_renormalizes_and_drops_multimodal(mock_evaluation_components):
+    """Text-only candidates must drop multimodal components and renormalize text weights to 1.0."""
+    sem, _, _, _ = mock_evaluation_components
+
+    result = hybrid_scorer.score_candidate(
+        candidate_name="Alex TextOnly",
+        job_title="Backend Engineer",
+        semantic_match=sem,
+        sentiment=None,
+        prosody=None,
+        claim_verification=None,
+        custom_weights={
+            "skill_match": 0.35,
+            "experience_match": 0.25,
+            "education_match": 0.05,
+            "semantic_fit": 0.10,
+            "multimodal_presentation": 0.10,
+            "sentiment_engagement": 0.05,
+            "claim_credibility": 0.10,
+        },
+    )
+
+    assert result.has_multimodal is False
+    assert set(result.components.keys()) == {
+        "skill_match",
+        "experience_match",
+        "education_match",
+        "semantic_fit",
+    }
+    assert sum(c.weight for c in result.components.values()) == pytest.approx(1.0, abs=1e-4)
+    # 0.35 / 0.75 = 0.466667
+    assert result.components["skill_match"].weight == pytest.approx(0.35 / 0.75, abs=1e-4)
+    assert "text-only" in result.recruiter_executive_summary.lower()
+
+
+def test_hybrid_scorer_ignores_unused_keys_and_sums_to_one(mock_evaluation_components):
+    """Unused/unknown weight keys must not dilute normalization over active components."""
+    sem, sent, pros, claim = mock_evaluation_components
+
+    result = hybrid_scorer.score_candidate(
+        candidate_name="Weight Check",
+        job_title="AI Engineer",
+        semantic_match=sem,
+        sentiment=sent,
+        prosody=pros,
+        claim_verification=claim,
+        custom_weights={
+            "skill_match": 0.40,
+            "experience_match": 0.20,
+            "education_match": 0.10,
+            "semantic_fit": 0.10,
+            "multimodal_presentation": 0.10,
+            "sentiment_engagement": 0.05,
+            "claim_credibility": 0.05,
+            "unused_legacy_key": 9.99,
+        },
+    )
+
+    assert "unused_legacy_key" not in result.components
+    assert sum(c.weight for c in result.components.values()) == pytest.approx(1.0, abs=1e-4)
+    assert result.components["skill_match"].weight == pytest.approx(0.40, abs=1e-4)
 
 
 def test_fairness_auditor_anonymization_and_batch_distribution():

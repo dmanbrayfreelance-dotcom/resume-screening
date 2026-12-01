@@ -6,6 +6,9 @@ const API_BASE_URL = (
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
+  headers: import.meta.env.VITE_ADMIN_API_KEY
+    ? { "X-API-Key": import.meta.env.VITE_ADMIN_API_KEY }
+    : undefined,
 });
 
 // Types & Interfaces
@@ -16,18 +19,23 @@ export interface HealthStatus {
   database_mode: string;
   active_models: {
     whisper_asr: string;
+    embedding_backend?: string;
     embedding_engine: string;
+    embedding_source?: string;
     sentiment_analyzer: string;
   };
   fallback_modes: {
     local_fallback_store_enabled: boolean;
     is_fallback_active: boolean;
+    is_embedding_fallback?: boolean;
   };
 }
 
 export interface ScoringWeights {
   skill_match: number;
   experience_match: number;
+  education_match?: number;
+  semantic_fit?: number;
   multimodal_presentation: number;
   sentiment_engagement: number;
   claim_credibility: number;
@@ -106,9 +114,11 @@ export interface CandidateEvaluation {
   overall_fit_score: number;
   recommendation: string;
   is_advisory_only: boolean;
+  has_multimodal?: boolean;
+  embedding_source?: string;
   component_breakdown: Record<string, ScoreComponent>;
   skill_gap: SkillGapReport;
-  claim_verification: ClaimVerificationResult;
+  claim_verification: ClaimVerificationResult | null;
   strengths: string[];
   areas_for_probing: string[];
   recruiter_executive_summary: string;
@@ -149,12 +159,14 @@ export interface LeaderboardItem {
   overall_fit_score: number;
   recommendation: string;
   is_advisory_only: boolean;
+  has_multimodal?: boolean;
+  embedding_source?: string;
   skill_coverage_pct: number;
   matched_skills: string[];
   missing_required_skills: string[];
-  speaking_pace: string;
-  sentiment_label: string;
-  credibility_score: number;
+  speaking_pace: string | null;
+  sentiment_label: string | null;
+  credibility_score: number | null;
   discrepancies_count: number;
   recruiter_executive_summary: string;
 }

@@ -7,9 +7,14 @@ from backend.app.services.nlp.matcher import (
 )
 
 
-def test_embedding_engine_properties():
-    """Verify embedding dimensions, determinism, and cosine similarity."""
-    engine = SemanticEmbeddingEngine()
+def test_embedding_engine_properties(caplog):
+    """Verify embedding dimensions, determinism, warning on fallback, and clipped cosine [0, 1]."""
+    with caplog.at_level("WARNING"):
+        engine = SemanticEmbeddingEngine()
+    assert engine.embedding_source == "hash_fallback"
+    assert engine.is_fallback is True
+    assert any("hash_fallback" in rec.message for rec in caplog.records)
+
     text1 = "FastAPI backend with PyTorch machine learning models"
     text2 = "FastAPI backend with PyTorch machine learning models"
     text3 = "Frontend UI design in Figma and Tailwind CSS"
@@ -20,16 +25,23 @@ def test_embedding_engine_properties():
 
     assert emb1.shape == (384,)
     assert emb2.shape == (384,)
-    # Embedding must be deterministic
     assert np.allclose(emb1, emb2, atol=1e-5)
 
-    # Identical texts should have cosine similarity near 1.0
     sim_identical = engine.cosine_similarity(emb1, emb2)
     assert 0.99 <= sim_identical <= 1.0
 
-    # Dissimilar texts should have lower similarity
     sim_diff = engine.cosine_similarity(emb1, emb3)
-    assert sim_diff < sim_identical
+    assert 0.0 <= sim_diff < sim_identical
+
+    # Orthogonal and opposite vectors must clip to 0.0 (not 0.5 or negative)
+    v_pos = np.array([1.0, 0.0, 0.0], dtype=np.float32)
+    v_orth = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+    v_opp = np.array([-1.0, 0.0, 0.0], dtype=np.float32)
+    v_zero = np.zeros(3, dtype=np.float32)
+
+    assert engine.cosine_similarity(v_pos, v_orth) == 0.0
+    assert engine.cosine_similarity(v_pos, v_opp) == 0.0
+    assert engine.cosine_similarity(v_pos, v_zero) == 0.0
 
 
 def test_matcher_section_weighted_evaluation():
@@ -63,7 +75,8 @@ def test_matcher_section_weighted_evaluation():
         jd_data=jd_data,
     )
 
-    assert 60.0 <= result.overall_fit_score <= 100.0
+    assert 0.0 < result.overall_fit_score <= 100.0
+    assert result.embedding_source == "hash_fallback"
     assert "skills" in result.section_scores
     assert "experience" in result.section_scores
 

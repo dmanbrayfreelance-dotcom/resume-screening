@@ -180,81 +180,103 @@ export const CandidateDrawer: React.FC<CandidateDrawerProps> = ({ candidate, onC
           {/* MULTIMODAL */}
           {activeTab === "multimodal" && (
             <div className="space-y-5">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  { label: "Speaking Rate", value: `${multimodal.words_per_minute || 135} WPM`, sub: multimodal.speaking_pace || "optimal", accent: "#EF8A62" },
-                  { label: "Filler Words", value: `${Math.round((multimodal.filler_word_ratio || 0.015) * 1000) / 10}%`, sub: "Low Hesitancy", accent: "#67A9CF" },
-                  { label: "Sentiment", value: multimodal.sentiment_label || "POSITIVE", sub: `${multimodal.sentiment_score || 0.9} polarity`, accent: "#67A9CF" },
-                  { label: "Delivery", value: `${multimodal.presentation_score || 91}%`, sub: "Composite", accent: "#EF8A62" },
-                ].map(({ label, value, sub, accent }) => (
-                  <div key={label} className="relative bg-[#F7F7F7] border border-slate-200 p-3.5 rounded-xl text-center overflow-hidden">
-                    <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: `linear-gradient(90deg, ${accent}, ${accent}60)` }} />
-                    <div className="text-[10px] text-slate-400 uppercase font-bold tracking-widest">{label}</div>
-                    <div className="text-base font-black mt-1.5" style={{ color: accent }}>{value}</div>
-                    <div className="text-[10px] font-semibold capitalize mt-0.5" style={{ color: accent }}>{sub}</div>
+              {multimodal.analysis_mode === "text_only" || evaluation.has_multimodal === false ? (
+                <div className="p-6 bg-[#F7F7F7] border border-dashed border-slate-200 rounded-xl text-center text-slate-500 space-y-1.5">
+                  <div className="font-bold text-slate-700">Text-Only Resume Submission</div>
+                  <p className="text-[11px]">
+                    No interview video was uploaded. Multimodal speech, sentiment, and prosody weights were dropped and text weights renormalized.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {[
+                      { label: "Speaking Rate", value: `${multimodal.words_per_minute ?? "—"} WPM`, sub: multimodal.speaking_pace || "—", accent: "#EF8A62" },
+                      { label: "Filler Words", value: multimodal.filler_word_ratio !== undefined ? `${Math.round(multimodal.filler_word_ratio * 1000) / 10}%` : "—", sub: "Hesitancy", accent: "#67A9CF" },
+                      { label: "Sentiment", value: multimodal.sentiment_label || "—", sub: multimodal.sentiment_score !== undefined ? `${multimodal.sentiment_score} polarity` : "—", accent: "#67A9CF" },
+                      { label: "Delivery", value: multimodal.presentation_score !== undefined ? `${multimodal.presentation_score}%` : "—", sub: "Composite", accent: "#EF8A62" },
+                    ].map(({ label, value, sub, accent }) => (
+                      <div key={label} className="relative bg-[#F7F7F7] border border-slate-200 p-3.5 rounded-xl text-center overflow-hidden">
+                        <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: `linear-gradient(90deg, ${accent}, ${accent}60)` }} />
+                        <div className="text-[10px] text-slate-400 uppercase font-bold tracking-widest">{label}</div>
+                        <div className="text-base font-black mt-1.5" style={{ color: accent }}>{value}</div>
+                        <div className="text-[10px] font-semibold capitalize mt-0.5" style={{ color: accent }}>{sub}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
 
-              <div className="space-y-2">
-                <div className="flex items-center space-x-2 font-bold text-slate-900">
-                  <MessageSquare className="w-4 h-4 text-[#67A9CF]" />
-                  <span>Whisper Transcript</span>
-                </div>
-                <div className="p-4 bg-[#F7F7F7] border border-slate-200 rounded-xl leading-relaxed text-slate-600 font-mono text-[11px] max-h-56 overflow-y-auto">
-                  {multimodal.transcript || "No video interview recorded. Candidate screened based on textual resume credentials."}
-                </div>
-              </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2 font-bold text-slate-900">
+                      <MessageSquare className="w-4 h-4 text-[#67A9CF]" />
+                      <span>Whisper Transcript</span>
+                    </div>
+                    <div className="p-4 bg-[#F7F7F7] border border-slate-200 rounded-xl leading-relaxed text-slate-600 font-mono text-[11px] max-h-56 overflow-y-auto">
+                      {multimodal.transcript || "Transcript unavailable."}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
           {/* CLAIMS */}
           {activeTab === "claims" && (
             <div className="space-y-5">
-              <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#67A9CF]/8 to-transparent border border-[#67A9CF]/20 rounded-xl">
-                <div>
-                  <div className="font-bold text-slate-900">Cross-Modal Credibility Index</div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Correlates verbal statements with written CV claims.</p>
+              {!evaluation.claim_verification ? (
+                <div className="p-6 bg-[#F7F7F7] border border-dashed border-slate-200 rounded-xl text-center text-slate-500 space-y-1.5">
+                  <div className="font-bold text-slate-700">Cross-Modal Verification Not Applicable</div>
+                  <p className="text-[11px]">
+                    No video transcript was supplied for this candidate; claim credibility is excluded from scoring.
+                  </p>
                 </div>
-                <div className="text-3xl font-black text-[#67A9CF]">{claims.credibility_score || 90}%</div>
-              </div>
-
-              {claims.potential_discrepancy?.length > 0 && (
-                <div className="space-y-2">
-                  <div className="font-bold text-[#c8603a] flex items-center space-x-1.5">
-                    <AlertTriangle className="w-4 h-4 text-[#EF8A62]" />
-                    <span>Flagged Discrepancies for Recruiter Follow-up</span>
-                  </div>
-                  {claims.potential_discrepancy.map((d, idx) => (
-                    <div key={idx} className="p-4 bg-[#EF8A62]/5 border border-[#EF8A62]/20 rounded-xl space-y-1.5">
-                      <div className="flex justify-between font-bold text-[#c8603a]">
-                        <span>{d.category.replace("_", " ").toUpperCase()}</span>
-                        <span className="text-[9px] bg-[#EF8A62]/15 px-2 py-0.5 rounded border border-[#EF8A62]/30 uppercase tracking-wider">{d.severity}</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600">{d.explanation}</p>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#67A9CF]/8 to-transparent border border-[#67A9CF]/20 rounded-xl">
+                    <div>
+                      <div className="font-bold text-slate-900">Cross-Modal Credibility Index</div>
+                      <p className="text-[11px] text-slate-400 mt-0.5">Correlates verbal statements with written CV claims.</p>
                     </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <div className="font-bold text-slate-900">Aligned Competencies (Verified)</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {(claims.aligned || []).map((skill, idx) => (
-                    <span key={idx} className="px-2.5 py-1 rounded-full bg-[#67A9CF]/10 text-[#3f7fa0] border border-[#67A9CF]/30 font-semibold text-[11px]">✓ {skill}</span>
-                  ))}
-                </div>
-              </div>
-
-              {claims.mentioned_only_in_video?.length > 0 && (
-                <div className="space-y-2">
-                  <div className="font-bold text-slate-700">Spoken but not on Resume</div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {claims.mentioned_only_in_video.map((skill, idx) => (
-                      <span key={idx} className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-semibold text-[11px]">+ {skill}</span>
-                    ))}
+                    <div className="text-3xl font-black text-[#67A9CF]">{claims.credibility_score}%</div>
                   </div>
-                </div>
+
+                  {claims.potential_discrepancy?.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="font-bold text-[#c8603a] flex items-center space-x-1.5">
+                        <AlertTriangle className="w-4 h-4 text-[#EF8A62]" />
+                        <span>Flagged Discrepancies for Recruiter Follow-up</span>
+                      </div>
+                      {claims.potential_discrepancy.map((d, idx) => (
+                        <div key={idx} className="p-4 bg-[#EF8A62]/5 border border-[#EF8A62]/20 rounded-xl space-y-1.5">
+                          <div className="flex justify-between font-bold text-[#c8603a]">
+                            <span>{d.category.replace("_", " ").toUpperCase()}</span>
+                            <span className="text-[9px] bg-[#EF8A62]/15 px-2 py-0.5 rounded border border-[#EF8A62]/30 uppercase tracking-wider">{d.severity}</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600">{d.explanation}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <div className="font-bold text-slate-900">Aligned Competencies (Verified)</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(claims.aligned || []).map((skill, idx) => (
+                        <span key={idx} className="px-2.5 py-1 rounded-full bg-[#67A9CF]/10 text-[#3f7fa0] border border-[#67A9CF]/30 font-semibold text-[11px]">✓ {skill}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {claims.mentioned_only_in_video?.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="font-bold text-slate-700">Spoken but not on Resume</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {claims.mentioned_only_in_video.map((skill, idx) => (
+                          <span key={idx} className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-semibold text-[11px]">+ {skill}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}

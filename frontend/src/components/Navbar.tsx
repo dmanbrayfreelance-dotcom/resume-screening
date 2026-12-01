@@ -17,6 +17,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     systemStatus?.mongodb_atlas_connectivity === "fallback" ||
     systemStatus?.database_mode?.includes("fallback");
 
+  const isEmbeddingFallback =
+    Boolean(systemStatus?.fallback_modes?.is_embedding_fallback) ||
+    systemStatus?.active_models?.embedding_source === "hash_fallback";
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
@@ -46,6 +50,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right cluster */}
         <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* Semantic model offline badge */}
+          {isEmbeddingFallback && (
+            <div
+              className="hidden lg:flex items-center space-x-1.5 text-[11px] px-3 py-1.5 rounded-xl border font-semibold bg-amber-50 border-amber-300 text-amber-800"
+              title="SentenceTransformer model could not load; using deterministic lexical hash fallback"
+            >
+              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+              <span>Semantic model offline — lexical fallback</span>
+            </div>
+          )}
+
           {/* Status pill */}
           <div
             className={`hidden md:flex items-center space-x-2 text-[11px] px-3 py-1.5 rounded-xl border font-medium transition-all ${

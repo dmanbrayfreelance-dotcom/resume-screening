@@ -25,7 +25,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
     })
     .sort((a, b) => {
       if (sortBy === "coverage") return b.skill_coverage_pct - a.skill_coverage_pct;
-      if (sortBy === "credibility") return b.credibility_score - a.credibility_score;
+      if (sortBy === "credibility") return (b.credibility_score ?? -1) - (a.credibility_score ?? -1);
       return b.overall_fit_score - a.overall_fit_score;
     });
 
@@ -163,32 +163,40 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({ items, onSel
 
                     {/* Speech & Tone */}
                     <td className="py-4 px-4 hidden md:table-cell">
-                      <div className="flex items-center space-x-2">
-                        <span className="text-[11px] capitalize text-slate-700 font-semibold">{item.speaking_pace || "optimal"}</span>
-                        <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#67A9CF]/10 text-[#67A9CF] border border-[#67A9CF]/30 font-bold uppercase tracking-wider">
-                          {item.sentiment_label || "POSITIVE"}
-                        </span>
-                      </div>
+                      {item.has_multimodal === false || !item.speaking_pace ? (
+                        <span className="text-[11px] text-slate-400 italic">Text-only</span>
+                      ) : (
+                        <div className="flex items-center space-x-2">
+                          <span className="text-[11px] capitalize text-slate-700 font-semibold">{item.speaking_pace}</span>
+                          <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#67A9CF]/10 text-[#67A9CF] border border-[#67A9CF]/30 font-bold uppercase tracking-wider">
+                            {item.sentiment_label || "NEUTRAL"}
+                          </span>
+                        </div>
+                      )}
                     </td>
 
                     {/* Credibility */}
                     <td className="py-4 px-4 hidden md:table-cell">
-                      <div className="flex items-center space-x-1.5">
-                        <span className={`font-bold ${
-                          item.credibility_score >= 85 ? "text-[#67A9CF]" :
-                          item.credibility_score >= 70 ? "text-[#EF8A62]" : "text-amber-500"
-                        }`}>
-                          {item.credibility_score}%
-                        </span>
-                        {item.discrepancies_count > 0 ? (
-                          <span className="flex items-center text-[9px] text-[#c8603a] font-bold bg-[#EF8A62]/10 px-1.5 py-0.5 rounded-full border border-[#EF8A62]/30">
-                            <AlertTriangle className="w-2.5 h-2.5 mr-0.5" />
-                            {item.discrepancies_count}
+                      {item.credibility_score === null || item.credibility_score === undefined ? (
+                        <span className="text-[11px] text-slate-400 italic">N/A</span>
+                      ) : (
+                        <div className="flex items-center space-x-1.5">
+                          <span className={`font-bold ${
+                            item.credibility_score >= 85 ? "text-[#67A9CF]" :
+                            item.credibility_score >= 70 ? "text-[#EF8A62]" : "text-amber-500"
+                          }`}>
+                            {item.credibility_score}%
                           </span>
-                        ) : (
-                          <CheckCircle className="w-3.5 h-3.5 text-[#67A9CF]" />
-                        )}
-                      </div>
+                          {item.discrepancies_count > 0 ? (
+                            <span className="flex items-center text-[9px] text-[#c8603a] font-bold bg-[#EF8A62]/10 px-1.5 py-0.5 rounded-full border border-[#EF8A62]/30">
+                              <AlertTriangle className="w-2.5 h-2.5 mr-0.5" />
+                              {item.discrepancies_count}
+                            </span>
+                          ) : (
+                            <CheckCircle className="w-3.5 h-3.5 text-[#67A9CF]" />
+                          )}
+                        </div>
+                      )}
                     </td>
 
                     {/* Action */}

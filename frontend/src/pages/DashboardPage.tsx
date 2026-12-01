@@ -155,6 +155,10 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
     health?.mongodb_atlas_connectivity === "fallback" ||
     health?.database_mode?.includes("fallback");
 
+  const isEmbeddingFallback =
+    Boolean(health?.fallback_modes?.is_embedding_fallback) ||
+    health?.active_models?.embedding_source === "hash_fallback";
+
   const tabs = [
     { id: "leaderboard", label: `Leaderboard (${leaderboard.length})`, icon: BarChart3 },
     { id: "ingest", label: "Ingest Candidate", icon: PlusCircle },
@@ -164,6 +168,15 @@ export function DashboardPage({ registerOpenCreateJob, registerOpenIngest }: Das
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+      {isEmbeddingFallback && (
+        <div className="flex items-center justify-between bg-amber-50 border border-amber-300 text-amber-900 px-4 py-2.5 rounded-xl text-xs font-semibold">
+          <span>Semantic model offline — lexical fallback (deterministic hash vectors active)</span>
+          <span className="font-mono text-[11px] bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
+            embedding_source: hash_fallback
+          </span>
+        </div>
+      )}
 
       {/* ── Top Bar: Active Job Selector & Primary Actions ── */}
       <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm card-hover flex flex-col lg:flex-row lg:items-center justify-between gap-5">
