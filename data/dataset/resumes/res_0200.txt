@@ -1,0 +1,16 @@
+CANDIDATE-0200
+candidate0200@anonymized.example | Remote
+
+SUMMARY
+Dedicated Async Python API & Workflow Engineer with 3 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, FastAPI, MongoDB, Redis, Docker, REST APIs
+
+WORK EXPERIENCE
+Async Python API & Workflow Engineer | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Architect FastAPI endpoints with Pydantic validation and async Motor drivers
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2021

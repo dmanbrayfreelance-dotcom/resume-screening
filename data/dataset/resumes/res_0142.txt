@@ -1,0 +1,21 @@
+CANDIDATE-0142
+candidate0142@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior DevOps & Infrastructure Engineer specialist with 6+ years delivering production solutions. Core focus includes reproducible containerized runtimes and Kubernetes cluster orchestration.
+
+TECHNICAL SKILLS
+Linux, AWS, Kubernetes, Docker, FastAPI, CI/CD, Python
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated reproducible containerized runtimes achieving 27% latency improvement.
+- Automate infrastructure provisioning using Terraform and GitHub Actions CI/CD
+- Collaborated on stateful Infrastructure-as-Code and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented automated build-test-deploy workflows across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or IT | Atlantic Polytechnic Institute, 2016

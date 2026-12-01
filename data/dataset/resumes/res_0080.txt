@@ -1,0 +1,16 @@
+CANDIDATE-0080
+candidate0080@anonymized.example | Remote
+
+SUMMARY
+Dedicated Principal Technical Product Manager (AI Platforms) with 5 years specializing in fault-tolerant distributed architecture design.
+
+TECHNICAL SKILLS
+System Design, Agile, Scrum, REST APIs, Data Science
+
+WORK EXPERIENCE
+Principal Technical Product Manager (AI Platforms) | HarborTech (2021 - Present)
+- Executed domain projects centered on fault-tolerant distributed architecture design.
+- Define functional requirements for cross-modal claim verification and skill-gap explainability
+
+EDUCATION
+Bachelor's or Master's in CS, Business, or Engineering | State University of Technology, 2022

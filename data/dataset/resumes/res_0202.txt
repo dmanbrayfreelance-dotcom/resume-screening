@@ -1,0 +1,21 @@
+CANDIDATE-0202
+candidate0202@anonymized.example | Remote
+
+SUMMARY
+Experienced Principal Technical Product Manager (AI Platforms) specialist with 6+ years delivering production solutions. Core focus includes scalable high-availability systems and cross-functional Kanban delivery.
+
+TECHNICAL SKILLS
+System Design, Agile, React, REST APIs, Scrum, Python
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated scalable high-availability systems achieving 59% latency improvement.
+- Define functional requirements for cross-modal claim verification and skill-gap explainability
+- Collaborated on exploratory statistical modeling and hypothesis testing and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented Scrum ceremony leadership and backlog grooming across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in CS, Business, or Engineering | Atlantic Polytechnic Institute, 2018

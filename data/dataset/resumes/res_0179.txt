@@ -1,0 +1,16 @@
+CANDIDATE-0179
+candidate0179@anonymized.example | Remote
+
+SUMMARY
+Dedicated Distributed Systems Core Engineer with 5 years specializing in concurrent Golang microservices.
+
+TECHNICAL SKILLS
+Go, Python, Distributed Systems, Kafka, Docker, Linux
+
+WORK EXPERIENCE
+Distributed Systems Core Engineer | Cobalt Data (2021 - Present)
+- Executed domain projects centered on concurrent Golang microservices.
+- Build message broker pipelines for asynchronous media processing and model batching
+
+EDUCATION
+Bachelor's in CS / Distributed Systems | Atlantic Polytechnic Institute, 2021

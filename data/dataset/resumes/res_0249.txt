@@ -1,0 +1,16 @@
+CANDIDATE-0249
+candidate0249@anonymized.example | Remote
+
+SUMMARY
+Dedicated Big Data & Real-Time Streaming Engineer with 4 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, SQL, ETL, Kafka, Data Pipelines, MongoDB
+
+WORK EXPERIENCE
+Big Data & Real-Time Streaming Engineer | Pulse Digital (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Build ETL/ELT pipelines ingesting unstructured multimodal evaluation records into data lakes
+
+EDUCATION
+Bachelor's in CS / Information Systems | State University of Technology, 2022

@@ -1,0 +1,16 @@
+CANDIDATE-0114
+candidate0114@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Data Infrastructure Platform Architect transitioning toward Big Data & Real-Time Streaming Engineer with 2 years of experience. Familiar with Amazon Web Services cloud infrastructure and foundational tooling.
+
+TECHNICAL SKILLS
+AWS, ETL, System Design, PostgreSQL, Python, SQL
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using managed AWS compute and storage.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2022

@@ -1,0 +1,16 @@
+CANDIDATE-0010
+candidate0010@anonymized.example | Remote
+
+SUMMARY
+Dedicated Database Administrator (MongoDB & PostgreSQL) with 6 years specializing in MongoDB aggregation and indexing.
+
+TECHNICAL SKILLS
+MongoDB, PostgreSQL, SQL, Linux, Docker
+
+WORK EXPERIENCE
+Database Administrator (MongoDB & PostgreSQL) | NorthStar Cloud (2021 - Present)
+- Executed domain projects centered on MongoDB aggregation and indexing.
+- Tune compound indexes on candidates and evaluation collections for sub-10ms query execution
+
+EDUCATION
+Bachelor's in Information Technology or CS | Pacific Institute of Engineering, 2021

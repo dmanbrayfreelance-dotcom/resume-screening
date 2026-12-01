@@ -1,0 +1,21 @@
+CANDIDATE-0393
+candidate0393@anonymized.example | Remote
+
+SUMMARY
+Experienced GCP Multi-Cluster Cloud Architect specialist with 7+ years delivering production solutions. Core focus includes Google Cloud Platform infrastructure and Amazon Web Services cloud infrastructure.
+
+TECHNICAL SKILLS
+Kubernetes, CI/CD, AWS, Linux, GCP, Terraform, System Design
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Google Cloud Platform infrastructure achieving 54% latency improvement.
+- Design resilient VPC networking and multi-cluster service meshes
+- Collaborated on reproducible containerized runtimes and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented declarative Terraform cloud provisioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2018

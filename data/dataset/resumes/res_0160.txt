@@ -1,0 +1,16 @@
+CANDIDATE-0160
+candidate0160@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior Cross-Platform Mobile Engineer (Flutter) with 5 years specializing in cross-platform Flutter mobile widgets.
+
+TECHNICAL SKILLS
+Flutter, REST APIs, CI/CD, TypeScript, JavaScript
+
+WORK EXPERIENCE
+Senior Cross-Platform Mobile Engineer (Flutter) | Vertex Labs (2021 - Present)
+- Executed domain projects centered on cross-platform Flutter mobile widgets.
+- Implement smooth camera/audio capture and chunked REST uploads
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2018

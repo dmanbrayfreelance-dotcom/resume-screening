@@ -1,0 +1,16 @@
+CANDIDATE-0239
+candidate0239@anonymized.example | Remote
+
+SUMMARY
+Dedicated Kubernetes & Terraform Platform Engineer with 4 years specializing in Kubernetes cluster orchestration.
+
+TECHNICAL SKILLS
+Kubernetes, Terraform, AWS, Docker, CI/CD, Linux
+
+WORK EXPERIENCE
+Kubernetes & Terraform Platform Engineer | Vertex Labs (2021 - Present)
+- Executed domain projects centered on Kubernetes cluster orchestration.
+- Author reusable Terraform modules for AWS EKS and RDS
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2017

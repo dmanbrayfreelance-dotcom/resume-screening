@@ -1,0 +1,16 @@
+CANDIDATE-0460
+candidate0460@anonymized.example | Remote
+
+SUMMARY
+Dedicated LLM Evaluation & Alignment Engineer with 4 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, Generative AI, Transformers, NLP, PyTorch, Prompt Engineering
+
+WORK EXPERIENCE
+LLM Evaluation & Alignment Engineer | Pulse Digital (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Audit demographic bias and score calibration drift in hiring models
+
+EDUCATION
+Master's in Machine Learning or Computer Science | Metro Science College, 2019

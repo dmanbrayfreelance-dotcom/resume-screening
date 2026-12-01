@@ -1,0 +1,21 @@
+CANDIDATE-0361
+candidate0361@anonymized.example | Remote
+
+SUMMARY
+Experienced Quantitative Ranking & Experimentation Scientist specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and supervised and unsupervised predictive modeling.
+
+TECHNICAL SKILLS
+NLP, Machine Learning, Pandas, Python, NumPy, SQL, Data Science
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 58% latency improvement.
+- Implement GroupKFold cross-validation and Wilcoxon significance checks
+- Collaborated on cross-validated regression and trees and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented exploratory statistical modeling and hypothesis testing across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Ph.D. in Quantitative Field | Atlantic Polytechnic Institute, 2018

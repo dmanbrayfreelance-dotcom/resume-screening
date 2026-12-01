@@ -1,0 +1,16 @@
+CANDIDATE-0175
+candidate0175@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Site Reliability Engineer (SRE - Kubernetes) transitioning toward Cloud Security & DevSecOps Engineer with 2 years of experience. Familiar with continuous integration and automated delivery pipelines and foundational tooling.
+
+TECHNICAL SKILLS
+CI/CD, Docker, Prometheus, Linux
+
+WORK EXPERIENCE
+Associate Engineer | Cobalt Data (2024 - Present)
+- Contributed to internal modules using continuous integration and automated delivery pipelines.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2024

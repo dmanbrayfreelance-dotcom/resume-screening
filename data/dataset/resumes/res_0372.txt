@@ -1,0 +1,21 @@
+CANDIDATE-0372
+candidate0372@anonymized.example | Remote
+
+SUMMARY
+Experienced Kubernetes & Terraform Platform Engineer specialist with 5+ years delivering production solutions. Core focus includes scalable K8s pod scheduling and stateful Infrastructure-as-Code.
+
+TECHNICAL SKILLS
+AWS, Prometheus, Docker, Terraform, CI/CD, Kubernetes, Python
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated scalable K8s pod scheduling achieving 57% latency improvement.
+- Author reusable Terraform modules for AWS EKS and RDS
+- Collaborated on POSIX kernel tuning and bash automation and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented managed AWS compute and storage across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Midwest Technical University, 2018

@@ -1,0 +1,21 @@
+CANDIDATE-0321
+candidate0321@anonymized.example | Remote
+
+SUMMARY
+Experienced Async Python API & Workflow Engineer specialist with 4+ years delivering production solutions. Core focus includes Pythonic application development and FastAPI ASGI web endpoints.
+
+TECHNICAL SKILLS
+Python, Docker, PostgreSQL, MongoDB, Redis, FastAPI, CI/CD
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Pythonic application development achieving 44% latency improvement.
+- Architect FastAPI endpoints with Pydantic validation and async Motor drivers
+- Collaborated on JSON web API design and versioning and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented MongoDB aggregation and indexing across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2021

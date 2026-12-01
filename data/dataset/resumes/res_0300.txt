@@ -1,0 +1,16 @@
+CANDIDATE-0300
+candidate0300@anonymized.example | Remote
+
+SUMMARY
+Dedicated QA Automation Lead & SDET Engineer with 6 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, FastAPI, Docker, CI/CD, REST APIs, Linux
+
+WORK EXPERIENCE
+QA Automation Lead & SDET Engineer | Cobalt Data (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Design Pytest test suites covering edge cases in PDF/DOCX ingestion and Whisper transcription fallback
+
+EDUCATION
+Bachelor's in Software Engineering / CS | Metro Science College, 2019

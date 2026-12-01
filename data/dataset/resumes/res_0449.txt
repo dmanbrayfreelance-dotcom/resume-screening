@@ -1,0 +1,16 @@
+CANDIDATE-0449
+candidate0449@anonymized.example | Remote
+
+SUMMARY
+Dedicated Site Reliability Engineer (SRE - Kubernetes) with 4 years specializing in Kubernetes cluster orchestration.
+
+TECHNICAL SKILLS
+Kubernetes, Docker, Linux, Prometheus, CI/CD, Python
+
+WORK EXPERIENCE
+Site Reliability Engineer (SRE - Kubernetes) | Vertex Labs (2021 - Present)
+- Executed domain projects centered on Kubernetes cluster orchestration.
+- Configure Kubernetes horizontal pod autoscalers (HPA) responding to spikes in candidate video uploads
+
+EDUCATION
+Bachelor's in CS / Systems Administration | Pacific Institute of Engineering, 2022

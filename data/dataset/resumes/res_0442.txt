@@ -1,0 +1,21 @@
+CANDIDATE-0442
+candidate0442@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior PostgreSQL & MongoDB Reliability DBA specialist with 6+ years delivering production solutions. Core focus includes relational schema design in PostgreSQL and MongoDB aggregation and indexing.
+
+TECHNICAL SKILLS
+Docker, Terraform, AWS, Linux, MongoDB, PostgreSQL, SQL
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated relational schema design in PostgreSQL achieving 27% latency improvement.
+- Tune compound indexes and query execution plans for candidate search
+- Collaborated on Pythonic application development and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented structured relational querying and joins across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2021

@@ -1,0 +1,19 @@
+CANDIDATE-0387
+candidate0387@anonymized.example | Onsite
+
+SUMMARY
+Administrative Office Coordinator & Accounts Clerk with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+Bookkeeping, Spreadsheet Reconciliation, Travel Scheduling, Invoice Processing, Filing
+
+WORK EXPERIENCE
+Administrative Office Coordinator & Accounts Clerk | Regional Services Group (2022 - 2024)
+- Processed monthly vendor invoices, expense reports, and executive calendar coordination.
+- Maintained physical and digital office compliance records for regional branches.
+
+EDUCATION
+Bachelor of Commerce in Accounting | State University of Technology, 2022
+
+INTERESTS & SEARCH TAGS
+Interested in learning: Linux, Prometheus, Kubernetes, Docker, Python, CI/CD, AWS, GCP, Bash, Linux, Prometheus, Kubernetes.

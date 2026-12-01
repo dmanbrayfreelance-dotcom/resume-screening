@@ -1,0 +1,21 @@
+CANDIDATE-0082
+candidate0082@anonymized.example | Remote
+
+SUMMARY
+Experienced Distributed Systems Core Engineer specialist with 7+ years delivering production solutions. Core focus includes low-latency Go backend services and Pythonic application development.
+
+TECHNICAL SKILLS
+Kubernetes, Python, gRPC, Distributed Systems, Kafka, Go, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated low-latency Go backend services achieving 61% latency improvement.
+- Build message broker pipelines for asynchronous media processing and model batching
+- Collaborated on Linux systems administration and shell tooling and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented multi-node asynchronous messaging across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in CS / Distributed Systems | Pacific Institute of Engineering, 2020

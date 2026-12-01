@@ -1,0 +1,19 @@
+CANDIDATE-0007
+candidate0007@anonymized.example | Onsite
+
+SUMMARY
+Administrative Office Coordinator & Accounts Clerk with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+Bookkeeping, Spreadsheet Reconciliation, Travel Scheduling, Invoice Processing, Filing
+
+WORK EXPERIENCE
+Administrative Office Coordinator & Accounts Clerk | Regional Services Group (2022 - 2024)
+- Processed monthly vendor invoices, expense reports, and executive calendar coordination.
+- Maintained physical and digital office compliance records for regional branches.
+
+EDUCATION
+Bachelor of Commerce in Accounting | Midwest Technical University, 2018
+
+INTERESTS & SEARCH TAGS
+Interested in learning: Python, PyTorch, Whisper, Transformers, FastAPI, NLP, Docker, Kubernetes, CUDA, TensorRT, Hugging Face, Python, PyTorch, Whisper.

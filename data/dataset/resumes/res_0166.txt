@@ -1,0 +1,16 @@
+CANDIDATE-0166
+candidate0166@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Cloud Security & DevSecOps Engineer transitioning toward Cloud Solutions Architect (AWS / GCP Multi-Cloud) with 4 years of experience. Familiar with Amazon Web Services cloud infrastructure and foundational tooling.
+
+TECHNICAL SKILLS
+AWS, GCP, Python, CI/CD, Linux, System Design
+
+WORK EXPERIENCE
+Associate Engineer | Lumen Analytics (2024 - Present)
+- Contributed to internal modules using managed AWS compute and storage.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2023

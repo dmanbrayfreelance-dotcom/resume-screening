@@ -1,0 +1,16 @@
+CANDIDATE-0425
+candidate0425@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Application Security Specialist & Pentester transitioning toward Privacy & AI Governance Security Analyst with 1 years of experience. Familiar with Linux systems administration and shell tooling and foundational tooling.
+
+TECHNICAL SKILLS
+Linux, Docker, System Design, SQL, FastAPI, Python
+
+WORK EXPERIENCE
+Associate Engineer | Aether Systems (2024 - Present)
+- Contributed to internal modules using POSIX kernel tuning and bash automation.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2021

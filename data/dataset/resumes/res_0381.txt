@@ -1,0 +1,21 @@
+CANDIDATE-0381
+candidate0381@anonymized.example | Remote
+
+SUMMARY
+Experienced Observability & Production SRE specialist with 6+ years delivering production solutions. Core focus includes POSIX kernel tuning and bash automation and metrics scraping and alerting rules.
+
+TECHNICAL SKILLS
+Docker, AWS, GCP, Kubernetes, Prometheus, Python, Linux
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated POSIX kernel tuning and bash automation achieving 25% latency improvement.
+- Instrument FastAPI and GPU inference services with Prometheus metrics
+- Collaborated on continuous integration and automated delivery pipelines and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented scalable K8s pod scheduling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Systems Engineering | State University of Technology, 2021

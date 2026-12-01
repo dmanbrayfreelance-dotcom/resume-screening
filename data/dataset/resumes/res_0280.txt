@@ -1,0 +1,16 @@
+CANDIDATE-0280
+candidate0280@anonymized.example | Remote
+
+SUMMARY
+Dedicated Distributed Systems Core Engineer with 4 years specializing in low-latency Go backend services.
+
+TECHNICAL SKILLS
+Go, Python, Distributed Systems, Kafka, Docker, Linux
+
+WORK EXPERIENCE
+Distributed Systems Core Engineer | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on low-latency Go backend services.
+- Build message broker pipelines for asynchronous media processing and model batching
+
+EDUCATION
+Bachelor's in CS / Distributed Systems | State University of Technology, 2018

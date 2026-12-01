@@ -1,0 +1,16 @@
+CANDIDATE-0350
+candidate0350@anonymized.example | Remote
+
+SUMMARY
+Dedicated Next.js Product Platform Engineer with 3 years specializing in modern React state-managed web UIs.
+
+TECHNICAL SKILLS
+React, Next.js, TypeScript, JavaScript, REST APIs, CI/CD
+
+WORK EXPERIENCE
+Next.js Product Platform Engineer | HarborTech (2021 - Present)
+- Executed domain projects centered on modern React state-managed web UIs.
+- Implement SSR/ISR pages in Next.js and React
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2022

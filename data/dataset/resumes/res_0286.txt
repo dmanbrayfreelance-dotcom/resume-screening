@@ -1,0 +1,16 @@
+CANDIDATE-0286
+candidate0286@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Mobile Application Engineer (React Native / iOS) transitioning toward Senior Full-Stack TypeScript & Node.js Engineer with 2 years of experience. Familiar with non-blocking I/O backend services and foundational tooling.
+
+TECHNICAL SKILLS
+Node.js, TypeScript, React, HTML5, JavaScript
+
+WORK EXPERIENCE
+Associate Engineer | Beacon Security (2024 - Present)
+- Contributed to internal modules using event-driven Node.js server runtimes.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Atlantic Polytechnic Institute, 2021

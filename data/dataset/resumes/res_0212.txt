@@ -1,0 +1,21 @@
+CANDIDATE-0212
+candidate0212@anonymized.example | Remote
+
+SUMMARY
+Experienced QA Automation Lead & SDET Engineer specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and FastAPI ASGI web endpoints.
+
+TECHNICAL SKILLS
+FastAPI, React, Python, Docker, CI/CD, REST APIs, TypeScript
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 41% latency improvement.
+- Design Pytest test suites covering edge cases in PDF/DOCX ingestion and Whisper transcription fallback
+- Collaborated on Linux systems administration and shell tooling and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented reproducible containerized runtimes across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering / CS | Atlantic Polytechnic Institute, 2021

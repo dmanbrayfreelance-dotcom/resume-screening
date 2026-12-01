@@ -1,0 +1,21 @@
+CANDIDATE-0261
+candidate0261@anonymized.example | Remote
+
+SUMMARY
+Experienced Retrieval & Semantic Search Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and contextual transformer embeddings.
+
+TECHNICAL SKILLS
+MongoDB, NLP, FastAPI, Transformers, BERT, Python, Vector Embeddings
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 53% latency improvement.
+- Fine-tune BERT dual-encoder models with hard-negative contrastive loss
+- Collaborated on PyTorch neural network training and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented self-attention encoder models across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or AI | Midwest Technical University, 2018

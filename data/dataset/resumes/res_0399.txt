@@ -1,0 +1,16 @@
+CANDIDATE-0399
+candidate0399@anonymized.example | Remote
+
+SUMMARY
+Dedicated Embedded C++ & Edge Computer Vision Architect with 3 years specializing in modern C++ systems programming.
+
+TECHNICAL SKILLS
+C++, Linux, OpenCV, Computer Vision, PyTorch, Python
+
+WORK EXPERIENCE
+Embedded C++ & Edge Computer Vision Architect | Beacon Security (2021 - Present)
+- Executed domain projects centered on modern C++ systems programming.
+- Optimize C++ multi-threaded frame capture and OpenCV preprocessing
+
+EDUCATION
+Master's or Bachelor's in ECE / CS | Pacific Institute of Engineering, 2022

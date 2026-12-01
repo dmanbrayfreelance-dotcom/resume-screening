@@ -1,0 +1,16 @@
+CANDIDATE-0136
+candidate0136@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Business Intelligence & Analytics Lead transitioning toward Data Infrastructure Platform Architect with 3 years of experience. Familiar with scalable high-availability systems and foundational tooling.
+
+TECHNICAL SKILLS
+System Design, Data Pipelines, PostgreSQL, REST APIs, SQL, MongoDB
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using fault-tolerant distributed architecture design.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Atlantic Polytechnic Institute, 2024

@@ -1,0 +1,21 @@
+CANDIDATE-0481
+candidate0481@anonymized.example | Remote
+
+SUMMARY
+Experienced Android & Edge Inference Engineer (Kotlin) specialist with 5+ years delivering production solutions. Core focus includes coroutine-based mobile apps and production engineering with Android.
+
+TECHNICAL SKILLS
+Kotlin, REST APIs, Python, Android, PyTorch, Deep Learning
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated coroutine-based mobile apps achieving 53% latency improvement.
+- Run quantized ONNX/PyTorch mobile models on Android edge devices
+- Collaborated on modern C++ systems programming and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented JSON web API design and versioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Engineering | Midwest Technical University, 2017

@@ -1,0 +1,21 @@
+CANDIDATE-0301
+candidate0301@anonymized.example | Remote
+
+SUMMARY
+Experienced Next.js Product Platform Engineer specialist with 6+ years delivering production solutions. Core focus includes component-driven React interfaces and production engineering with Next.js.
+
+TECHNICAL SKILLS
+Node.js, Tailwind CSS, TypeScript, React, REST APIs, JavaScript, Next.js
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated component-driven React interfaces achieving 49% latency improvement.
+- Implement SSR/ISR pages in Next.js and React
+- Collaborated on continuous integration and automated delivery pipelines and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented strongly typed TypeScript codebases across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2020

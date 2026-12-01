@@ -1,0 +1,16 @@
+CANDIDATE-0075
+candidate0075@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Next.js Product Platform Engineer transitioning toward Frontend React / TypeScript UI Specialist with 1 years of experience. Familiar with modern React state-managed web UIs and foundational tooling.
+
+TECHNICAL SKILLS
+React, Next.js, Tailwind CSS, TypeScript, CI/CD, REST APIs
+
+WORK EXPERIENCE
+Associate Engineer | HarborTech (2024 - Present)
+- Contributed to internal modules using modern React state-managed web UIs.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Atlantic Polytechnic Institute, 2023

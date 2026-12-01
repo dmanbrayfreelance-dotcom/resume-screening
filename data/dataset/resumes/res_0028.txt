@@ -1,0 +1,19 @@
+CANDIDATE-0028
+candidate0028@anonymized.example | Onsite
+
+SUMMARY
+Administrative Office Coordinator & Accounts Clerk with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+Bookkeeping, Spreadsheet Reconciliation, Travel Scheduling, Invoice Processing, Filing
+
+WORK EXPERIENCE
+Administrative Office Coordinator & Accounts Clerk | Regional Services Group (2022 - 2024)
+- Processed monthly vendor invoices, expense reports, and executive calendar coordination.
+- Maintained physical and digital office compliance records for regional branches.
+
+EDUCATION
+Bachelor of Commerce in Accounting | Pacific Institute of Engineering, 2023
+
+INTERESTS & SEARCH TAGS
+Interested in learning: Python, NLP, BERT, Transformers, FastAPI, Vector Embeddings, LangChain, LlamaIndex, MongoDB, Scikit-Learn, Python, NLP, BERT.

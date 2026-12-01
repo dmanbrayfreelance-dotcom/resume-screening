@@ -1,0 +1,16 @@
+CANDIDATE-0074
+candidate0074@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Mobile Application Engineer (React Native / iOS) transitioning toward Frontend React / TypeScript UI Specialist with 1 years of experience. Familiar with strongly typed TypeScript codebases and foundational tooling.
+
+TECHNICAL SKILLS
+TypeScript, Tailwind CSS, REST APIs, React
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using strongly typed TypeScript codebases.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2021

@@ -1,0 +1,16 @@
+CANDIDATE-0030
+candidate0030@anonymized.example | Remote
+
+SUMMARY
+Dedicated Native iOS & Video Capture Engineer (Swift) with 5 years specializing in native iOS development in Swift.
+
+TECHNICAL SKILLS
+Swift, REST APIs, OAuth2, CI/CD, Computer Vision
+
+WORK EXPERIENCE
+Native iOS & Video Capture Engineer (Swift) | Aether Systems (2021 - Present)
+- Executed domain projects centered on native iOS development in Swift.
+- Optimize AVFoundation video/audio encoding for Whisper compatibility
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2018

@@ -1,0 +1,16 @@
+CANDIDATE-0185
+candidate0185@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Application Security Specialist & Pentester transitioning toward Cyber Threat Intelligence & SOC Analyst with 1 years of experience. Familiar with POSIX kernel tuning and bash automation and foundational tooling.
+
+TECHNICAL SKILLS
+Linux, Python, System Design, FastAPI, Docker
+
+WORK EXPERIENCE
+Associate Engineer | HarborTech (2024 - Present)
+- Contributed to internal modules using POSIX kernel tuning and bash automation.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2024

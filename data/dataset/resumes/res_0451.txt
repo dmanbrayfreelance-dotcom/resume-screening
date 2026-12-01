@@ -1,0 +1,21 @@
+CANDIDATE-0451
+candidate0451@anonymized.example | Remote
+
+SUMMARY
+Experienced ML Pipeline QA & Performance Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and unit and integration test harnesses.
+
+TECHNICAL SKILLS
+PyTest, FastAPI, Python, Scikit-Learn, Linux, CI/CD, NLP
+
+WORK EXPERIENCE
+Senior Engineer | Beacon Security (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 36% latency improvement.
+- Build synthetic edge-case fixtures (PDF/DOCX/scanned OCR/video)
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented asynchronous REST microservices using FastAPI across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering | Metro Science College, 2020

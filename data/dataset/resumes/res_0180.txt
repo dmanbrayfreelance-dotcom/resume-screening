@@ -1,0 +1,16 @@
+CANDIDATE-0180
+candidate0180@anonymized.example | Remote
+
+SUMMARY
+Dedicated Principal SDET & API Test Architect with 3 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, PyTest, Selenium, REST APIs, CI/CD, Docker
+
+WORK EXPERIENCE
+Principal SDET & API Test Architect | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Design offline-safe mock/stub harnesses for transformer and ASR endpoints
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2017

@@ -1,0 +1,21 @@
+CANDIDATE-0061
+candidate0061@anonymized.example | Remote
+
+SUMMARY
+Experienced Lead Backend Python / FastAPI Architect specialist with 8+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and asynchronous REST microservices using FastAPI.
+
+TECHNICAL SKILLS
+FastAPI, RabbitMQ, Python, Docker, MongoDB, Redis, PostgreSQL
+
+WORK EXPERIENCE
+Senior Engineer | NorthStar Cloud (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 62% latency improvement.
+- Design clean architecture async REST APIs with Pydantic v2 validation
+- Collaborated on fault-tolerant distributed architecture design and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented NoSQL document modeling in MongoDB across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Science | State University of Technology, 2016

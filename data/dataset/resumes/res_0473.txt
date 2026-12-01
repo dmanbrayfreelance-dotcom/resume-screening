@@ -1,0 +1,21 @@
+CANDIDATE-0473
+candidate0473@anonymized.example | Remote
+
+SUMMARY
+Experienced Native iOS & Video Capture Engineer (Swift) specialist with 6+ years delivering production solutions. Core focus includes native iOS development in Swift and RESTful HTTP service contracts.
+
+TECHNICAL SKILLS
+Python, CI/CD, Swift, OAuth2, REST APIs, Flutter
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated native iOS development in Swift achieving 47% latency improvement.
+- Optimize AVFoundation video/audio encoding for Whisper compatibility
+- Collaborated on visual recognition and image processing and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented token-based API authorization across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2017

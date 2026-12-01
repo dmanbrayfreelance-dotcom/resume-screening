@@ -1,0 +1,16 @@
+CANDIDATE-0070
+candidate0070@anonymized.example | Remote
+
+SUMMARY
+Dedicated Cyber Threat Intelligence & SOC Analyst with 6 years specializing in POSIX kernel tuning and bash automation.
+
+TECHNICAL SKILLS
+Linux, Python, REST APIs, SQL, Bash
+
+WORK EXPERIENCE
+Cyber Threat Intelligence & SOC Analyst | Lumen Analytics (2021 - Present)
+- Executed domain projects centered on POSIX kernel tuning and bash automation.
+- Investigate anomalous file submissions and prevent malicious script injection via resume uploads
+
+EDUCATION
+Bachelor's in Cybersecurity or Information Assurance | Metro Science College, 2021

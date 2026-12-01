@@ -1,0 +1,16 @@
+CANDIDATE-0444
+candidate0444@anonymized.example | Hybrid
+
+SUMMARY
+Early-career ML Pipeline QA & Performance Engineer transitioning toward Senior PostgreSQL & MongoDB Reliability DBA with 3 years of experience. Familiar with computational linguistics pipelines and foundational tooling.
+
+TECHNICAL SKILLS
+NLP, MongoDB, FastAPI, PostgreSQL, SQL, PyTest
+
+WORK EXPERIENCE
+Associate Engineer | Beacon Security (2024 - Present)
+- Contributed to internal modules using computational linguistics pipelines.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2023

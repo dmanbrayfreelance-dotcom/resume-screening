@@ -1,0 +1,21 @@
+CANDIDATE-0032
+candidate0032@anonymized.example | Remote
+
+SUMMARY
+Experienced Computer Vision Systems Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and real-time frame processing with OpenCV.
+
+TECHNICAL SKILLS
+Python, PyTorch, FFmpeg, OpenCV, Computer Vision, MediaPipe
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 28% latency improvement.
+- Develop face tracking, movement stability, and eye-contact estimation routines
+- Collaborated on modern C++ systems programming and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented convolutional perception models across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Engineering / CS | Midwest Technical University, 2016

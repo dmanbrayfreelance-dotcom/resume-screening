@@ -1,0 +1,21 @@
+CANDIDATE-0153
+candidate0153@anonymized.example | Remote
+
+SUMMARY
+Experienced Site Reliability Engineer (SRE - Kubernetes) specialist with 5+ years delivering production solutions. Core focus includes scalable K8s pod scheduling and reproducible containerized runtimes.
+
+TECHNICAL SKILLS
+Docker, Grafana, Kubernetes, CI/CD, Prometheus, Linux, AWS
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated scalable K8s pod scheduling achieving 28% latency improvement.
+- Configure Kubernetes horizontal pod autoscalers (HPA) responding to spikes in candidate video uploads
+- Collaborated on Pythonic application development and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented Linux systems administration and shell tooling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in CS / Systems Administration | Midwest Technical University, 2021

@@ -1,0 +1,21 @@
+CANDIDATE-0001
+candidate0001@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior AI / ML Research Engineer specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and PyTorch neural network training.
+
+TECHNICAL SKILLS
+Transformers, PyTorch, Whisper, Kubernetes, FastAPI, Python, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 38% latency improvement.
+- Design and fine-tune multimodal LLMs and ASR speech processing pipelines
+- Collaborated on natural language processing and text mining and automated deployment verification.
+
+Software Specialist | Aether Systems (2019 - 2022)
+- Implemented Whisper ASR audio transcription across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Ph.D. in Computer Science, AI, or equivalent | State University of Technology, 2017

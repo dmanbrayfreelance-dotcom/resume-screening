@@ -1,0 +1,16 @@
+CANDIDATE-0260
+candidate0260@anonymized.example | Remote
+
+SUMMARY
+Dedicated Mobile Application Engineer (React Native / iOS) with 6 years specializing in modern React state-managed web UIs.
+
+TECHNICAL SKILLS
+React, JavaScript, TypeScript, REST APIs, HTML5
+
+WORK EXPERIENCE
+Mobile Application Engineer (React Native / iOS) | NorthStar Cloud (2021 - Present)
+- Executed domain projects centered on modern React state-managed web UIs.
+- Implement high-fidelity native camera and microphone capture for mobile video interviews
+
+EDUCATION
+Bachelor's Degree in Software Engineering | Atlantic Polytechnic Institute, 2019

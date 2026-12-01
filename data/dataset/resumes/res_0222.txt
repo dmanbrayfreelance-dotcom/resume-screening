@@ -1,0 +1,21 @@
+CANDIDATE-0222
+candidate0222@anonymized.example | Remote
+
+SUMMARY
+Experienced Database Administrator (MongoDB & PostgreSQL) specialist with 6+ years delivering production solutions. Core focus includes NoSQL document modeling in MongoDB and ACID SQL query optimization.
+
+TECHNICAL SKILLS
+Linux, Redis, AWS, PostgreSQL, MongoDB, SQL
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated NoSQL document modeling in MongoDB achieving 29% latency improvement.
+- Tune compound indexes on candidates and evaluation collections for sub-10ms query execution
+- Collaborated on reproducible containerized runtimes and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented analytical SQL window functions across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Information Technology or CS | Midwest Technical University, 2020

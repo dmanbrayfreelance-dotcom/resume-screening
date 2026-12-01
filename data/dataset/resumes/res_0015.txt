@@ -1,0 +1,16 @@
+CANDIDATE-0015
+candidate0015@anonymized.example | Hybrid
+
+SUMMARY
+Early-career API Platform & Identity Architect transitioning toward Lead Multimodal Deep Learning Architect with 4 years of experience. Familiar with Pythonic application development and foundational tooling.
+
+TECHNICAL SKILLS
+Python, REST APIs, Docker, Deep Learning, PyTorch, Kubernetes
+
+WORK EXPERIENCE
+Associate Engineer | HarborTech (2024 - Present)
+- Contributed to internal modules using Python 3 scripting and backend services.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2022

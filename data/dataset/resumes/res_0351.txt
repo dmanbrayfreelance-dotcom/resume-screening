@@ -1,0 +1,21 @@
+CANDIDATE-0351
+candidate0351@anonymized.example | Remote
+
+SUMMARY
+Experienced Analytics & ETL Pipeline Engineer specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and structured relational querying and joins.
+
+TECHNICAL SKILLS
+AWS, PostgreSQL, SQL, Docker, ETL, Python, Data Pipelines
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated Pythonic application development achieving 28% latency improvement.
+- Author modular Python and SQL ETL jobs with automated schema checks
+- Collaborated on Apache Kafka event streaming and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented batch and streaming data transformation across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or Data Engineering | Metro Science College, 2017

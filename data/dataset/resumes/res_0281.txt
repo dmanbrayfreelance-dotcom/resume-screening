@@ -1,0 +1,21 @@
+CANDIDATE-0281
+candidate0281@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Full-Stack TypeScript & Node.js Engineer specialist with 6+ years delivering production solutions. Core focus includes modern React state-managed web UIs and static type-safe frontend engineering.
+
+TECHNICAL SKILLS
+Node.js, Redis, PostgreSQL, GraphQL, Tailwind CSS, React, TypeScript
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 59% latency improvement.
+- Architect reusable React component libraries with Tailwind CSS
+- Collaborated on JSON web API design and versioning and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented non-blocking I/O backend services across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Software Engineering | Pacific Institute of Engineering, 2018

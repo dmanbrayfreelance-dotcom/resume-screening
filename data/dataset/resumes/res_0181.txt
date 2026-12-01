@@ -1,0 +1,21 @@
+CANDIDATE-0181
+candidate0181@anonymized.example | Remote
+
+SUMMARY
+Experienced Cyber Threat Intelligence & SOC Analyst specialist with 5+ years delivering production solutions. Core focus includes POSIX kernel tuning and bash automation and Pythonic application development.
+
+TECHNICAL SKILLS
+SQL, Docker, AWS, Linux, REST APIs, Python
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated POSIX kernel tuning and bash automation achieving 60% latency improvement.
+- Investigate anomalous file submissions and prevent malicious script injection via resume uploads
+- Collaborated on automated shell scripting and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented JSON web API design and versioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity or Information Assurance | Pacific Institute of Engineering, 2021

@@ -37,11 +37,11 @@ Living checklist tracking every task across Phases 0–8. Boxes are ticked (`[x]
 ---
 
 ## PHASE 3 — Dataset (500 resumes × 50 JDs, labelled)
-- [ ] Write `data/generate_dataset.py` for synthetic anonymized dataset: 50 JDs across ~8 tech roles, 500 resumes at relevance levels 2/1/0 (with paraphrased skills & keyword-stuffed negatives), TXT + sample PDF/DOCX, `data/labels.csv` (`jd_id, resume_id, relevance`)
-- [ ] Fixed random seed for full reproducibility (template-based by default; LLM only with user approval & key)
-- [ ] Split by JD with `GroupKFold (5 folds)` and save split file
-- [ ] Add leakage check script verifying no identical resume text across folds and no JD shared across train/test
-- [ ] Add `data/README.md` describing generation, label semantics, and synthetic limitations
+- [x] Write `data/generate_dataset.py` for synthetic anonymized dataset: 50 JDs across ~8 tech roles, 500 resumes at relevance levels 2/1/0 (with paraphrased skills & keyword-stuffed negatives), TXT + sample PDF/DOCX, `data/labels.csv` (`jd_id, resume_id, relevance`) — `data/generate_dataset.py`, `data/dataset/jds.json` (50 JDs / 8 roles), `data/dataset/resumes/` (500 TXT), `data/dataset/samples/` (3 PDF + 3 DOCX), `data/labels.csv` (`2`: 150, `1`: 150, `0`: 200)
+- [x] Fixed random seed for full reproducibility (template-based by default; LLM only with user approval & key) — `python data/generate_dataset.py --seed 42`
+- [x] Split by JD with `GroupKFold (5 folds)` and save split file — `data/splits/group_kfold_5.json`
+- [x] Add leakage check script verifying no identical resume text across folds and no JD shared across train/test — `data/check_leakage.py` (`[PASS] Zero duplicate resume texts across 500 files (500 unique SHA-256 digests)` & `[PASS] Zero JD overlap between train and test across all 5 GroupKFold splits`)
+- [x] Add `data/README.md` describing generation, label semantics, and synthetic limitations — `data/README.md`
 
 ---
 

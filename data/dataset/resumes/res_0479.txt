@@ -1,0 +1,16 @@
+CANDIDATE-0479
+candidate0479@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior AI / ML Research Engineer with 3 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, PyTorch, Whisper, Transformers, FastAPI, NLP
+
+WORK EXPERIENCE
+Senior AI / ML Research Engineer | Vertex Labs (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Design and fine-tune multimodal LLMs and ASR speech processing pipelines
+
+EDUCATION
+Master's or Ph.D. in Computer Science, AI, or equivalent | Pacific Institute of Engineering, 2019

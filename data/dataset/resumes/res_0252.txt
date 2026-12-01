@@ -1,0 +1,21 @@
+CANDIDATE-0252
+candidate0252@anonymized.example | Remote
+
+SUMMARY
+Experienced Applied Speech & Audio ML Engineer specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and tensor-based deep learning in PyTorch.
+
+TECHNICAL SKILLS
+Transformers, Whisper, NLP, ONNX Runtime, PyTorch, FastAPI, Python
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Pythonic application development achieving 53% latency improvement.
+- Train and distill Whisper ASR pipelines for noisy interview audio
+- Collaborated on Docker containerization and automated deployment verification.
+
+Software Specialist | Vertex Labs (2019 - 2022)
+- Implemented OpenAI Whisper automatic speech recognition across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Bachelor's in Computer Science or Signal Processing | Midwest Technical University, 2019

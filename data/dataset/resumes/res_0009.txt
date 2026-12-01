@@ -1,0 +1,16 @@
+CANDIDATE-0009
+candidate0009@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior Go & Kafka Microservices Engineer with 6 years specializing in low-latency Go backend services.
+
+TECHNICAL SKILLS
+Go, Kafka, Distributed Systems, PostgreSQL, Docker, System Design
+
+WORK EXPERIENCE
+Senior Go & Kafka Microservices Engineer | Cobalt Data (2021 - Present)
+- Executed domain projects centered on low-latency Go backend services.
+- Design idempotent Kafka consumers and dead-letter retry topologies
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2018

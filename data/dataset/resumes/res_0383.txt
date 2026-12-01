@@ -1,0 +1,21 @@
+CANDIDATE-0383
+candidate0383@anonymized.example | Remote
+
+SUMMARY
+Experienced Observability & Production SRE specialist with 7+ years delivering production solutions. Core focus includes POSIX kernel tuning and bash automation and metrics scraping and alerting rules.
+
+TECHNICAL SKILLS
+Python, Kubernetes, Linux, Docker, AWS, Prometheus, GCP
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated POSIX kernel tuning and bash automation achieving 26% latency improvement.
+- Instrument FastAPI and GPU inference services with Prometheus metrics
+- Collaborated on automated build-test-deploy workflows and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented Kubernetes cluster orchestration across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Systems Engineering | Pacific Institute of Engineering, 2020

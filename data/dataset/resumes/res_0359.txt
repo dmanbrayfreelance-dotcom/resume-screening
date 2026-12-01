@@ -1,0 +1,16 @@
+CANDIDATE-0359
+candidate0359@anonymized.example | Remote
+
+SUMMARY
+Dedicated Retrieval & Semantic Search Engineer with 5 years specializing in Pythonic application development.
+
+TECHNICAL SKILLS
+Python, BERT, Transformers, Vector Embeddings, NLP, PyTorch
+
+WORK EXPERIENCE
+Retrieval & Semantic Search Engineer | Cobalt Data (2021 - Present)
+- Executed domain projects centered on Pythonic application development.
+- Fine-tune BERT dual-encoder models with hard-negative contrastive loss
+
+EDUCATION
+Bachelor's in Computer Science or AI | State University of Technology, 2019

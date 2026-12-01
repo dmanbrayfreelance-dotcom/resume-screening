@@ -1,0 +1,21 @@
+CANDIDATE-0463
+candidate0463@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Cross-Platform Mobile Engineer (Flutter) specialist with 4+ years delivering production solutions. Core focus includes cross-platform Flutter mobile widgets and JSON web API design and versioning.
+
+TECHNICAL SKILLS
+Kotlin, CI/CD, Flutter, Swift, TypeScript, REST APIs
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated cross-platform Flutter mobile widgets achieving 27% latency improvement.
+- Implement smooth camera/audio capture and chunked REST uploads
+- Collaborated on ES6+ browser and server JavaScript and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented automated build-test-deploy workflows across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2020

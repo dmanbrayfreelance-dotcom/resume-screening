@@ -1,0 +1,16 @@
+CANDIDATE-0415
+candidate0415@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Application Security Specialist & Pentester transitioning toward Cloud Security & IAM Specialist with 2 years of experience. Familiar with Amazon Web Services cloud infrastructure and foundational tooling.
+
+TECHNICAL SKILLS
+AWS, System Design, Docker, Kubernetes, FastAPI, REST APIs
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using Amazon Web Services cloud infrastructure.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2023

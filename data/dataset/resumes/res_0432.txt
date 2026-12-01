@@ -1,0 +1,21 @@
+CANDIDATE-0432
+candidate0432@anonymized.example | Remote
+
+SUMMARY
+Experienced Principal SDET & API Test Architect specialist with 6+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and unit and integration test harnesses.
+
+TECHNICAL SKILLS
+REST APIs, Selenium, Python, TypeScript, PyTest, CI/CD, FastAPI
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 32% latency improvement.
+- Design offline-safe mock/stub harnesses for transformer and ASR endpoints
+- Collaborated on reproducible containerized runtimes and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented automated browser UI regression testing across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2017

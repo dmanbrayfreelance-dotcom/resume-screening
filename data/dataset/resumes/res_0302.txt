@@ -1,0 +1,21 @@
+CANDIDATE-0302
+candidate0302@anonymized.example | Remote
+
+SUMMARY
+Experienced Next.js Product Platform Engineer specialist with 5+ years delivering production solutions. Core focus includes modern React state-managed web UIs and production engineering with Next.js.
+
+TECHNICAL SKILLS
+Next.js, JavaScript, Node.js, TypeScript, Tailwind CSS, React, REST APIs
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 43% latency improvement.
+- Implement SSR/ISR pages in Next.js and React
+- Collaborated on continuous integration and automated delivery pipelines and automated deployment verification.
+
+Software Specialist | HarborTech (2019 - 2022)
+- Implemented strongly typed TypeScript codebases across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2021

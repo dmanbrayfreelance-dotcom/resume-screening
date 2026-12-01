@@ -1,0 +1,16 @@
+CANDIDATE-0234
+candidate0234@anonymized.example | Hybrid
+
+SUMMARY
+Early-career LLM Evaluation & Alignment Engineer transitioning toward Generative AI Application Engineer with 1 years of experience. Familiar with generative foundation model applications and foundational tooling.
+
+TECHNICAL SKILLS
+Generative AI, NLP, PyTorch, Python
+
+WORK EXPERIENCE
+Associate Engineer | Summit Software (2024 - Present)
+- Contributed to internal modules using instruction-tuned synthesis workflows.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2022

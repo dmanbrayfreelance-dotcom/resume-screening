@@ -1,0 +1,21 @@
+CANDIDATE-0333
+candidate0333@anonymized.example | Remote
+
+SUMMARY
+Experienced API Platform & Identity Architect specialist with 8+ years delivering production solutions. Core focus includes scalable high-availability systems and RESTful HTTP service contracts.
+
+TECHNICAL SKILLS
+REST APIs, Python, GraphQL, Kubernetes, Go, System Design, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated scalable high-availability systems achieving 25% latency improvement.
+- Standardize REST and GraphQL contracts across platform teams
+- Collaborated on OAuth2 and OpenID Connect identity flows and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented Python 3 scripting and backend services across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Science | Atlantic Polytechnic Institute, 2018

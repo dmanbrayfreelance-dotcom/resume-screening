@@ -1,0 +1,16 @@
+CANDIDATE-0469
+candidate0469@anonymized.example | Remote
+
+SUMMARY
+Dedicated Async Python API & Workflow Engineer with 5 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, FastAPI, MongoDB, Redis, Docker, REST APIs
+
+WORK EXPERIENCE
+Async Python API & Workflow Engineer | Aether Systems (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Architect FastAPI endpoints with Pydantic validation and async Motor drivers
+
+EDUCATION
+Bachelor's in Computer Science | Metro Science College, 2019

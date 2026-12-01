@@ -1,0 +1,21 @@
+CANDIDATE-0232
+candidate0232@anonymized.example | Remote
+
+SUMMARY
+Experienced Generative AI Application Engineer specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and instruction-tuned synthesis workflows.
+
+TECHNICAL SKILLS
+PyTorch, NLP, Python, LangChain, Transformers, Generative AI, FastAPI
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated Pythonic application development achieving 28% latency improvement.
+- Develop intelligent candidate interview probing agents using LangChain and transformer embeddings
+- Collaborated on few-shot evaluation prompting and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented computational linguistics pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or AI | Atlantic Polytechnic Institute, 2020

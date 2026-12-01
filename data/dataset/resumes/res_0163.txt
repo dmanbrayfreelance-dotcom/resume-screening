@@ -1,0 +1,21 @@
+CANDIDATE-0163
+candidate0163@anonymized.example | Remote
+
+SUMMARY
+Experienced Cloud Solutions Architect (AWS / GCP Multi-Cloud) specialist with 9+ years delivering production solutions. Core focus includes Amazon Web Services cloud infrastructure and GCP managed cloud services.
+
+TECHNICAL SKILLS
+Docker, GCP, Kubernetes, Microservices, AWS, Python, System Design
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated Amazon Web Services cloud infrastructure achieving 46% latency improvement.
+- Architect hybrid cloud topologies connecting on-premise ATS with cloud AI screening microservices
+- Collaborated on stateful Infrastructure-as-Code and automated deployment verification.
+
+Software Specialist | Aether Systems (2019 - 2022)
+- Implemented scalable high-availability systems across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Engineering | Metro Science College, 2017

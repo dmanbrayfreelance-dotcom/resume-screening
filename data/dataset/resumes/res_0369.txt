@@ -1,0 +1,16 @@
+CANDIDATE-0369
+candidate0369@anonymized.example | Remote
+
+SUMMARY
+Dedicated Embedded Systems & Edge AI Engineer with 3 years specializing in memory-safe low-latency native code.
+
+TECHNICAL SKILLS
+C++, Python, Linux, Deep Learning, Computer Vision
+
+WORK EXPERIENCE
+Embedded Systems & Edge AI Engineer | Pulse Digital (2021 - Present)
+- Executed domain projects centered on memory-safe low-latency native code.
+- Quantize Whisper and acoustic models for on-device integer inference via ONNX Runtime
+
+EDUCATION
+Bachelor's in Electrical Engineering or Computer Engineering | Metro Science College, 2017

@@ -1,0 +1,21 @@
+CANDIDATE-0373
+candidate0373@anonymized.example | Remote
+
+SUMMARY
+Experienced Kubernetes & Terraform Platform Engineer specialist with 5+ years delivering production solutions. Core focus includes Kubernetes cluster orchestration and stateful Infrastructure-as-Code.
+
+TECHNICAL SKILLS
+Prometheus, Kubernetes, Docker, AWS, Terraform, CI/CD, Python
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated Kubernetes cluster orchestration achieving 44% latency improvement.
+- Author reusable Terraform modules for AWS EKS and RDS
+- Collaborated on POSIX kernel tuning and bash automation and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented Amazon Web Services cloud infrastructure across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Pacific Institute of Engineering, 2019

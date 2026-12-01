@@ -1,0 +1,21 @@
+CANDIDATE-0403
+candidate0403@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Application Security Engineer specialist with 6+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and asynchronous REST microservices using FastAPI.
+
+TECHNICAL SKILLS
+FastAPI, Kubernetes, REST APIs, Linux, Python, CI/CD, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Vertex Labs (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 65% latency improvement.
+- Perform threat modeling and code audits for document/video upload parsers
+- Collaborated on token-based API authorization and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented JSON web API design and versioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity or CS | Midwest Technical University, 2018

@@ -1,0 +1,21 @@
+CANDIDATE-0143
+candidate0143@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior DevOps & Infrastructure Engineer specialist with 6+ years delivering production solutions. Core focus includes reproducible containerized runtimes and Kubernetes cluster orchestration.
+
+TECHNICAL SKILLS
+Docker, Python, FastAPI, CI/CD, Kubernetes, Linux, AWS
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated reproducible containerized runtimes achieving 53% latency improvement.
+- Automate infrastructure provisioning using Terraform and GitHub Actions CI/CD
+- Collaborated on declarative Terraform cloud provisioning and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented continuous integration and automated delivery pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or IT | State University of Technology, 2016

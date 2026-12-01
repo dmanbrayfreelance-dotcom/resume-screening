@@ -1,0 +1,21 @@
+CANDIDATE-0313
+candidate0313@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Go & Kafka Microservices Engineer specialist with 7+ years delivering production solutions. Core focus includes concurrent Golang microservices and high-throughput pub/sub message brokers.
+
+TECHNICAL SKILLS
+Kafka, Redis, Go, Kubernetes, Docker, Distributed Systems, PostgreSQL
+
+WORK EXPERIENCE
+Senior Engineer | NorthStar Cloud (2022 - Present)
+- Designed and operated concurrent Golang microservices achieving 26% latency improvement.
+- Design idempotent Kafka consumers and dead-letter retry topologies
+- Collaborated on fault-tolerant distributed architecture design and automated deployment verification.
+
+Software Specialist | Vertex Labs (2019 - 2022)
+- Implemented consensus, sharding, and fault-tolerant nodes across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2017

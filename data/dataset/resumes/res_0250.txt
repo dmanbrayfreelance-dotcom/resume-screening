@@ -1,0 +1,16 @@
+CANDIDATE-0250
+candidate0250@anonymized.example | Remote
+
+SUMMARY
+Dedicated Native iOS & Video Capture Engineer (Swift) with 3 years specializing in native iOS development in Swift.
+
+TECHNICAL SKILLS
+Swift, REST APIs, OAuth2, CI/CD, Computer Vision
+
+WORK EXPERIENCE
+Native iOS & Video Capture Engineer (Swift) | HarborTech (2021 - Present)
+- Executed domain projects centered on native iOS development in Swift.
+- Optimize AVFoundation video/audio encoding for Whisper compatibility
+
+EDUCATION
+Bachelor's in Computer Science | Midwest Technical University, 2022

@@ -1,0 +1,21 @@
+CANDIDATE-0322
+candidate0322@anonymized.example | Remote
+
+SUMMARY
+Experienced Async Python API & Workflow Engineer specialist with 6+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and asynchronous REST microservices using FastAPI.
+
+TECHNICAL SKILLS
+PostgreSQL, FastAPI, CI/CD, Python, Docker, Redis, MongoDB
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 50% latency improvement.
+- Architect FastAPI endpoints with Pydantic validation and async Motor drivers
+- Collaborated on RESTful HTTP service contracts and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented MongoDB aggregation and indexing across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2019

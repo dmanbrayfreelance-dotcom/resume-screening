@@ -1,0 +1,21 @@
+CANDIDATE-0292
+candidate0292@anonymized.example | Remote
+
+SUMMARY
+Experienced Data Visualization Frontend Architect specialist with 6+ years delivering production solutions. Core focus includes component-driven React interfaces and static type-safe frontend engineering.
+
+TECHNICAL SKILLS
+HTML5, CSS3, TypeScript, REST APIs, React, JavaScript, Python
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated component-driven React interfaces achieving 50% latency improvement.
+- Create responsive SVG and canvas charts for candidate skill-gap explainability
+- Collaborated on utility-first Tailwind styling and automated deployment verification.
+
+Software Specialist | NorthStar Cloud (2019 - 2022)
+- Implemented ES6+ browser and server JavaScript across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2021

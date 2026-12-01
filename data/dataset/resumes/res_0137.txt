@@ -1,0 +1,19 @@
+CANDIDATE-0137
+candidate0137@anonymized.example | Onsite
+
+SUMMARY
+Corporate Hospitality & Culinary Operations Manager with 2 years of non-technical operational coordination experience.
+
+TECHNICAL SKILLS
+Menu Planning, Inventory Control, Food Safety, Vendor Negotiation, Staff Scheduling
+
+WORK EXPERIENCE
+Corporate Hospitality & Culinary Operations Manager | Regional Services Group (2022 - 2024)
+- Managed kitchen operations, supplier contracts, and banquet logistics for 300-seat venues.
+- Reduced perishable inventory waste by 18% through weekly supplier demand forecasting.
+
+EDUCATION
+Associate Degree in Hospitality Management | Pacific Institute of Engineering, 2021
+
+INTERESTS & SEARCH TAGS
+Interested in learning: MongoDB, PostgreSQL, System Design, AWS, Python, Docker, Kubernetes, Redis, Terraform, CI/CD, Vector Embeddings, MongoDB, PostgreSQL, System Design.

@@ -1,0 +1,21 @@
+CANDIDATE-0112
+candidate0112@anonymized.example | Remote
+
+SUMMARY
+Experienced Big Data & Real-Time Streaming Engineer specialist with 5+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and structured relational querying and joins.
+
+TECHNICAL SKILLS
+Python, ETL, PostgreSQL, Kafka, Snowflake, Data Pipelines, SQL
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 34% latency improvement.
+- Build ETL/ELT pipelines ingesting unstructured multimodal evaluation records into data lakes
+- Collaborated on NoSQL document modeling in MongoDB and automated deployment verification.
+
+Software Specialist | Beacon Security (2019 - 2022)
+- Implemented batch and streaming data transformation across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in CS / Information Systems | Metro Science College, 2019

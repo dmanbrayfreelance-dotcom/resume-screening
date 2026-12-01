@@ -1,0 +1,16 @@
+CANDIDATE-0039
+candidate0039@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior Application Security Engineer with 4 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, FastAPI, REST APIs, CI/CD, Linux, OAuth2
+
+WORK EXPERIENCE
+Senior Application Security Engineer | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Perform threat modeling and code audits for document/video upload parsers
+
+EDUCATION
+Bachelor's in Cybersecurity or CS | Midwest Technical University, 2017

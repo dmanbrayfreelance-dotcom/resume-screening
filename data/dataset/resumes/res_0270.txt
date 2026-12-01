@@ -1,0 +1,16 @@
+CANDIDATE-0270
+candidate0270@anonymized.example | Remote
+
+SUMMARY
+Dedicated Senior DevOps & Infrastructure Engineer with 6 years specializing in reproducible containerized runtimes.
+
+TECHNICAL SKILLS
+Docker, Kubernetes, CI/CD, AWS, Linux, Terraform
+
+WORK EXPERIENCE
+Senior DevOps & Infrastructure Engineer | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on reproducible containerized runtimes.
+- Automate infrastructure provisioning using Terraform and GitHub Actions CI/CD
+
+EDUCATION
+Bachelor's in Computer Science or IT | Midwest Technical University, 2018

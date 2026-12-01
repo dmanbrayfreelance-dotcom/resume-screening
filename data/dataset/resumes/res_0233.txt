@@ -1,0 +1,21 @@
+CANDIDATE-0233
+candidate0233@anonymized.example | Remote
+
+SUMMARY
+Experienced Generative AI Application Engineer specialist with 5+ years delivering production solutions. Core focus includes Pythonic application development and generative foundation model applications.
+
+TECHNICAL SKILLS
+LangChain, Transformers, Generative AI, FastAPI, Python, PyTorch, NLP
+
+WORK EXPERIENCE
+Senior Engineer | Pulse Digital (2022 - Present)
+- Designed and operated Pythonic application development achieving 42% latency improvement.
+- Develop intelligent candidate interview probing agents using LangChain and transformer embeddings
+- Collaborated on structured prompt design and guardrails and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented computational linguistics pipelines across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science or AI | State University of Technology, 2019

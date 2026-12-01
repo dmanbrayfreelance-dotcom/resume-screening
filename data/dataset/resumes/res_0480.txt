@@ -1,0 +1,16 @@
+CANDIDATE-0480
+candidate0480@anonymized.example | Remote
+
+SUMMARY
+Dedicated Generative AI Application Engineer with 5 years specializing in Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+Python, Generative AI, NLP, FastAPI, Transformers, Prompt Engineering
+
+WORK EXPERIENCE
+Generative AI Application Engineer | Summit Software (2021 - Present)
+- Executed domain projects centered on Python 3 scripting and backend services.
+- Develop intelligent candidate interview probing agents using LangChain and transformer embeddings
+
+EDUCATION
+Bachelor's in Computer Science or AI | Midwest Technical University, 2018

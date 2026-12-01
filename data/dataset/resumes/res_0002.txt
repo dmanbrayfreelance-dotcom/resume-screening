@@ -1,0 +1,21 @@
+CANDIDATE-0002
+candidate0002@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior AI / ML Research Engineer specialist with 7+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and PyTorch neural network training.
+
+TECHNICAL SKILLS
+Docker, Whisper, FastAPI, Transformers, PyTorch, Python, Kubernetes
+
+WORK EXPERIENCE
+Senior Engineer | NorthStar Cloud (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 31% latency improvement.
+- Design and fine-tune multimodal LLMs and ASR speech processing pipelines
+- Collaborated on computational linguistics pipelines and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented Whisper ASR audio transcription across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Master's or Ph.D. in Computer Science, AI, or equivalent | Midwest Technical University, 2016

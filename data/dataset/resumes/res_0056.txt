@@ -1,0 +1,16 @@
+CANDIDATE-0056
+candidate0056@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Computer Vision Systems Engineer transitioning toward Senior Full-Stack AI Developer with 2 years of experience. Familiar with tensor-based deep learning in PyTorch and foundational tooling.
+
+TECHNICAL SKILLS
+PyTorch, Python, Computer Vision, React, TypeScript, OpenCV
+
+WORK EXPERIENCE
+Associate Engineer | Cascade Robotics (2024 - Present)
+- Contributed to internal modules using tensor-based deep learning in PyTorch.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Pacific Institute of Engineering, 2023

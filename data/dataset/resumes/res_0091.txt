@@ -1,0 +1,21 @@
+CANDIDATE-0091
+candidate0091@anonymized.example | Remote
+
+SUMMARY
+Experienced Mobile Application Engineer (React Native / iOS) specialist with 6+ years delivering production solutions. Core focus includes modern React state-managed web UIs and modern asynchronous JS modules.
+
+TECHNICAL SKILLS
+TypeScript, React, Swift, Kotlin, REST APIs, JavaScript
+
+WORK EXPERIENCE
+Senior Engineer | Summit Software (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 29% latency improvement.
+- Implement high-fidelity native camera and microphone capture for mobile video interviews
+- Collaborated on standards-compliant DOM structure and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented static type-safe frontend engineering across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's Degree in Software Engineering | Pacific Institute of Engineering, 2018

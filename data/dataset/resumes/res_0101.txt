@@ -1,0 +1,21 @@
+CANDIDATE-0101
+candidate0101@anonymized.example | Remote
+
+SUMMARY
+Experienced Principal Data Scientist specialist with 9+ years delivering production solutions. Core focus includes Pythonic application development and exploratory statistical modeling and hypothesis testing.
+
+TECHNICAL SKILLS
+PyTorch, Python, Machine Learning, Pandas, Data Science, NLP, NumPy
+
+WORK EXPERIENCE
+Senior Engineer | Cobalt Data (2022 - Present)
+- Designed and operated Pythonic application development achieving 54% latency improvement.
+- Audit candidate score spreads, variance distributions, and demographic proxy neutralizations
+- Collaborated on cross-validated regression and trees and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented supervised and unsupervised predictive modeling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Ph.D. or Master's in Statistics, Data Science, or CS | Midwest Technical University, 2018

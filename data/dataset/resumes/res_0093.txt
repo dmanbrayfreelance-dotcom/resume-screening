@@ -1,0 +1,21 @@
+CANDIDATE-0093
+candidate0093@anonymized.example | Remote
+
+SUMMARY
+Experienced Mobile Application Engineer (React Native / iOS) specialist with 6+ years delivering production solutions. Core focus includes modern React state-managed web UIs and modern asynchronous JS modules.
+
+TECHNICAL SKILLS
+TypeScript, React, Kotlin, JavaScript, REST APIs, Swift
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated modern React state-managed web UIs achieving 49% latency improvement.
+- Implement high-fidelity native camera and microphone capture for mobile video interviews
+- Collaborated on semantic HTML5 markup and accessibility and automated deployment verification.
+
+Software Specialist | Pulse Digital (2019 - 2022)
+- Implemented static type-safe frontend engineering across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's Degree in Software Engineering | Atlantic Polytechnic Institute, 2021

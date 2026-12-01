@@ -1,0 +1,16 @@
+CANDIDATE-0430
+candidate0430@anonymized.example | Remote
+
+SUMMARY
+Dedicated Next.js Product Platform Engineer with 6 years specializing in component-driven React interfaces.
+
+TECHNICAL SKILLS
+React, Next.js, TypeScript, JavaScript, REST APIs, CI/CD
+
+WORK EXPERIENCE
+Next.js Product Platform Engineer | Beacon Security (2021 - Present)
+- Executed domain projects centered on component-driven React interfaces.
+- Implement SSR/ISR pages in Next.js and React
+
+EDUCATION
+Bachelor's in Computer Science | Atlantic Polytechnic Institute, 2018

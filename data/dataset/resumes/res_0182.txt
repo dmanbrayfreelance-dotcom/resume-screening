@@ -1,0 +1,21 @@
+CANDIDATE-0182
+candidate0182@anonymized.example | Remote
+
+SUMMARY
+Experienced Cyber Threat Intelligence & SOC Analyst specialist with 6+ years delivering production solutions. Core focus includes Linux systems administration and shell tooling and Python 3 scripting and backend services.
+
+TECHNICAL SKILLS
+AWS, SQL, Linux, REST APIs, Python, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Linux systems administration and shell tooling achieving 58% latency improvement.
+- Investigate anomalous file submissions and prevent malicious script injection via resume uploads
+- Collaborated on automated shell scripting and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented JSON web API design and versioning across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity or Information Assurance | Midwest Technical University, 2018

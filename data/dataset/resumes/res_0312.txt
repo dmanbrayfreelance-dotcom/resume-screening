@@ -1,0 +1,21 @@
+CANDIDATE-0312
+candidate0312@anonymized.example | Remote
+
+SUMMARY
+Experienced Senior Go & Kafka Microservices Engineer specialist with 7+ years delivering production solutions. Core focus includes low-latency Go backend services and Apache Kafka event streaming.
+
+TECHNICAL SKILLS
+Distributed Systems, Kubernetes, Redis, PostgreSQL, Go, Docker, Kafka
+
+WORK EXPERIENCE
+Senior Engineer | Lumen Analytics (2022 - Present)
+- Designed and operated low-latency Go backend services achieving 30% latency improvement.
+- Design idempotent Kafka consumers and dead-letter retry topologies
+- Collaborated on fault-tolerant distributed architecture design and automated deployment verification.
+
+Software Specialist | Cascade Robotics (2019 - 2022)
+- Implemented multi-node asynchronous messaging across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Computer Science | Midwest Technical University, 2020

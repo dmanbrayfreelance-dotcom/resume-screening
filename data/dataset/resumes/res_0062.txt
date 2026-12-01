@@ -1,0 +1,21 @@
+CANDIDATE-0062
+candidate0062@anonymized.example | Remote
+
+SUMMARY
+Experienced Lead Backend Python / FastAPI Architect specialist with 7+ years delivering production solutions. Core focus includes Pythonic application development and FastAPI ASGI web endpoints.
+
+TECHNICAL SKILLS
+FastAPI, PostgreSQL, RabbitMQ, Python, Docker, MongoDB, Redis
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Pythonic application development achieving 48% latency improvement.
+- Design clean architecture async REST APIs with Pydantic v2 validation
+- Collaborated on fault-tolerant distributed architecture design and automated deployment verification.
+
+Software Specialist | Summit Software (2019 - 2022)
+- Implemented NoSQL document modeling in MongoDB across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in Computer Science | Atlantic Polytechnic Institute, 2016

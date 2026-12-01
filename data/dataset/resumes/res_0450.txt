@@ -1,0 +1,16 @@
+CANDIDATE-0450
+candidate0450@anonymized.example | Remote
+
+SUMMARY
+Dedicated API Platform & Identity Architect with 3 years specializing in fault-tolerant distributed architecture design.
+
+TECHNICAL SKILLS
+System Design, REST APIs, Python, Docker, Kubernetes, OAuth2
+
+WORK EXPERIENCE
+API Platform & Identity Architect | Vertex Labs (2021 - Present)
+- Executed domain projects centered on fault-tolerant distributed architecture design.
+- Standardize REST and GraphQL contracts across platform teams
+
+EDUCATION
+Bachelor's or Master's in Computer Science | Metro Science College, 2018

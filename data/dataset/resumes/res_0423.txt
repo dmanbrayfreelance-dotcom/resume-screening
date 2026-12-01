@@ -1,0 +1,21 @@
+CANDIDATE-0423
+candidate0423@anonymized.example | Remote
+
+SUMMARY
+Experienced Privacy & AI Governance Security Analyst specialist with 6+ years delivering production solutions. Core focus includes Pythonic application development and Linux systems administration and shell tooling.
+
+TECHNICAL SKILLS
+REST APIs, Python, MongoDB, FastAPI, Linux, Docker, SQL
+
+WORK EXPERIENCE
+Senior Engineer | Aether Systems (2022 - Present)
+- Designed and operated Pythonic application development achieving 59% latency improvement.
+- Validate zero PII leakage in anonymized recruiter review views
+- Collaborated on automated shell scripting and automated deployment verification.
+
+Software Specialist | Cobalt Data (2019 - 2022)
+- Implemented analytical SQL window functions across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity or Data Privacy | Metro Science College, 2016

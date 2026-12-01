@@ -1,0 +1,16 @@
+CANDIDATE-0315
+candidate0315@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Async Python API & Workflow Engineer transitioning toward Senior Go & Kafka Microservices Engineer with 3 years of experience. Familiar with FastAPI ASGI web endpoints and foundational tooling.
+
+TECHNICAL SKILLS
+FastAPI, Python, MongoDB, Distributed Systems, Kafka, Go
+
+WORK EXPERIENCE
+Associate Engineer | Cobalt Data (2024 - Present)
+- Contributed to internal modules using FastAPI ASGI web endpoints.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Metro Science College, 2024

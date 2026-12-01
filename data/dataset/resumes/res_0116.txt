@@ -1,0 +1,16 @@
+CANDIDATE-0116
+candidate0116@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Quantitative Ranking & Experimentation Scientist transitioning toward Big Data & Real-Time Streaming Engineer with 2 years of experience. Familiar with structured relational querying and joins and foundational tooling.
+
+TECHNICAL SKILLS
+SQL, Machine Learning, NumPy, ETL, Python, Data Science
+
+WORK EXPERIENCE
+Associate Engineer | Pulse Digital (2024 - Present)
+- Contributed to internal modules using structured relational querying and joins.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Midwest Technical University, 2021

@@ -1,0 +1,21 @@
+CANDIDATE-0021
+candidate0021@anonymized.example | Remote
+
+SUMMARY
+Experienced NLP & Conversational AI Engineer specialist with 4+ years delivering production solutions. Core focus includes Python 3 scripting and backend services and natural language processing and text mining.
+
+TECHNICAL SKILLS
+BERT, NLP, LlamaIndex, FastAPI, Python, LangChain, Transformers
+
+WORK EXPERIENCE
+Senior Engineer | Cascade Robotics (2022 - Present)
+- Designed and operated Python 3 scripting and backend services achieving 37% latency improvement.
+- Fine-tune multilingual BERT models for sentiment polarity and vocal confidence analysis
+- Collaborated on cosine similarity retrieval spaces and automated deployment verification.
+
+Software Specialist | Aether Systems (2019 - 2022)
+- Implemented contextual transformer embeddings across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's or Master's in CS / Linguistics | Pacific Institute of Engineering, 2017

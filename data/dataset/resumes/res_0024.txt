@@ -1,0 +1,16 @@
+CANDIDATE-0024
+candidate0024@anonymized.example | Hybrid
+
+SUMMARY
+Early-career LLM Evaluation & Alignment Engineer transitioning toward NLP & Conversational AI Engineer with 1 years of experience. Familiar with instruction-tuned synthesis workflows and foundational tooling.
+
+TECHNICAL SKILLS
+Generative AI, NLP, BERT, Python, PyTorch, Prompt Engineering
+
+WORK EXPERIENCE
+Associate Engineer | Vertex Labs (2024 - Present)
+- Contributed to internal modules using generative foundation model applications.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | State University of Technology, 2021

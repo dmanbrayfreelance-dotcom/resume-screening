@@ -1,0 +1,21 @@
+CANDIDATE-0152
+candidate0152@anonymized.example | Remote
+
+SUMMARY
+Experienced Site Reliability Engineer (SRE - Kubernetes) specialist with 6+ years delivering production solutions. Core focus includes Kubernetes cluster orchestration and reproducible containerized runtimes.
+
+TECHNICAL SKILLS
+Linux, CI/CD, Docker, AWS, Kubernetes, Prometheus, Grafana
+
+WORK EXPERIENCE
+Senior Engineer | HarborTech (2022 - Present)
+- Designed and operated Kubernetes cluster orchestration achieving 39% latency improvement.
+- Configure Kubernetes horizontal pod autoscalers (HPA) responding to spikes in candidate video uploads
+- Collaborated on Python 3 scripting and backend services and automated deployment verification.
+
+Software Specialist | Lumen Analytics (2019 - 2022)
+- Implemented Linux systems administration and shell tooling across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in CS / Systems Administration | Atlantic Polytechnic Institute, 2020

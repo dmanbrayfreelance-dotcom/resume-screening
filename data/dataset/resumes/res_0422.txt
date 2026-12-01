@@ -1,0 +1,21 @@
+CANDIDATE-0422
+candidate0422@anonymized.example | Remote
+
+SUMMARY
+Experienced Privacy & AI Governance Security Analyst specialist with 4+ years delivering production solutions. Core focus includes Pythonic application development and Linux systems administration and shell tooling.
+
+TECHNICAL SKILLS
+SQL, MongoDB, Python, Linux, FastAPI, REST APIs, Docker
+
+WORK EXPERIENCE
+Senior Engineer | Beacon Security (2022 - Present)
+- Designed and operated Pythonic application development achieving 41% latency improvement.
+- Validate zero PII leakage in anonymized recruiter review views
+- Collaborated on automated shell scripting and automated deployment verification.
+
+Software Specialist | Aether Systems (2019 - 2022)
+- Implemented structured relational querying and joins across production workloads.
+- Built measurable engineering telemetry and automated test suites.
+
+EDUCATION
+Bachelor's in Cybersecurity or Data Privacy | Atlantic Polytechnic Institute, 2020

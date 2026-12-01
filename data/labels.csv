@@ -1,0 +1,501 @@
+jd_id,resume_id,relevance,role_family,fit_type,fold
+job-bench-001,res_0001,2,AI / ML & NLP,strong_fit,4
+job-bench-001,res_0002,2,AI / ML & NLP,strong_fit,4
+job-bench-001,res_0003,2,AI / ML & NLP,strong_fit,4
+job-bench-001,res_0004,1,AI / ML & NLP,partial_fit,4
+job-bench-001,res_0005,1,AI / ML & NLP,partial_fit,4
+job-bench-001,res_0006,1,AI / ML & NLP,partial_fit,4
+job-bench-001,res_0007,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-001,res_0008,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-001,res_0009,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-001,res_0010,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-002,res_0011,2,Backend & Distributed Systems,strong_fit,3
+job-bench-002,res_0012,2,Backend & Distributed Systems,strong_fit,3
+job-bench-002,res_0013,2,Backend & Distributed Systems,strong_fit,3
+job-bench-002,res_0014,1,Backend & Distributed Systems,partial_fit,3
+job-bench-002,res_0015,1,Backend & Distributed Systems,partial_fit,3
+job-bench-002,res_0016,1,Backend & Distributed Systems,partial_fit,3
+job-bench-002,res_0017,0,Backend & Distributed Systems,keyword_stuffed_negative,3
+job-bench-002,res_0018,0,Backend & Distributed Systems,keyword_stuffed_negative,3
+job-bench-002,res_0019,0,Backend & Distributed Systems,out_of_domain_negative,3
+job-bench-002,res_0020,0,Backend & Distributed Systems,out_of_domain_negative,3
+job-bench-003,res_0021,2,AI / ML & NLP,strong_fit,2
+job-bench-003,res_0022,2,AI / ML & NLP,strong_fit,2
+job-bench-003,res_0023,2,AI / ML & NLP,strong_fit,2
+job-bench-003,res_0024,1,AI / ML & NLP,partial_fit,2
+job-bench-003,res_0025,1,AI / ML & NLP,partial_fit,2
+job-bench-003,res_0026,1,AI / ML & NLP,partial_fit,2
+job-bench-003,res_0027,0,AI / ML & NLP,keyword_stuffed_negative,2
+job-bench-003,res_0028,0,AI / ML & NLP,keyword_stuffed_negative,2
+job-bench-003,res_0029,0,AI / ML & NLP,out_of_domain_negative,2
+job-bench-003,res_0030,0,AI / ML & NLP,out_of_domain_negative,2
+job-bench-004,res_0031,2,AI / ML & NLP,strong_fit,1
+job-bench-004,res_0032,2,AI / ML & NLP,strong_fit,1
+job-bench-004,res_0033,2,AI / ML & NLP,strong_fit,1
+job-bench-004,res_0034,1,AI / ML & NLP,partial_fit,1
+job-bench-004,res_0035,1,AI / ML & NLP,partial_fit,1
+job-bench-004,res_0036,1,AI / ML & NLP,partial_fit,1
+job-bench-004,res_0037,0,AI / ML & NLP,keyword_stuffed_negative,1
+job-bench-004,res_0038,0,AI / ML & NLP,keyword_stuffed_negative,1
+job-bench-004,res_0039,0,AI / ML & NLP,out_of_domain_negative,1
+job-bench-004,res_0040,0,AI / ML & NLP,out_of_domain_negative,1
+job-bench-005,res_0041,2,AI / ML & NLP,strong_fit,0
+job-bench-005,res_0042,2,AI / ML & NLP,strong_fit,0
+job-bench-005,res_0043,2,AI / ML & NLP,strong_fit,0
+job-bench-005,res_0044,1,AI / ML & NLP,partial_fit,0
+job-bench-005,res_0045,1,AI / ML & NLP,partial_fit,0
+job-bench-005,res_0046,1,AI / ML & NLP,partial_fit,0
+job-bench-005,res_0047,0,AI / ML & NLP,keyword_stuffed_negative,0
+job-bench-005,res_0048,0,AI / ML & NLP,keyword_stuffed_negative,0
+job-bench-005,res_0049,0,AI / ML & NLP,out_of_domain_negative,0
+job-bench-005,res_0050,0,AI / ML & NLP,out_of_domain_negative,0
+job-bench-006,res_0051,2,AI / ML & NLP,strong_fit,4
+job-bench-006,res_0052,2,AI / ML & NLP,strong_fit,4
+job-bench-006,res_0053,2,AI / ML & NLP,strong_fit,4
+job-bench-006,res_0054,1,AI / ML & NLP,partial_fit,4
+job-bench-006,res_0055,1,AI / ML & NLP,partial_fit,4
+job-bench-006,res_0056,1,AI / ML & NLP,partial_fit,4
+job-bench-006,res_0057,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-006,res_0058,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-006,res_0059,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-006,res_0060,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-007,res_0061,2,Backend & Distributed Systems,strong_fit,3
+job-bench-007,res_0062,2,Backend & Distributed Systems,strong_fit,3
+job-bench-007,res_0063,2,Backend & Distributed Systems,strong_fit,3
+job-bench-007,res_0064,1,Backend & Distributed Systems,partial_fit,3
+job-bench-007,res_0065,1,Backend & Distributed Systems,partial_fit,3
+job-bench-007,res_0066,1,Backend & Distributed Systems,partial_fit,3
+job-bench-007,res_0067,0,Backend & Distributed Systems,keyword_stuffed_negative,3
+job-bench-007,res_0068,0,Backend & Distributed Systems,keyword_stuffed_negative,3
+job-bench-007,res_0069,0,Backend & Distributed Systems,out_of_domain_negative,3
+job-bench-007,res_0070,0,Backend & Distributed Systems,out_of_domain_negative,3
+job-bench-008,res_0071,2,Full-Stack & Frontend,strong_fit,2
+job-bench-008,res_0072,2,Full-Stack & Frontend,strong_fit,2
+job-bench-008,res_0073,2,Full-Stack & Frontend,strong_fit,2
+job-bench-008,res_0074,1,Full-Stack & Frontend,partial_fit,2
+job-bench-008,res_0075,1,Full-Stack & Frontend,partial_fit,2
+job-bench-008,res_0076,1,Full-Stack & Frontend,partial_fit,2
+job-bench-008,res_0077,0,Full-Stack & Frontend,keyword_stuffed_negative,2
+job-bench-008,res_0078,0,Full-Stack & Frontend,keyword_stuffed_negative,2
+job-bench-008,res_0079,0,Full-Stack & Frontend,out_of_domain_negative,2
+job-bench-008,res_0080,0,Full-Stack & Frontend,out_of_domain_negative,2
+job-bench-009,res_0081,2,Backend & Distributed Systems,strong_fit,1
+job-bench-009,res_0082,2,Backend & Distributed Systems,strong_fit,1
+job-bench-009,res_0083,2,Backend & Distributed Systems,strong_fit,1
+job-bench-009,res_0084,1,Backend & Distributed Systems,partial_fit,1
+job-bench-009,res_0085,1,Backend & Distributed Systems,partial_fit,1
+job-bench-009,res_0086,1,Backend & Distributed Systems,partial_fit,1
+job-bench-009,res_0087,0,Backend & Distributed Systems,keyword_stuffed_negative,1
+job-bench-009,res_0088,0,Backend & Distributed Systems,keyword_stuffed_negative,1
+job-bench-009,res_0089,0,Backend & Distributed Systems,out_of_domain_negative,1
+job-bench-009,res_0090,0,Backend & Distributed Systems,out_of_domain_negative,1
+job-bench-010,res_0091,2,Full-Stack & Frontend,strong_fit,0
+job-bench-010,res_0092,2,Full-Stack & Frontend,strong_fit,0
+job-bench-010,res_0093,2,Full-Stack & Frontend,strong_fit,0
+job-bench-010,res_0094,1,Full-Stack & Frontend,partial_fit,0
+job-bench-010,res_0095,1,Full-Stack & Frontend,partial_fit,0
+job-bench-010,res_0096,1,Full-Stack & Frontend,partial_fit,0
+job-bench-010,res_0097,0,Full-Stack & Frontend,keyword_stuffed_negative,0
+job-bench-010,res_0098,0,Full-Stack & Frontend,keyword_stuffed_negative,0
+job-bench-010,res_0099,0,Full-Stack & Frontend,out_of_domain_negative,0
+job-bench-010,res_0100,0,Full-Stack & Frontend,out_of_domain_negative,0
+job-bench-011,res_0101,2,Data Science & Data Engineering,strong_fit,4
+job-bench-011,res_0102,2,Data Science & Data Engineering,strong_fit,4
+job-bench-011,res_0103,2,Data Science & Data Engineering,strong_fit,4
+job-bench-011,res_0104,1,Data Science & Data Engineering,partial_fit,4
+job-bench-011,res_0105,1,Data Science & Data Engineering,partial_fit,4
+job-bench-011,res_0106,1,Data Science & Data Engineering,partial_fit,4
+job-bench-011,res_0107,0,Data Science & Data Engineering,keyword_stuffed_negative,4
+job-bench-011,res_0108,0,Data Science & Data Engineering,keyword_stuffed_negative,4
+job-bench-011,res_0109,0,Data Science & Data Engineering,out_of_domain_negative,4
+job-bench-011,res_0110,0,Data Science & Data Engineering,out_of_domain_negative,4
+job-bench-012,res_0111,2,Data Science & Data Engineering,strong_fit,3
+job-bench-012,res_0112,2,Data Science & Data Engineering,strong_fit,3
+job-bench-012,res_0113,2,Data Science & Data Engineering,strong_fit,3
+job-bench-012,res_0114,1,Data Science & Data Engineering,partial_fit,3
+job-bench-012,res_0115,1,Data Science & Data Engineering,partial_fit,3
+job-bench-012,res_0116,1,Data Science & Data Engineering,partial_fit,3
+job-bench-012,res_0117,0,Data Science & Data Engineering,keyword_stuffed_negative,3
+job-bench-012,res_0118,0,Data Science & Data Engineering,keyword_stuffed_negative,3
+job-bench-012,res_0119,0,Data Science & Data Engineering,out_of_domain_negative,3
+job-bench-012,res_0120,0,Data Science & Data Engineering,out_of_domain_negative,3
+job-bench-013,res_0121,2,Data Science & Data Engineering,strong_fit,2
+job-bench-013,res_0122,2,Data Science & Data Engineering,strong_fit,2
+job-bench-013,res_0123,2,Data Science & Data Engineering,strong_fit,2
+job-bench-013,res_0124,1,Data Science & Data Engineering,partial_fit,2
+job-bench-013,res_0125,1,Data Science & Data Engineering,partial_fit,2
+job-bench-013,res_0126,1,Data Science & Data Engineering,partial_fit,2
+job-bench-013,res_0127,0,Data Science & Data Engineering,keyword_stuffed_negative,2
+job-bench-013,res_0128,0,Data Science & Data Engineering,keyword_stuffed_negative,2
+job-bench-013,res_0129,0,Data Science & Data Engineering,out_of_domain_negative,2
+job-bench-013,res_0130,0,Data Science & Data Engineering,out_of_domain_negative,2
+job-bench-014,res_0131,2,Data Science & Data Engineering,strong_fit,1
+job-bench-014,res_0132,2,Data Science & Data Engineering,strong_fit,1
+job-bench-014,res_0133,2,Data Science & Data Engineering,strong_fit,1
+job-bench-014,res_0134,1,Data Science & Data Engineering,partial_fit,1
+job-bench-014,res_0135,1,Data Science & Data Engineering,partial_fit,1
+job-bench-014,res_0136,1,Data Science & Data Engineering,partial_fit,1
+job-bench-014,res_0137,0,Data Science & Data Engineering,keyword_stuffed_negative,1
+job-bench-014,res_0138,0,Data Science & Data Engineering,keyword_stuffed_negative,1
+job-bench-014,res_0139,0,Data Science & Data Engineering,out_of_domain_negative,1
+job-bench-014,res_0140,0,Data Science & Data Engineering,out_of_domain_negative,1
+job-bench-015,res_0141,2,"Cloud, DevOps & SRE",strong_fit,0
+job-bench-015,res_0142,2,"Cloud, DevOps & SRE",strong_fit,0
+job-bench-015,res_0143,2,"Cloud, DevOps & SRE",strong_fit,0
+job-bench-015,res_0144,1,"Cloud, DevOps & SRE",partial_fit,0
+job-bench-015,res_0145,1,"Cloud, DevOps & SRE",partial_fit,0
+job-bench-015,res_0146,1,"Cloud, DevOps & SRE",partial_fit,0
+job-bench-015,res_0147,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,0
+job-bench-015,res_0148,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,0
+job-bench-015,res_0149,0,"Cloud, DevOps & SRE",out_of_domain_negative,0
+job-bench-015,res_0150,0,"Cloud, DevOps & SRE",out_of_domain_negative,0
+job-bench-016,res_0151,2,"Cloud, DevOps & SRE",strong_fit,4
+job-bench-016,res_0152,2,"Cloud, DevOps & SRE",strong_fit,4
+job-bench-016,res_0153,2,"Cloud, DevOps & SRE",strong_fit,4
+job-bench-016,res_0154,1,"Cloud, DevOps & SRE",partial_fit,4
+job-bench-016,res_0155,1,"Cloud, DevOps & SRE",partial_fit,4
+job-bench-016,res_0156,1,"Cloud, DevOps & SRE",partial_fit,4
+job-bench-016,res_0157,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,4
+job-bench-016,res_0158,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,4
+job-bench-016,res_0159,0,"Cloud, DevOps & SRE",out_of_domain_negative,4
+job-bench-016,res_0160,0,"Cloud, DevOps & SRE",out_of_domain_negative,4
+job-bench-017,res_0161,2,"Cloud, DevOps & SRE",strong_fit,3
+job-bench-017,res_0162,2,"Cloud, DevOps & SRE",strong_fit,3
+job-bench-017,res_0163,2,"Cloud, DevOps & SRE",strong_fit,3
+job-bench-017,res_0164,1,"Cloud, DevOps & SRE",partial_fit,3
+job-bench-017,res_0165,1,"Cloud, DevOps & SRE",partial_fit,3
+job-bench-017,res_0166,1,"Cloud, DevOps & SRE",partial_fit,3
+job-bench-017,res_0167,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,3
+job-bench-017,res_0168,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,3
+job-bench-017,res_0169,0,"Cloud, DevOps & SRE",out_of_domain_negative,3
+job-bench-017,res_0170,0,"Cloud, DevOps & SRE",out_of_domain_negative,3
+job-bench-018,res_0171,2,"Cloud, DevOps & SRE",strong_fit,2
+job-bench-018,res_0172,2,"Cloud, DevOps & SRE",strong_fit,2
+job-bench-018,res_0173,2,"Cloud, DevOps & SRE",strong_fit,2
+job-bench-018,res_0174,1,"Cloud, DevOps & SRE",partial_fit,2
+job-bench-018,res_0175,1,"Cloud, DevOps & SRE",partial_fit,2
+job-bench-018,res_0176,1,"Cloud, DevOps & SRE",partial_fit,2
+job-bench-018,res_0177,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,2
+job-bench-018,res_0178,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,2
+job-bench-018,res_0179,0,"Cloud, DevOps & SRE",out_of_domain_negative,2
+job-bench-018,res_0180,0,"Cloud, DevOps & SRE",out_of_domain_negative,2
+job-bench-019,res_0181,2,Cybersecurity & AppSec,strong_fit,1
+job-bench-019,res_0182,2,Cybersecurity & AppSec,strong_fit,1
+job-bench-019,res_0183,2,Cybersecurity & AppSec,strong_fit,1
+job-bench-019,res_0184,1,Cybersecurity & AppSec,partial_fit,1
+job-bench-019,res_0185,1,Cybersecurity & AppSec,partial_fit,1
+job-bench-019,res_0186,1,Cybersecurity & AppSec,partial_fit,1
+job-bench-019,res_0187,0,Cybersecurity & AppSec,keyword_stuffed_negative,1
+job-bench-019,res_0188,0,Cybersecurity & AppSec,keyword_stuffed_negative,1
+job-bench-019,res_0189,0,Cybersecurity & AppSec,out_of_domain_negative,1
+job-bench-019,res_0190,0,Cybersecurity & AppSec,out_of_domain_negative,1
+job-bench-020,res_0191,2,Cybersecurity & AppSec,strong_fit,0
+job-bench-020,res_0192,2,Cybersecurity & AppSec,strong_fit,0
+job-bench-020,res_0193,2,Cybersecurity & AppSec,strong_fit,0
+job-bench-020,res_0194,1,Cybersecurity & AppSec,partial_fit,0
+job-bench-020,res_0195,1,Cybersecurity & AppSec,partial_fit,0
+job-bench-020,res_0196,1,Cybersecurity & AppSec,partial_fit,0
+job-bench-020,res_0197,0,Cybersecurity & AppSec,keyword_stuffed_negative,0
+job-bench-020,res_0198,0,Cybersecurity & AppSec,keyword_stuffed_negative,0
+job-bench-020,res_0199,0,Cybersecurity & AppSec,out_of_domain_negative,0
+job-bench-020,res_0200,0,Cybersecurity & AppSec,out_of_domain_negative,0
+job-bench-021,res_0201,2,AI / ML & NLP,strong_fit,4
+job-bench-021,res_0202,2,AI / ML & NLP,strong_fit,4
+job-bench-021,res_0203,2,AI / ML & NLP,strong_fit,4
+job-bench-021,res_0204,1,AI / ML & NLP,partial_fit,4
+job-bench-021,res_0205,1,AI / ML & NLP,partial_fit,4
+job-bench-021,res_0206,1,AI / ML & NLP,partial_fit,4
+job-bench-021,res_0207,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-021,res_0208,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-021,res_0209,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-021,res_0210,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-022,res_0211,2,QA Automation & Database Ops,strong_fit,3
+job-bench-022,res_0212,2,QA Automation & Database Ops,strong_fit,3
+job-bench-022,res_0213,2,QA Automation & Database Ops,strong_fit,3
+job-bench-022,res_0214,1,QA Automation & Database Ops,partial_fit,3
+job-bench-022,res_0215,1,QA Automation & Database Ops,partial_fit,3
+job-bench-022,res_0216,1,QA Automation & Database Ops,partial_fit,3
+job-bench-022,res_0217,0,QA Automation & Database Ops,keyword_stuffed_negative,3
+job-bench-022,res_0218,0,QA Automation & Database Ops,keyword_stuffed_negative,3
+job-bench-022,res_0219,0,QA Automation & Database Ops,out_of_domain_negative,3
+job-bench-022,res_0220,0,QA Automation & Database Ops,out_of_domain_negative,3
+job-bench-023,res_0221,2,Data Science & Data Engineering,strong_fit,2
+job-bench-023,res_0222,2,Data Science & Data Engineering,strong_fit,2
+job-bench-023,res_0223,2,Data Science & Data Engineering,strong_fit,2
+job-bench-023,res_0224,1,Data Science & Data Engineering,partial_fit,2
+job-bench-023,res_0225,1,Data Science & Data Engineering,partial_fit,2
+job-bench-023,res_0226,1,Data Science & Data Engineering,partial_fit,2
+job-bench-023,res_0227,0,Data Science & Data Engineering,keyword_stuffed_negative,2
+job-bench-023,res_0228,0,Data Science & Data Engineering,keyword_stuffed_negative,2
+job-bench-023,res_0229,0,Data Science & Data Engineering,out_of_domain_negative,2
+job-bench-023,res_0230,0,Data Science & Data Engineering,out_of_domain_negative,2
+job-bench-024,res_0231,2,AI / ML & NLP,strong_fit,1
+job-bench-024,res_0232,2,AI / ML & NLP,strong_fit,1
+job-bench-024,res_0233,2,AI / ML & NLP,strong_fit,1
+job-bench-024,res_0234,1,AI / ML & NLP,partial_fit,1
+job-bench-024,res_0235,1,AI / ML & NLP,partial_fit,1
+job-bench-024,res_0236,1,AI / ML & NLP,partial_fit,1
+job-bench-024,res_0237,0,AI / ML & NLP,keyword_stuffed_negative,1
+job-bench-024,res_0238,0,AI / ML & NLP,keyword_stuffed_negative,1
+job-bench-024,res_0239,0,AI / ML & NLP,out_of_domain_negative,1
+job-bench-024,res_0240,0,AI / ML & NLP,out_of_domain_negative,1
+job-bench-025,res_0241,2,AI / ML & NLP,strong_fit,0
+job-bench-025,res_0242,2,AI / ML & NLP,strong_fit,0
+job-bench-025,res_0243,2,AI / ML & NLP,strong_fit,0
+job-bench-025,res_0244,1,AI / ML & NLP,partial_fit,0
+job-bench-025,res_0245,1,AI / ML & NLP,partial_fit,0
+job-bench-025,res_0246,1,AI / ML & NLP,partial_fit,0
+job-bench-025,res_0247,0,AI / ML & NLP,keyword_stuffed_negative,0
+job-bench-025,res_0248,0,AI / ML & NLP,keyword_stuffed_negative,0
+job-bench-025,res_0249,0,AI / ML & NLP,out_of_domain_negative,0
+job-bench-025,res_0250,0,AI / ML & NLP,out_of_domain_negative,0
+job-bench-026,res_0251,2,AI / ML & NLP,strong_fit,4
+job-bench-026,res_0252,2,AI / ML & NLP,strong_fit,4
+job-bench-026,res_0253,2,AI / ML & NLP,strong_fit,4
+job-bench-026,res_0254,1,AI / ML & NLP,partial_fit,4
+job-bench-026,res_0255,1,AI / ML & NLP,partial_fit,4
+job-bench-026,res_0256,1,AI / ML & NLP,partial_fit,4
+job-bench-026,res_0257,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-026,res_0258,0,AI / ML & NLP,keyword_stuffed_negative,4
+job-bench-026,res_0259,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-026,res_0260,0,AI / ML & NLP,out_of_domain_negative,4
+job-bench-027,res_0261,2,AI / ML & NLP,strong_fit,3
+job-bench-027,res_0262,2,AI / ML & NLP,strong_fit,3
+job-bench-027,res_0263,2,AI / ML & NLP,strong_fit,3
+job-bench-027,res_0264,1,AI / ML & NLP,partial_fit,3
+job-bench-027,res_0265,1,AI / ML & NLP,partial_fit,3
+job-bench-027,res_0266,1,AI / ML & NLP,partial_fit,3
+job-bench-027,res_0267,0,AI / ML & NLP,keyword_stuffed_negative,3
+job-bench-027,res_0268,0,AI / ML & NLP,keyword_stuffed_negative,3
+job-bench-027,res_0269,0,AI / ML & NLP,out_of_domain_negative,3
+job-bench-027,res_0270,0,AI / ML & NLP,out_of_domain_negative,3
+job-bench-028,res_0271,2,AI / ML & NLP,strong_fit,2
+job-bench-028,res_0272,2,AI / ML & NLP,strong_fit,2
+job-bench-028,res_0273,2,AI / ML & NLP,strong_fit,2
+job-bench-028,res_0274,1,AI / ML & NLP,partial_fit,2
+job-bench-028,res_0275,1,AI / ML & NLP,partial_fit,2
+job-bench-028,res_0276,1,AI / ML & NLP,partial_fit,2
+job-bench-028,res_0277,0,AI / ML & NLP,keyword_stuffed_negative,2
+job-bench-028,res_0278,0,AI / ML & NLP,keyword_stuffed_negative,2
+job-bench-028,res_0279,0,AI / ML & NLP,out_of_domain_negative,2
+job-bench-028,res_0280,0,AI / ML & NLP,out_of_domain_negative,2
+job-bench-029,res_0281,2,Full-Stack & Frontend,strong_fit,1
+job-bench-029,res_0282,2,Full-Stack & Frontend,strong_fit,1
+job-bench-029,res_0283,2,Full-Stack & Frontend,strong_fit,1
+job-bench-029,res_0284,1,Full-Stack & Frontend,partial_fit,1
+job-bench-029,res_0285,1,Full-Stack & Frontend,partial_fit,1
+job-bench-029,res_0286,1,Full-Stack & Frontend,partial_fit,1
+job-bench-029,res_0287,0,Full-Stack & Frontend,keyword_stuffed_negative,1
+job-bench-029,res_0288,0,Full-Stack & Frontend,keyword_stuffed_negative,1
+job-bench-029,res_0289,0,Full-Stack & Frontend,out_of_domain_negative,1
+job-bench-029,res_0290,0,Full-Stack & Frontend,out_of_domain_negative,1
+job-bench-030,res_0291,2,Full-Stack & Frontend,strong_fit,0
+job-bench-030,res_0292,2,Full-Stack & Frontend,strong_fit,0
+job-bench-030,res_0293,2,Full-Stack & Frontend,strong_fit,0
+job-bench-030,res_0294,1,Full-Stack & Frontend,partial_fit,0
+job-bench-030,res_0295,1,Full-Stack & Frontend,partial_fit,0
+job-bench-030,res_0296,1,Full-Stack & Frontend,partial_fit,0
+job-bench-030,res_0297,0,Full-Stack & Frontend,keyword_stuffed_negative,0
+job-bench-030,res_0298,0,Full-Stack & Frontend,keyword_stuffed_negative,0
+job-bench-030,res_0299,0,Full-Stack & Frontend,out_of_domain_negative,0
+job-bench-030,res_0300,0,Full-Stack & Frontend,out_of_domain_negative,0
+job-bench-031,res_0301,2,Full-Stack & Frontend,strong_fit,4
+job-bench-031,res_0302,2,Full-Stack & Frontend,strong_fit,4
+job-bench-031,res_0303,2,Full-Stack & Frontend,strong_fit,4
+job-bench-031,res_0304,1,Full-Stack & Frontend,partial_fit,4
+job-bench-031,res_0305,1,Full-Stack & Frontend,partial_fit,4
+job-bench-031,res_0306,1,Full-Stack & Frontend,partial_fit,4
+job-bench-031,res_0307,0,Full-Stack & Frontend,keyword_stuffed_negative,4
+job-bench-031,res_0308,0,Full-Stack & Frontend,keyword_stuffed_negative,4
+job-bench-031,res_0309,0,Full-Stack & Frontend,out_of_domain_negative,4
+job-bench-031,res_0310,0,Full-Stack & Frontend,out_of_domain_negative,4
+job-bench-032,res_0311,2,Backend & Distributed Systems,strong_fit,3
+job-bench-032,res_0312,2,Backend & Distributed Systems,strong_fit,3
+job-bench-032,res_0313,2,Backend & Distributed Systems,strong_fit,3
+job-bench-032,res_0314,1,Backend & Distributed Systems,partial_fit,3
+job-bench-032,res_0315,1,Backend & Distributed Systems,partial_fit,3
+job-bench-032,res_0316,1,Backend & Distributed Systems,partial_fit,3
+job-bench-032,res_0317,0,Backend & Distributed Systems,keyword_stuffed_negative,3
+job-bench-032,res_0318,0,Backend & Distributed Systems,keyword_stuffed_negative,3
+job-bench-032,res_0319,0,Backend & Distributed Systems,out_of_domain_negative,3
+job-bench-032,res_0320,0,Backend & Distributed Systems,out_of_domain_negative,3
+job-bench-033,res_0321,2,Backend & Distributed Systems,strong_fit,2
+job-bench-033,res_0322,2,Backend & Distributed Systems,strong_fit,2
+job-bench-033,res_0323,2,Backend & Distributed Systems,strong_fit,2
+job-bench-033,res_0324,1,Backend & Distributed Systems,partial_fit,2
+job-bench-033,res_0325,1,Backend & Distributed Systems,partial_fit,2
+job-bench-033,res_0326,1,Backend & Distributed Systems,partial_fit,2
+job-bench-033,res_0327,0,Backend & Distributed Systems,keyword_stuffed_negative,2
+job-bench-033,res_0328,0,Backend & Distributed Systems,keyword_stuffed_negative,2
+job-bench-033,res_0329,0,Backend & Distributed Systems,out_of_domain_negative,2
+job-bench-033,res_0330,0,Backend & Distributed Systems,out_of_domain_negative,2
+job-bench-034,res_0331,2,Backend & Distributed Systems,strong_fit,1
+job-bench-034,res_0332,2,Backend & Distributed Systems,strong_fit,1
+job-bench-034,res_0333,2,Backend & Distributed Systems,strong_fit,1
+job-bench-034,res_0334,1,Backend & Distributed Systems,partial_fit,1
+job-bench-034,res_0335,1,Backend & Distributed Systems,partial_fit,1
+job-bench-034,res_0336,1,Backend & Distributed Systems,partial_fit,1
+job-bench-034,res_0337,0,Backend & Distributed Systems,keyword_stuffed_negative,1
+job-bench-034,res_0338,0,Backend & Distributed Systems,keyword_stuffed_negative,1
+job-bench-034,res_0339,0,Backend & Distributed Systems,out_of_domain_negative,1
+job-bench-034,res_0340,0,Backend & Distributed Systems,out_of_domain_negative,1
+job-bench-035,res_0341,2,Data Science & Data Engineering,strong_fit,0
+job-bench-035,res_0342,2,Data Science & Data Engineering,strong_fit,0
+job-bench-035,res_0343,2,Data Science & Data Engineering,strong_fit,0
+job-bench-035,res_0344,1,Data Science & Data Engineering,partial_fit,0
+job-bench-035,res_0345,1,Data Science & Data Engineering,partial_fit,0
+job-bench-035,res_0346,1,Data Science & Data Engineering,partial_fit,0
+job-bench-035,res_0347,0,Data Science & Data Engineering,keyword_stuffed_negative,0
+job-bench-035,res_0348,0,Data Science & Data Engineering,keyword_stuffed_negative,0
+job-bench-035,res_0349,0,Data Science & Data Engineering,out_of_domain_negative,0
+job-bench-035,res_0350,0,Data Science & Data Engineering,out_of_domain_negative,0
+job-bench-036,res_0351,2,Data Science & Data Engineering,strong_fit,4
+job-bench-036,res_0352,2,Data Science & Data Engineering,strong_fit,4
+job-bench-036,res_0353,2,Data Science & Data Engineering,strong_fit,4
+job-bench-036,res_0354,1,Data Science & Data Engineering,partial_fit,4
+job-bench-036,res_0355,1,Data Science & Data Engineering,partial_fit,4
+job-bench-036,res_0356,1,Data Science & Data Engineering,partial_fit,4
+job-bench-036,res_0357,0,Data Science & Data Engineering,keyword_stuffed_negative,4
+job-bench-036,res_0358,0,Data Science & Data Engineering,keyword_stuffed_negative,4
+job-bench-036,res_0359,0,Data Science & Data Engineering,out_of_domain_negative,4
+job-bench-036,res_0360,0,Data Science & Data Engineering,out_of_domain_negative,4
+job-bench-037,res_0361,2,Data Science & Data Engineering,strong_fit,3
+job-bench-037,res_0362,2,Data Science & Data Engineering,strong_fit,3
+job-bench-037,res_0363,2,Data Science & Data Engineering,strong_fit,3
+job-bench-037,res_0364,1,Data Science & Data Engineering,partial_fit,3
+job-bench-037,res_0365,1,Data Science & Data Engineering,partial_fit,3
+job-bench-037,res_0366,1,Data Science & Data Engineering,partial_fit,3
+job-bench-037,res_0367,0,Data Science & Data Engineering,keyword_stuffed_negative,3
+job-bench-037,res_0368,0,Data Science & Data Engineering,keyword_stuffed_negative,3
+job-bench-037,res_0369,0,Data Science & Data Engineering,out_of_domain_negative,3
+job-bench-037,res_0370,0,Data Science & Data Engineering,out_of_domain_negative,3
+job-bench-038,res_0371,2,"Cloud, DevOps & SRE",strong_fit,2
+job-bench-038,res_0372,2,"Cloud, DevOps & SRE",strong_fit,2
+job-bench-038,res_0373,2,"Cloud, DevOps & SRE",strong_fit,2
+job-bench-038,res_0374,1,"Cloud, DevOps & SRE",partial_fit,2
+job-bench-038,res_0375,1,"Cloud, DevOps & SRE",partial_fit,2
+job-bench-038,res_0376,1,"Cloud, DevOps & SRE",partial_fit,2
+job-bench-038,res_0377,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,2
+job-bench-038,res_0378,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,2
+job-bench-038,res_0379,0,"Cloud, DevOps & SRE",out_of_domain_negative,2
+job-bench-038,res_0380,0,"Cloud, DevOps & SRE",out_of_domain_negative,2
+job-bench-039,res_0381,2,"Cloud, DevOps & SRE",strong_fit,1
+job-bench-039,res_0382,2,"Cloud, DevOps & SRE",strong_fit,1
+job-bench-039,res_0383,2,"Cloud, DevOps & SRE",strong_fit,1
+job-bench-039,res_0384,1,"Cloud, DevOps & SRE",partial_fit,1
+job-bench-039,res_0385,1,"Cloud, DevOps & SRE",partial_fit,1
+job-bench-039,res_0386,1,"Cloud, DevOps & SRE",partial_fit,1
+job-bench-039,res_0387,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,1
+job-bench-039,res_0388,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,1
+job-bench-039,res_0389,0,"Cloud, DevOps & SRE",out_of_domain_negative,1
+job-bench-039,res_0390,0,"Cloud, DevOps & SRE",out_of_domain_negative,1
+job-bench-040,res_0391,2,"Cloud, DevOps & SRE",strong_fit,0
+job-bench-040,res_0392,2,"Cloud, DevOps & SRE",strong_fit,0
+job-bench-040,res_0393,2,"Cloud, DevOps & SRE",strong_fit,0
+job-bench-040,res_0394,1,"Cloud, DevOps & SRE",partial_fit,0
+job-bench-040,res_0395,1,"Cloud, DevOps & SRE",partial_fit,0
+job-bench-040,res_0396,1,"Cloud, DevOps & SRE",partial_fit,0
+job-bench-040,res_0397,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,0
+job-bench-040,res_0398,0,"Cloud, DevOps & SRE",keyword_stuffed_negative,0
+job-bench-040,res_0399,0,"Cloud, DevOps & SRE",out_of_domain_negative,0
+job-bench-040,res_0400,0,"Cloud, DevOps & SRE",out_of_domain_negative,0
+job-bench-041,res_0401,2,Cybersecurity & AppSec,strong_fit,4
+job-bench-041,res_0402,2,Cybersecurity & AppSec,strong_fit,4
+job-bench-041,res_0403,2,Cybersecurity & AppSec,strong_fit,4
+job-bench-041,res_0404,1,Cybersecurity & AppSec,partial_fit,4
+job-bench-041,res_0405,1,Cybersecurity & AppSec,partial_fit,4
+job-bench-041,res_0406,1,Cybersecurity & AppSec,partial_fit,4
+job-bench-041,res_0407,0,Cybersecurity & AppSec,keyword_stuffed_negative,4
+job-bench-041,res_0408,0,Cybersecurity & AppSec,keyword_stuffed_negative,4
+job-bench-041,res_0409,0,Cybersecurity & AppSec,out_of_domain_negative,4
+job-bench-041,res_0410,0,Cybersecurity & AppSec,out_of_domain_negative,4
+job-bench-042,res_0411,2,Cybersecurity & AppSec,strong_fit,3
+job-bench-042,res_0412,2,Cybersecurity & AppSec,strong_fit,3
+job-bench-042,res_0413,2,Cybersecurity & AppSec,strong_fit,3
+job-bench-042,res_0414,1,Cybersecurity & AppSec,partial_fit,3
+job-bench-042,res_0415,1,Cybersecurity & AppSec,partial_fit,3
+job-bench-042,res_0416,1,Cybersecurity & AppSec,partial_fit,3
+job-bench-042,res_0417,0,Cybersecurity & AppSec,keyword_stuffed_negative,3
+job-bench-042,res_0418,0,Cybersecurity & AppSec,keyword_stuffed_negative,3
+job-bench-042,res_0419,0,Cybersecurity & AppSec,out_of_domain_negative,3
+job-bench-042,res_0420,0,Cybersecurity & AppSec,out_of_domain_negative,3
+job-bench-043,res_0421,2,Cybersecurity & AppSec,strong_fit,2
+job-bench-043,res_0422,2,Cybersecurity & AppSec,strong_fit,2
+job-bench-043,res_0423,2,Cybersecurity & AppSec,strong_fit,2
+job-bench-043,res_0424,1,Cybersecurity & AppSec,partial_fit,2
+job-bench-043,res_0425,1,Cybersecurity & AppSec,partial_fit,2
+job-bench-043,res_0426,1,Cybersecurity & AppSec,partial_fit,2
+job-bench-043,res_0427,0,Cybersecurity & AppSec,keyword_stuffed_negative,2
+job-bench-043,res_0428,0,Cybersecurity & AppSec,keyword_stuffed_negative,2
+job-bench-043,res_0429,0,Cybersecurity & AppSec,out_of_domain_negative,2
+job-bench-043,res_0430,0,Cybersecurity & AppSec,out_of_domain_negative,2
+job-bench-044,res_0431,2,QA Automation & Database Ops,strong_fit,1
+job-bench-044,res_0432,2,QA Automation & Database Ops,strong_fit,1
+job-bench-044,res_0433,2,QA Automation & Database Ops,strong_fit,1
+job-bench-044,res_0434,1,QA Automation & Database Ops,partial_fit,1
+job-bench-044,res_0435,1,QA Automation & Database Ops,partial_fit,1
+job-bench-044,res_0436,1,QA Automation & Database Ops,partial_fit,1
+job-bench-044,res_0437,0,QA Automation & Database Ops,keyword_stuffed_negative,1
+job-bench-044,res_0438,0,QA Automation & Database Ops,keyword_stuffed_negative,1
+job-bench-044,res_0439,0,QA Automation & Database Ops,out_of_domain_negative,1
+job-bench-044,res_0440,0,QA Automation & Database Ops,out_of_domain_negative,1
+job-bench-045,res_0441,2,QA Automation & Database Ops,strong_fit,0
+job-bench-045,res_0442,2,QA Automation & Database Ops,strong_fit,0
+job-bench-045,res_0443,2,QA Automation & Database Ops,strong_fit,0
+job-bench-045,res_0444,1,QA Automation & Database Ops,partial_fit,0
+job-bench-045,res_0445,1,QA Automation & Database Ops,partial_fit,0
+job-bench-045,res_0446,1,QA Automation & Database Ops,partial_fit,0
+job-bench-045,res_0447,0,QA Automation & Database Ops,keyword_stuffed_negative,0
+job-bench-045,res_0448,0,QA Automation & Database Ops,keyword_stuffed_negative,0
+job-bench-045,res_0449,0,QA Automation & Database Ops,out_of_domain_negative,0
+job-bench-045,res_0450,0,QA Automation & Database Ops,out_of_domain_negative,0
+job-bench-046,res_0451,2,QA Automation & Database Ops,strong_fit,4
+job-bench-046,res_0452,2,QA Automation & Database Ops,strong_fit,4
+job-bench-046,res_0453,2,QA Automation & Database Ops,strong_fit,4
+job-bench-046,res_0454,1,QA Automation & Database Ops,partial_fit,4
+job-bench-046,res_0455,1,QA Automation & Database Ops,partial_fit,4
+job-bench-046,res_0456,1,QA Automation & Database Ops,partial_fit,4
+job-bench-046,res_0457,0,QA Automation & Database Ops,keyword_stuffed_negative,4
+job-bench-046,res_0458,0,QA Automation & Database Ops,keyword_stuffed_negative,4
+job-bench-046,res_0459,0,QA Automation & Database Ops,out_of_domain_negative,4
+job-bench-046,res_0460,0,QA Automation & Database Ops,out_of_domain_negative,4
+job-bench-047,res_0461,2,Mobile & Embedded Edge,strong_fit,3
+job-bench-047,res_0462,2,Mobile & Embedded Edge,strong_fit,3
+job-bench-047,res_0463,2,Mobile & Embedded Edge,strong_fit,3
+job-bench-047,res_0464,1,Mobile & Embedded Edge,partial_fit,3
+job-bench-047,res_0465,1,Mobile & Embedded Edge,partial_fit,3
+job-bench-047,res_0466,1,Mobile & Embedded Edge,partial_fit,3
+job-bench-047,res_0467,0,Mobile & Embedded Edge,keyword_stuffed_negative,3
+job-bench-047,res_0468,0,Mobile & Embedded Edge,keyword_stuffed_negative,3
+job-bench-047,res_0469,0,Mobile & Embedded Edge,out_of_domain_negative,3
+job-bench-047,res_0470,0,Mobile & Embedded Edge,out_of_domain_negative,3
+job-bench-048,res_0471,2,Mobile & Embedded Edge,strong_fit,2
+job-bench-048,res_0472,2,Mobile & Embedded Edge,strong_fit,2
+job-bench-048,res_0473,2,Mobile & Embedded Edge,strong_fit,2
+job-bench-048,res_0474,1,Mobile & Embedded Edge,partial_fit,2
+job-bench-048,res_0475,1,Mobile & Embedded Edge,partial_fit,2
+job-bench-048,res_0476,1,Mobile & Embedded Edge,partial_fit,2
+job-bench-048,res_0477,0,Mobile & Embedded Edge,keyword_stuffed_negative,2
+job-bench-048,res_0478,0,Mobile & Embedded Edge,keyword_stuffed_negative,2
+job-bench-048,res_0479,0,Mobile & Embedded Edge,out_of_domain_negative,2
+job-bench-048,res_0480,0,Mobile & Embedded Edge,out_of_domain_negative,2
+job-bench-049,res_0481,2,Mobile & Embedded Edge,strong_fit,1
+job-bench-049,res_0482,2,Mobile & Embedded Edge,strong_fit,1
+job-bench-049,res_0483,2,Mobile & Embedded Edge,strong_fit,1
+job-bench-049,res_0484,1,Mobile & Embedded Edge,partial_fit,1
+job-bench-049,res_0485,1,Mobile & Embedded Edge,partial_fit,1
+job-bench-049,res_0486,1,Mobile & Embedded Edge,partial_fit,1
+job-bench-049,res_0487,0,Mobile & Embedded Edge,keyword_stuffed_negative,1
+job-bench-049,res_0488,0,Mobile & Embedded Edge,keyword_stuffed_negative,1
+job-bench-049,res_0489,0,Mobile & Embedded Edge,out_of_domain_negative,1
+job-bench-049,res_0490,0,Mobile & Embedded Edge,out_of_domain_negative,1
+job-bench-050,res_0491,2,Mobile & Embedded Edge,strong_fit,0
+job-bench-050,res_0492,2,Mobile & Embedded Edge,strong_fit,0
+job-bench-050,res_0493,2,Mobile & Embedded Edge,strong_fit,0
+job-bench-050,res_0494,1,Mobile & Embedded Edge,partial_fit,0
+job-bench-050,res_0495,1,Mobile & Embedded Edge,partial_fit,0
+job-bench-050,res_0496,1,Mobile & Embedded Edge,partial_fit,0
+job-bench-050,res_0497,0,Mobile & Embedded Edge,keyword_stuffed_negative,0
+job-bench-050,res_0498,0,Mobile & Embedded Edge,keyword_stuffed_negative,0
+job-bench-050,res_0499,0,Mobile & Embedded Edge,out_of_domain_negative,0
+job-bench-050,res_0500,0,Mobile & Embedded Edge,out_of_domain_negative,0

@@ -1,0 +1,16 @@
+CANDIDATE-0309
+candidate0309@anonymized.example | Remote
+
+SUMMARY
+Dedicated Kubernetes & Terraform Platform Engineer with 4 years specializing in scalable K8s pod scheduling.
+
+TECHNICAL SKILLS
+Kubernetes, Terraform, AWS, Docker, CI/CD, Linux
+
+WORK EXPERIENCE
+Kubernetes & Terraform Platform Engineer | Cascade Robotics (2021 - Present)
+- Executed domain projects centered on scalable K8s pod scheduling.
+- Author reusable Terraform modules for AWS EKS and RDS
+
+EDUCATION
+Bachelor's in Computer Science | State University of Technology, 2019

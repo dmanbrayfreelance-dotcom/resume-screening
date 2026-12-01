@@ -1,0 +1,16 @@
+CANDIDATE-0186
+candidate0186@anonymized.example | Hybrid
+
+SUMMARY
+Early-career Application Security Specialist & Pentester transitioning toward Cyber Threat Intelligence & SOC Analyst with 1 years of experience. Familiar with fault-tolerant distributed architecture design and foundational tooling.
+
+TECHNICAL SKILLS
+System Design, FastAPI, Docker, Python, Linux
+
+WORK EXPERIENCE
+Associate Engineer | HarborTech (2024 - Present)
+- Contributed to internal modules using scalable high-availability systems.
+- Assisted senior engineers with bug fixes, documentation, and basic scripting.
+
+EDUCATION
+Bachelor's Degree in Computer Science | Atlantic Polytechnic Institute, 2022
