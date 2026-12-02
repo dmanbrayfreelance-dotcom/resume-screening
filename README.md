@@ -107,8 +107,9 @@ Copy `.env.example` to `.env` if you want custom credentials or backend override
 Copy-Item .env.example .env
 ```
 Key settings in `.env`:
-- `EMBEDDING_BACKEND`: `bert` (`bert-base-uncased` 768-d, default), `minilm` (optional fast 384-d CPU encoder), or `finetuned` (uses `models/multiview/multiview_best.pt`, logging a warning and falling back to `bert` if absent).
+- `EMBEDDING_BACKEND`: `bert` (`bert-base-uncased` 768-d, default), `minilm` (SentenceTransformer 384-d), `fastembed` (Torch-free ONNX MiniLM 384-d), or `finetuned` (uses `models/multiview/multiview_best.pt`, logging a warning and falling back to `bert` if absent).
 - `ALLOW_EMBEDDING_FALLBACK`: `false` (default — refuses silent hash-based fallback when a Transformer backend cannot load; set `true` only for lean environments without `torch`/`transformers` such as Render 512 MB).
+- `FASTEMBED_CACHE_DIR` / `FASTEMBED_THREADS`: model cache location and CPU concurrency for the ONNX MiniLM path (defaults: `./models_cache/fastembed`, `1`).
 - `MONGODB_URI`: Optional MongoDB Atlas URI (leave unset for zero-dependency offline JSON storage under `data/fallback_store/`).
 - `ADMIN_API_KEY`: Optional token guarding write & `DELETE` endpoints via `X-API-Key` or `Authorization: Bearer`.
 
@@ -130,7 +131,7 @@ Start Command: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $POR
 
 If Render defines `CORS_ORIGINS` as an environment variable, include `https://resume-screening-frontend-nine.vercel.app` in its JSON array.
 
-The Render dependency profile intentionally excludes `requirements-ml.txt`: set `ALLOW_EMBEDDING_FALLBACK=true` on the 512 MB instance so the API intentionally enables its deterministic hash-embedding, lexicon-sentiment, and fixture fallbacks. Install `requirements-ml.txt` locally to run the default `bert-base-uncased` pipeline and experiments.
+The Render dependency profile intentionally excludes `requirements-ml.txt`. To activate real semantic embeddings without installing Torch, set `EMBEDDING_BACKEND=fastembed`, `ALLOW_EMBEDDING_FALLBACK=true`, and `FASTEMBED_THREADS=1`. FastEmbed downloads the ONNX MiniLM model into `FASTEMBED_CACHE_DIR` on its first startup; if that download or inference fails, the API remains available using the deterministic hash fallback. Install `requirements-ml.txt` locally to run BERT, transformer sentiment, Whisper, or experiments.
 
 ---
 

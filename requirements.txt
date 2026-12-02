@@ -32,6 +32,10 @@ scikit-learn>=1.4.0
 numpy>=1.26.0
 rank-bm25>=0.2.2
 
+# Torch-free semantic embeddings for constrained API deployments.
+# Uses ONNX Runtime rather than the PyTorch stack in requirements-ml.txt.
+fastembed>=0.9.1,<1.0
+
 # Optional deep-learning and embedding extras live in requirements-ml.txt.
 # Keep them separate so constrained API deployments can use the built-in
 # deterministic fallback modes without installing Torch/Transformer packages.

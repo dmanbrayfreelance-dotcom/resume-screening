@@ -1,3 +1,6 @@
+import sys
+import types
+
 import pytest
 import numpy as np
 from backend.app.services.nlp.matcher import (
@@ -205,6 +208,55 @@ def test_embedding_backend_selector_options(monkeypatch):
         assert eng.embedding_source == "hash_fallback"  # offline test mode
         vec = eng.embed_text("Python machine learning")
         assert vec.shape == (384,)
+
+
+def test_fastembed_backend_uses_normalized_onnx_vectors(monkeypatch):
+    """The FastEmbed path must expose a real normalized 384-d ONNX embedding."""
+    from backend.app.services.nlp.matcher import SemanticEmbeddingEngine
+
+    class _FakeTextEmbedding:
+        def __init__(self, model_name, cache_dir, threads):
+            assert model_name == "sentence-transformers/all-MiniLM-L6-v2"
+            assert cache_dir
+            assert threads == 1
+
+        def embed(self, texts):
+            assert texts == ["Python FastAPI engineer"]
+            yield np.arange(1, 385, dtype=np.float32)
+
+    fake_fastembed = types.ModuleType("fastembed")
+    fake_fastembed.TextEmbedding = _FakeTextEmbedding
+    monkeypatch.setitem(sys.modules, "fastembed", fake_fastembed)
+
+    engine = SemanticEmbeddingEngine(backend="fastembed", allow_fallback=False)
+    vector, source = engine.embed_text_with_source("Python FastAPI engineer")
+
+    assert engine.is_fallback is False
+    assert engine.embedding_source == "fastembed_onnx"
+    assert source == "fastembed_onnx"
+    assert vector.shape == (384,)
+    assert np.linalg.norm(vector) == pytest.approx(1.0, abs=1e-5)
+
+
+def test_fastembed_load_failure_uses_hash_fallback(monkeypatch, caplog):
+    """FastEmbed failures retain the safe 384-d deterministic fallback when allowed."""
+    from backend.app.services.nlp.matcher import SemanticEmbeddingEngine
+
+    class _FailingTextEmbedding:
+        def __init__(self, *args, **kwargs):
+            raise RuntimeError("model download unavailable")
+
+    fake_fastembed = types.ModuleType("fastembed")
+    fake_fastembed.TextEmbedding = _FailingTextEmbedding
+    monkeypatch.setitem(sys.modules, "fastembed", fake_fastembed)
+
+    with caplog.at_level("WARNING"):
+        engine = SemanticEmbeddingEngine(backend="fastembed", allow_fallback=True)
+
+    assert engine.is_fallback is True
+    assert engine.embedding_source == "hash_fallback"
+    assert engine.embed_text("Python FastAPI engineer").shape == (384,)
+    assert any("FastEmbed model" in record.message for record in caplog.records)
 
 
 def test_finetuned_missing_checkpoint_logs_warning(monkeypatch, caplog):

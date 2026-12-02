@@ -29,7 +29,7 @@ class MatchEvaluationResult(BaseModel):
     skill_gap: SkillGapReport
     embedding_source: str = Field(
         default="hash_fallback",
-        description="bert_base_uncased, sentence_transformers, multiview_finetuned, or hash_fallback",
+        description="bert_base_uncased, sentence_transformers, fastembed_onnx, multiview_finetuned, or hash_fallback",
     )
     fit_summary: str
 
@@ -48,6 +48,7 @@ class SemanticEmbeddingEngine:
     Configurable dense semantic encoder supporting:
     - EMBEDDING_BACKEND=bert -> BertEncoder (bert-base-uncased, 768-d mean pooled)
     - EMBEDDING_BACKEND=minilm -> SentenceTransformer (all-MiniLM-L6-v2, 384-d)
+    - EMBEDDING_BACKEND=fastembed -> ONNX MiniLM via FastEmbed (384-d, no PyTorch)
     - EMBEDDING_BACKEND=finetuned -> Multiview checkpoint (falls back to bert if missing)
     Falls back cleanly to deterministic n-gram feature hashing (hash_fallback) with WARNING logs.
     """
@@ -65,6 +66,7 @@ class SemanticEmbeddingEngine:
         )
         self.dim = 768 if self.backend in {"bert", "finetuned"} else 384
         self.model = None
+        self.fastembed_model = None
         self.bert_encoder = None
         self.multiview_service = None
         self.is_fallback = True
@@ -96,6 +98,10 @@ class SemanticEmbeddingEngine:
             self._try_load_bert()
             return
 
+        if self.backend == "fastembed":
+            self._try_load_fastembed()
+            return
+
         if self.backend == "minilm":
             try:
                 from sentence_transformers import SentenceTransformer
@@ -125,12 +131,45 @@ class SemanticEmbeddingEngine:
                 f"Unknown EMBEDDING_BACKEND '{self.backend}'; using hash_fallback."
             )
 
+        self._activate_hash_fallback()
+
+    def _activate_hash_fallback(self) -> None:
+        """Release optional encoders and expose the deterministic fallback state."""
         self.model = None
+        self.fastembed_model = None
         self.bert_encoder = None
         self.multiview_service = None
         self.dim = 384
         self.is_fallback = True
         self.embedding_source = "hash_fallback"
+
+    def _try_load_fastembed(self) -> None:
+        """Load the Torch-free ONNX MiniLM encoder used by constrained deployments."""
+        try:
+            from fastembed import TextEmbedding
+
+            self.fastembed_model = TextEmbedding(
+                model_name=self.model_name,
+                cache_dir=settings.FASTEMBED_CACHE_DIR,
+                threads=settings.FASTEMBED_THREADS,
+            )
+            self.dim = int(getattr(self.fastembed_model, "embedding_size", 384) or 384)
+            self.is_fallback = False
+            self.embedding_source = "fastembed_onnx"
+            logger.info("Loaded FastEmbed ONNX model: %s", self.model_name)
+        except Exception as exc:
+            if not self.allow_fallback:
+                raise RuntimeError(
+                    f"FastEmbed model '{self.model_name}' unavailable ({exc}) and "
+                    "ALLOW_EMBEDDING_FALLBACK=False; refusing silent hash fallback."
+                ) from exc
+            logger.warning(
+                "FastEmbed model '%s' unavailable (%s). Falling back to deterministic "
+                "384-d n-gram hash projection (hash_fallback).",
+                self.model_name,
+                exc,
+            )
+            self._activate_hash_fallback()
 
     def _try_load_bert(self):
         try:
@@ -150,10 +189,7 @@ class SemanticEmbeddingEngine:
                 f"BertEncoder unavailable ({e}). "
                 "Falling back to deterministic 384-d n-gram hash projection (hash_fallback)."
             )
-            self.bert_encoder = None
-            self.dim = 384
-            self.is_fallback = True
-            self.embedding_source = "hash_fallback"
+            self._activate_hash_fallback()
 
     def embed_text_with_source(self, text: str) -> tuple[np.ndarray, str]:
         """Returns normalized dense vector alongside actual embedding source."""
@@ -188,6 +224,25 @@ class SemanticEmbeddingEngine:
                 logger.warning(
                     f"SentenceTransformer encoding failed ({exc}); falling back to hash_fallback."
                 )
+
+        if self.fastembed_model is not None:
+            try:
+                embedding = np.asarray(
+                    next(iter(self.fastembed_model.embed([text]))), dtype=np.float32
+                ).reshape(-1)
+                if embedding.shape != (self.dim,):
+                    raise ValueError(
+                        f"FastEmbed returned {embedding.shape[0]} dimensions; expected {self.dim}."
+                    )
+                norm = float(np.linalg.norm(embedding))
+                if not np.isfinite(norm) or norm == 0.0:
+                    raise ValueError("FastEmbed returned a non-finite or zero vector.")
+                return (embedding / norm).astype(np.float32), "fastembed_onnx"
+            except Exception as exc:
+                if not self.allow_fallback:
+                    raise RuntimeError(f"FastEmbed encoding failed ({exc}).") from exc
+                logger.warning("FastEmbed encoding failed (%s); falling back to hash_fallback.", exc)
+                self._activate_hash_fallback()
 
         if not self.allow_fallback:
             raise RuntimeError("No semantic encoder loaded and ALLOW_EMBEDDING_FALLBACK=False.")
