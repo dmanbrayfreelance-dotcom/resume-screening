@@ -99,6 +99,17 @@ class FairnessAuditorService:
         if hasattr(multimodal, "model_dump"):
             multimodal = multimodal.model_dump()
 
+        has_multimodal = bool(
+            multimodal and multimodal.get("analysis_mode") not in (None, "text_only")
+        )
+        sanitized_multimodal: Dict[str, Any] = {}
+        if has_multimodal:
+            for key in ("speaking_pace", "words_per_minute", "sentiment_label", "confidence_score", "presentation_score"):
+                if multimodal.get(key) is not None:
+                    sanitized_multimodal[key] = multimodal[key]
+        else:
+            sanitized_multimodal = {"analysis_mode": "text_only"}
+
         return AnonymizedCandidateView(
             anonymous_id=anon_id,
             original_candidate_id=raw_id,
@@ -106,12 +117,7 @@ class FairnessAuditorService:
             skills=candidate_data.get("skills", []),
             experience_highlights=exp_sanitized,
             education_highlights=edu_sanitized,
-            multimodal_metrics={
-                "speaking_pace": multimodal.get("speaking_pace", "optimal"),
-                "words_per_minute": multimodal.get("words_per_minute", 135.0),
-                "sentiment_label": multimodal.get("sentiment_label", "POSITIVE"),
-                "confidence_score": multimodal.get("confidence_score", 90.0),
-            },
+            multimodal_metrics=sanitized_multimodal,
         )
 
     def audit_batch_distribution(

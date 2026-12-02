@@ -10,27 +10,32 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
 
   if (!candidate) return null;
 
-  const evaluation =
-    candidate.evaluations?.[0] || ({
-      overall_fit_score: 75.0, recommendation: "Review", is_advisory_only: true,
-      component_breakdown: {},
-      skill_gap: { matched_skills: [], missing_required_skills: [], missing_preferred_skills: [], coverage_pct: 0, recommendations: [] },
-      claim_verification: { credibility_score: 85.0, aligned: [], mentioned_only_in_video: [], mentioned_only_in_resume: [], potential_discrepancy: [], recruiter_notes: [] },
-      strengths: [], areas_for_probing: [], recruiter_executive_summary: "",
-      evaluated_at: new Date().toISOString(),
-    });
+  const evaluation = candidate.evaluations?.[0] || null;
+  const hasEvaluation = evaluation !== null;
+  const evalData = evaluation || {
+    overall_fit_score: null,
+    recommendation: "Unavailable",
+    is_advisory_only: true,
+    component_breakdown: {},
+    skill_gap: { matched_skills: [], missing_required_skills: [], missing_preferred_skills: [], coverage_pct: 0, recommendations: [] },
+    claim_verification: null,
+    strengths: [],
+    areas_for_probing: [],
+    recruiter_executive_summary: "",
+  };
 
   const multimodal = candidate.multimodal_analysis || {};
-  const claims = evaluation.claim_verification || { credibility_score: 0, aligned: [], mentioned_only_in_video: [], mentioned_only_in_resume: [], potential_discrepancy: [], recruiter_notes: [] };
+  const claims = evalData.claim_verification || null;
 
   const getScoreBadge = (score) => {
+    if (score === null || score === undefined) return { bg: "bg-slate-100 border-slate-200 text-slate-600", label: "Unavailable" };
     if (score >= 85) return { bg: "bg-gradient-to-b from-[#EF8A62]/10 to-[#EF8A62]/5 border-[#EF8A62]/40 text-[#c8603a]", label: "Strong Hire" };
     if (score >= 70) return { bg: "bg-gradient-to-b from-[#67A9CF]/10 to-[#67A9CF]/5 border-[#67A9CF]/40 text-[#3f7fa0]", label: "Hire" };
     if (score >= 55) return { bg: "bg-amber-50 border-amber-300 text-amber-700", label: "Review" };
     return { bg: "bg-rose-50 border-rose-300 text-rose-700", label: "Hold" };
   };
 
-  const badge = getScoreBadge(evaluation.overall_fit_score);
+  const badge = getScoreBadge(evalData.overall_fit_score);
 
   const tabs = [
     { id: "scorecard", label: "Scorecard", icon: Award },
@@ -54,14 +59,14 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-semibold">
                 {candidate.status || "screened"}
               </span>
-              {evaluation.similarity_score !== undefined && (
+              {evalData.similarity_score !== undefined && (
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#67A9CF]/10 text-[#3f7fa0] border border-[#67A9CF]/30 font-bold">
-                  cos: {Number(evaluation.similarity_score).toFixed(4)}
+                  cos: {Number(evalData.similarity_score).toFixed(4)}
                 </span>
               )}
-              {evaluation.embedding_source && (
+              {evalData.embedding_source && (
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                  {evaluation.embedding_source}
+                  {evalData.embedding_source}
                 </span>
               )}
             </div>
@@ -75,8 +80,10 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
 
           <div className="flex items-center space-x-3 shrink-0 ml-4">
             <div className={`px-4 py-2 rounded-xl border text-center font-black ${badge.bg}`}>
-              <div className="text-lg">{evaluation.overall_fit_score}%</div>
-              <div className="text-[9px] font-bold uppercase tracking-widest mt-0.5">{evaluation.recommendation}</div>
+              <div className="text-lg">
+                {hasEvaluation && evalData.overall_fit_score !== null ? `${evalData.overall_fit_score}%` : "N/A"}
+              </div>
+              <div className="text-[9px] font-bold uppercase tracking-widest mt-0.5">{evalData.recommendation}</div>
             </div>
             <button onClick={onClose} className="p-2.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition">
               <X className="w-5 h-5" />
@@ -111,66 +118,75 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
           {/* SCORECARD */}
           {activeTab === "scorecard" && (
             <div className="space-y-5">
-              {evaluation.recruiter_executive_summary && (
-                <div className="p-4 rounded-xl bg-gradient-to-br from-[#EF8A62]/8 to-[#EF8A62]/3 border border-[#EF8A62]/20 space-y-2">
-                  <div className="font-bold text-[#c8603a] flex items-center space-x-1.5 text-sm">
-                    <Sparkles className="w-3.5 h-3.5 text-[#EF8A62]" />
-                    <span>Recruiter Executive Summary</span>
-                  </div>
-                  <p className="text-slate-700 leading-relaxed">{evaluation.recruiter_executive_summary}</p>
+              {!hasEvaluation ? (
+                <div className="p-6 bg-[#F7F7F7] border border-dashed border-slate-200 rounded-xl text-center text-slate-500 space-y-1.5">
+                  <div className="font-bold text-slate-700">Evaluation Data Unavailable</div>
+                  <p className="text-[11px]">No evaluation scorecard has been recorded for this candidate yet.</p>
                 </div>
-              )}
-
-              <div className="space-y-3">
-                <h4 className="font-bold text-slate-900 text-sm">Transparent Multi-Factor Breakdown</h4>
-                {Object.entries(evaluation.component_breakdown || {}).map(([key, comp]) => (
-                  <div key={key} className="bg-[#F7F7F7] border border-slate-200/80 p-4 rounded-xl space-y-2 hover:border-slate-300 transition">
-                    <div className="flex justify-between items-center">
-                      <div>
-                        <span className="font-bold text-slate-900">{comp.name}</span>
-                        <span className="ml-2 text-[10px] text-slate-400 font-medium">Weight {Math.round(comp.weight * 100)}%</span>
+              ) : (
+                <>
+                  {evalData.recruiter_executive_summary && (
+                    <div className="p-4 rounded-xl bg-gradient-to-br from-[#EF8A62]/8 to-[#EF8A62]/3 border border-[#EF8A62]/20 space-y-2">
+                      <div className="font-bold text-[#c8603a] flex items-center space-x-1.5 text-sm">
+                        <Sparkles className="w-3.5 h-3.5 text-[#EF8A62]" />
+                        <span>Recruiter Executive Summary</span>
                       </div>
-                      <span className="font-black text-[#67A9CF] text-sm">{comp.raw_score}%</span>
+                      <p className="text-slate-700 leading-relaxed">{evalData.recruiter_executive_summary}</p>
                     </div>
-                    <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                      <div className="progress-coral h-full rounded-full transition-all duration-500"
-                        style={{ width: `${Math.min(100, comp.raw_score)}%` }} />
-                    </div>
-                    <p className="text-[11px] text-slate-400">{comp.details}</p>
-                  </div>
-                ))}
-              </div>
+                  )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-gradient-to-br from-[#67A9CF]/8 to-[#67A9CF]/3 border border-[#67A9CF]/20 p-4 rounded-xl space-y-3">
-                  <div className="font-bold text-[#3f7fa0] flex items-center space-x-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#67A9CF]" />
-                    <span>Top Strengths</span>
+                  <div className="space-y-3">
+                    <h4 className="font-bold text-slate-900 text-sm">Transparent Multi-Factor Breakdown</h4>
+                    {Object.entries(evalData.component_breakdown || {}).map(([key, comp]) => (
+                      <div key={key} className="bg-[#F7F7F7] border border-slate-200/80 p-4 rounded-xl space-y-2 hover:border-slate-300 transition">
+                        <div className="flex justify-between items-center">
+                          <div>
+                            <span className="font-bold text-slate-900">{comp.name}</span>
+                            <span className="ml-2 text-[10px] text-slate-400 font-medium">Weight {Math.round(comp.weight * 100)}%</span>
+                          </div>
+                          <span className="font-black text-[#67A9CF] text-sm">{comp.raw_score}%</span>
+                        </div>
+                        <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                          <div className="progress-coral h-full rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, comp.raw_score)}%` }} />
+                        </div>
+                        <p className="text-[11px] text-slate-400">{comp.details}</p>
+                      </div>
+                    ))}
                   </div>
-                  <ul className="space-y-1.5 text-slate-700">
-                    {(evaluation.strengths || []).map((s, idx) => <li key={idx} className="flex items-start space-x-1.5"><span className="text-[#67A9CF] font-bold">•</span><span>{s}</span></li>)}
-                  </ul>
-                </div>
-                <div className="bg-gradient-to-br from-[#EF8A62]/8 to-[#EF8A62]/3 border border-[#EF8A62]/20 p-4 rounded-xl space-y-3">
-                  <div className="font-bold text-[#c8603a] flex items-center space-x-1.5">
-                    <Lightbulb className="w-3.5 h-3.5 text-[#EF8A62]" />
-                    <span>Interview Probing Areas</span>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-gradient-to-br from-[#67A9CF]/8 to-[#67A9CF]/3 border border-[#67A9CF]/20 p-4 rounded-xl space-y-3">
+                      <div className="font-bold text-[#3f7fa0] flex items-center space-x-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#67A9CF]" />
+                        <span>Top Strengths</span>
+                      </div>
+                      <ul className="space-y-1.5 text-slate-700">
+                        {(evalData.strengths || []).map((s, idx) => <li key={idx} className="flex items-start space-x-1.5"><span className="text-[#67A9CF] font-bold">•</span><span>{s}</span></li>)}
+                      </ul>
+                    </div>
+                    <div className="bg-gradient-to-br from-[#EF8A62]/8 to-[#EF8A62]/3 border border-[#EF8A62]/20 p-4 rounded-xl space-y-3">
+                      <div className="font-bold text-[#c8603a] flex items-center space-x-1.5">
+                        <Lightbulb className="w-3.5 h-3.5 text-[#EF8A62]" />
+                        <span>Interview Probing Areas</span>
+                      </div>
+                      <ul className="space-y-1.5 text-slate-700">
+                        {(evalData.areas_for_probing || []).map((p, idx) => <li key={idx} className="flex items-start space-x-1.5"><span className="text-[#EF8A62] font-bold">•</span><span>{p}</span></li>)}
+                      </ul>
+                    </div>
                   </div>
-                  <ul className="space-y-1.5 text-slate-700">
-                    {(evaluation.areas_for_probing || []).map((p, idx) => <li key={idx} className="flex items-start space-x-1.5"><span className="text-[#EF8A62] font-bold">•</span><span>{p}</span></li>)}
-                  </ul>
-                </div>
-              </div>
+                </>
+              )}
             </div>
           )}
 
           {/* SKILL GAP */}
           {activeTab === "skills" && (
             <div className="space-y-5">
-              <SkillGapChart evaluation={evaluation} />
+              <SkillGapChart evaluation={evalData} />
               <div className="space-y-3">
                 <h4 className="font-bold text-slate-900 text-sm">Actionable Upskilling Recommendations</h4>
-                {(evaluation.skill_gap?.recommendations || []).map((rec, idx) => (
+                {(evalData.skill_gap?.recommendations || []).map((rec, idx) => (
                   <div key={idx} className="p-3.5 bg-[#F7F7F7] border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-[#EF8A62]/30 transition">
                     <Lightbulb className="w-4 h-4 text-[#EF8A62] shrink-0 mt-0.5" />
                     <span className="text-slate-700">{rec}</span>
@@ -183,7 +199,7 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
           {/* MULTIMODAL */}
           {activeTab === "multimodal" && (
             <div className="space-y-5">
-              {multimodal.analysis_mode === "text_only" || evaluation.has_multimodal === false ? (
+              {multimodal.analysis_mode === "text_only" || evalData.has_multimodal === false ? (
                 <div className="p-6 bg-[#F7F7F7] border border-dashed border-slate-200 rounded-xl text-center text-slate-500 space-y-1.5">
                   <div className="font-bold text-slate-700">Text-Only Resume Submission</div>
                   <p className="text-[11px]">
@@ -225,7 +241,7 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
           {/* CLAIMS */}
           {activeTab === "claims" && (
             <div className="space-y-5">
-              {!evaluation.claim_verification ? (
+              {!evalData.claim_verification ? (
                 <div className="p-6 bg-[#F7F7F7] border border-dashed border-slate-200 rounded-xl text-center text-slate-500 space-y-1.5">
                   <div className="font-bold text-slate-700">Cross-Modal Verification Not Applicable</div>
                   <p className="text-[11px]">
@@ -294,7 +310,7 @@ export const CandidateDrawer = ({ candidate, onClose }) => {
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
                   All PII scrubbed · Anonymous ID:{" "}
-                  <strong className="text-slate-900 font-mono">{candidate.anonymized_view?.anonymous_id || "ANON-001"}</strong>.
+                  <strong className="text-slate-900 font-mono">{candidate.anonymized_view?.anonymous_id || "Unavailable"}</strong>.
                   Gender pronouns and older graduation dates neutralized.
                 </p>
               </div>

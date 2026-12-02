@@ -12,16 +12,18 @@ All numbers in Sections 1–4 below were generated reproducibly by scripts in `e
 
 | Model / System | MAP (mean ± std) | nDCG@10 | P@1 | P@3 | P@5 | F1 (thr tuned) | Accuracy | IEEE Paper (published, different dataset — **not directly comparable**) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| `bm25` (`rank-bm25`) | `0.9245 ± 0.0186` | `0.9888 ± 0.0029` | `1.0000` | `1.0000` | `0.8200` | `0.8224 ± 0.0358` | `0.7680` | `0.365 ± 0.015` MAP / `0.608 ± 0.011` nDCG@10 (Authors' IT); `0.787` MAP (RJDB) |
-| `tfidf_cosine` (`sklearn`) | `0.8968 ± 0.0185` | `0.9845 ± 0.0029` | `1.0000` | `1.0000` | `0.7400` | `0.8452 ± 0.0106` | `0.7800` | Not reported (paper uses BM25 / ConFit) |
-| `word2vec_cosine` (Skip-Gram) | `0.9902 ± 0.0082` | `0.9940 ± 0.0057` | `1.0000` | `1.0000` | `0.9760` | `0.8762 ± 0.0160` | `0.8300` | Not reported |
+| `bm25` (`rank-bm25`) | `0.9214 ± 0.0153` | `0.9882 ± 0.0024` | `1.0000` | `1.0000` | `0.8160` | `0.8231 ± 0.0358` | `0.7700` | `0.365 ± 0.015` MAP / `0.608 ± 0.011` nDCG@10 (Authors' IT); `0.787` MAP (RJDB) |
+| `tfidf_cosine` (`sklearn`) | `0.8972 ± 0.0195` | `0.9845 ± 0.0031` | `1.0000` | `1.0000` | `0.7320` | `0.8440 ± 0.0094` | `0.7780` | Not reported (paper uses BM25 / ConFit) |
+| `word2vec_cosine` (Skip-Gram) | `0.9906 ± 0.0087` | `0.9951 ± 0.0068` | `1.0000` | `1.0000` | `0.9800` | `0.8641 ± 0.0308` | `0.8100` | Not reported |
 | `bert_base_uncased` (zero-shot) | `0.9606 ± 0.0104` | `0.9776 ± 0.0178` | `0.9800` | `0.9867` | `0.9440` | `0.8546 ± 0.0436` | `0.8180` | Not reported standalone |
 | `minilm_l6_v2` (zero-shot) | `0.9808 ± 0.0076` | `0.9879 ± 0.0100` | `1.0000` | `1.0000` | `0.9720` | **`0.8743 ± 0.0213`** | **`0.8560`** | Lightweight distilled deployment alternative |
-| **`multiview_full` (Ours, cached BERT fields + Transformer agg)** | **`0.9834 ± 0.0231`** | `0.9332 ± 0.0262` | **`1.0000`** | `0.9867` | **`0.9800`** | `0.8294 ± 0.0509` | `0.8260` | **`0.852 ± 0.012` MAP / `0.922 ± 0.008` nDCG@10 / `0.834` P@1** (Authors' IT); `0.892 ± 0.009` MAP (RJDB) |
+| `multiview_full` *(UNVERIFIED — checkpoint missing)* | `0.9834 ± 0.0231` | `0.9332 ± 0.0262` | `1.0000` | `0.9867` | `0.9800` | `0.8294 ± 0.0509` | `0.8260` | **`0.852 ± 0.058` MAP / `0.922 ± 0.062` nDCG@10 / `0.834 ± 0.064` P@1** (Authors' IT); `0.892 ± 0.009` MAP (RJDB) |
+
+> **Verification Provenance Note:** All five baseline rows (`bm25`, `tfidf_cosine`, `word2vec_cosine`, `bert_base_uncased`, `minilm_l6_v2`) were freshly reproduced via `experiments/run_baselines.py --full` (`results/baselines.json`). The `multiview_full` row and Section 2 ablation numbers reflect pre-existing saved experiment JSONs (`results/multiview.json`, `results/ablation.json`) whose trained checkpoint (`models/multiview/multiview_best.pt`) and training logs are absent from the repository; they are preserved as **UNVERIFIED** optional experimental artifacts.
 
 ### Key Analytical Takeaways
-1. **Multiview Contrastive Training vs Zero-Shot `bert-base-uncased`:** On our benchmark, adding multi-field decomposition (`summary, skills, experience, education`), learnable role-aware field embeddings, hierarchical Transformer aggregation, InfoNCE loss, BM25 hard negatives, and paraphrase alignment improved **`MAP` from `0.9606` -> `0.9834` (+`0.0228`)**, **`P@1` from `0.9800` -> `1.0000`**, **`P@5` from `0.9440` -> `0.9800`**, and **`Accuracy` from `0.8180` -> `0.8260`**.
-2. **Why `word2vec_cosine` and `minilm_l6_v2` Score Strongly on Synthetic Templates:** Because the synthetic 500-resume corpus uses controlled vocabulary patterns per role, training a fold-specific Skip-Gram Word2Vec encoder captures domain co-occurrences tightly (`MAP 0.9902`). Meanwhile `all-MiniLM-L6-v2` was pre-trained on massive contrastive sentence-similarity pairs and therefore outperforms raw zero-shot `bert-base-uncased` on sentence-level cosine ranking (`MAP 0.9808`, `F1 0.8743`, `Acc 0.8560`) at 6× lower CPU latency.
+1. **Experimental Multiview Model vs Zero-Shot `bert-base-uncased`:** In the saved (unverified checkpoint) `results/multiview.json` artifact, adding multi-field decomposition (`summary, skills, experience, education`), learnable role-aware field embeddings, hierarchical Transformer aggregation, InfoNCE loss, BM25 hard negatives, and paraphrase alignment recorded **`MAP` from `0.9606` -> `0.9834` (+`0.0228`)**, **`P@1` from `0.9800` -> `1.0000`**, **`P@5` from `0.9440` -> `0.9800`**, and **`Accuracy` from `0.8180` -> `0.8260`**.
+2. **Why `word2vec_cosine` and `minilm_l6_v2` Score Strongly on Synthetic Templates:** Because the synthetic 500-resume corpus uses controlled vocabulary patterns per role, training a fold-specific Skip-Gram Word2Vec encoder captures domain co-occurrences tightly (`MAP 0.9906`). Meanwhile `all-MiniLM-L6-v2` was pre-trained on massive contrastive sentence-similarity pairs and therefore outperforms raw zero-shot `bert-base-uncased` on sentence-level cosine ranking (`MAP 0.9808`, `F1 0.8743`, `Acc 0.8560`) at 7× lower amortized CPU latency.
 3. **Why Binary F1 (`0.8294`) Trails Zero-Shot BERT (`0.8546`) Slightly:** With frozen BERT representations on CPU (as opposed to unfreezing BERT top layers via `--finetune-backbone` on GPU), contrastive temperature scaling ($\tau = 0.1$) sharpens top ranking separation (`MAP 0.9834`, `Precision 0.9891`) while compressing positive/partial boundary margins, lowering recall (`0.7200` vs `0.8967`).
 
 ---
@@ -70,8 +72,8 @@ All numbers in Sections 1–4 below were generated reproducibly by scripts in `e
 
 | Backend | Mean (`sec / resume`) | `std (s)` | Peak Traced Object Mem (MB) | Device | Notes |
 |---|---:|---:|---:|---|---|
-| `bm25` | `0.0108` | `0.0032` | `0.02` | `cpu` | Lexical BM25 tokenization + scoring |
-| `tfidf` | `0.0167` | `0.0041` | `0.03` | `cpu` | `TfidfVectorizer` transform + cosine |
-| `minilm` | `0.1013` | `0.0101` | `0.04` | `cpu` | 384-d `all-MiniLM-L6-v2` (fastest neural) |
-| `bert` | `0.6801` | `0.4713` | `0.03` | `cpu` | 768-d `bert-base-uncased` mean-pooled |
-| `finetuned` | `0.7842` | `0.1700` | `0.03` | `cpu` | Multi-field split + BERT per field + Transformer agg |
+| `bm25` | `0.0100` | `0.0020` | `0.02` | `cpu` | Lexical BM25 tokenization + scoring |
+| `tfidf` | `0.0165` | `0.0015` | `0.04` | `cpu` | `TfidfVectorizer` transform + cosine |
+| `minilm` | `0.2161` | `0.0162` | `0.08` | `cpu` | 384-d `all-MiniLM-L6-v2` (fastest neural; `0.0861 s` amortized in fold eval) |
+| `bert` | `0.7964` | `0.0768` | `0.08` | `cpu` | 768-d `bert-base-uncased` mean-pooled (`0.6267 s` amortized in fold eval) |
+| `finetuned` | `N/A` | `—` | `—` | `cpu` | `checkpoint_missing` (`models/multiview/multiview_best.pt` not present) |

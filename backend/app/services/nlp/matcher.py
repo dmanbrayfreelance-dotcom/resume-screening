@@ -56,9 +56,13 @@ class SemanticEmbeddingEngine:
         self,
         model_name: Optional[str] = None,
         backend: Optional[str] = None,
+        allow_fallback: Optional[bool] = None,
     ):
-        self.backend = (backend or settings.EMBEDDING_BACKEND or "minilm").strip().lower()
+        self.backend = (backend or settings.EMBEDDING_BACKEND or "bert").strip().lower()
         self.model_name = model_name or settings.EMBEDDING_MODEL_NAME
+        self.allow_fallback = (
+            settings.ALLOW_EMBEDDING_FALLBACK if allow_fallback is None else bool(allow_fallback)
+        )
         self.dim = 768 if self.backend in {"bert", "finetuned"} else 384
         self.model = None
         self.bert_encoder = None
@@ -103,11 +107,20 @@ class SemanticEmbeddingEngine:
                 logger.info(f"Loaded sentence-transformers model: {self.model_name}")
                 return
             except Exception as e:
+                if not self.allow_fallback:
+                    raise RuntimeError(
+                        f"Semantic model '{self.model_name}' unavailable ({e}) and "
+                        "ALLOW_EMBEDDING_FALLBACK=False; refusing silent hash fallback."
+                    ) from e
                 logger.warning(
                     f"Semantic model '{self.model_name}' unavailable ({e}). "
                     "Falling back to deterministic 384-d n-gram hash projection (hash_fallback)."
                 )
         else:
+            if not self.allow_fallback:
+                raise RuntimeError(
+                    f"Unknown EMBEDDING_BACKEND '{self.backend}' and ALLOW_EMBEDDING_FALLBACK=False."
+                )
             logger.warning(
                 f"Unknown EMBEDDING_BACKEND '{self.backend}'; using hash_fallback."
             )
@@ -128,6 +141,11 @@ class SemanticEmbeddingEngine:
             self.is_fallback = False
             self.embedding_source = "bert_base_uncased"
         except Exception as e:
+            if not self.allow_fallback:
+                raise RuntimeError(
+                    f"Requested BERT encoder ('bert-base-uncased') unavailable ({e}) and "
+                    "ALLOW_EMBEDDING_FALLBACK=False; refusing silent hash fallback."
+                ) from e
             logger.warning(
                 f"BertEncoder unavailable ({e}). "
                 "Falling back to deterministic 384-d n-gram hash projection (hash_fallback)."
@@ -147,6 +165,8 @@ class SemanticEmbeddingEngine:
                 emb = self.multiview_service.encode_text(text)
                 return emb.astype(np.float32), self.embedding_source
             except Exception as exc:
+                if not self.allow_fallback:
+                    raise RuntimeError(f"Multiview encoding failed ({exc}).") from exc
                 logger.warning(f"Multiview encoding failed ({exc}); using hash_fallback.")
 
         if self.bert_encoder is not None:
@@ -154,6 +174,8 @@ class SemanticEmbeddingEngine:
                 emb = self.bert_encoder.encode(text)
                 return emb.astype(np.float32), self.embedding_source
             except Exception as exc:
+                if not self.allow_fallback:
+                    raise RuntimeError(f"BertEncoder encoding failed ({exc}).") from exc
                 logger.warning(f"BertEncoder encoding failed ({exc}); using hash_fallback.")
 
         if self.model is not None:
@@ -161,10 +183,14 @@ class SemanticEmbeddingEngine:
                 emb = self.model.encode(text, convert_to_numpy=True, normalize_embeddings=True)
                 return emb.astype(np.float32), "sentence_transformers"
             except Exception as exc:
+                if not self.allow_fallback:
+                    raise RuntimeError(f"SentenceTransformer encoding failed ({exc}).") from exc
                 logger.warning(
                     f"SentenceTransformer encoding failed ({exc}); falling back to hash_fallback."
                 )
 
+        if not self.allow_fallback:
+            raise RuntimeError("No semantic encoder loaded and ALLOW_EMBEDDING_FALLBACK=False.")
         return self._deterministic_hash_embedding(text), "hash_fallback"
 
     def embed_text(self, text: str) -> np.ndarray:

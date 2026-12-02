@@ -6,10 +6,11 @@ import sys
 import types
 from unittest.mock import MagicMock
 
-# Enforce offline mode before any backend/transformers imports occur
+# Enforce offline mode and allow explicit test-mode hash fallback before backend imports
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ["ALLOW_EMBEDDING_FALLBACK"] = "true"
 
 
 class _OfflineStubSentenceTransformer:

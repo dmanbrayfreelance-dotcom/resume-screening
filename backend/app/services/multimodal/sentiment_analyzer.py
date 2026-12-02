@@ -40,9 +40,9 @@ NEGATIONS = {"not", "never", "no", "hardly", "barely", "scarcely", "without", "r
 class SentimentAnalysisResult(BaseModel):
     label: str = Field(..., description="POSITIVE, NEUTRAL, or NEGATIVE")
     polarity_score: float = Field(..., ge=0.0, le=1.0, description="Normalized score 0.0 (negative) to 1.0 (positive)")
-    positive_prob: float = Field(..., ge=0.0, le=1.0)
-    neutral_prob: float = Field(..., ge=0.0, le=1.0)
-    negative_prob: float = Field(..., ge=0.0, le=1.0)
+    positive_prob: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    neutral_prob: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    negative_prob: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     confidence: float = Field(default=90.0, ge=0.0, le=100.0)
     model_source: str = Field(
         default="lexicon_deterministic_fallback",

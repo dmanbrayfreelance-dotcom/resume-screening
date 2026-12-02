@@ -362,6 +362,9 @@ async def evaluate_candidate(
             "filler_word_ratio": prosody_result.filler_word_ratio if prosody_result else None,
             "sentiment_label": sentiment_result.label if sentiment_result else None,
             "sentiment_score": sentiment_result.polarity_score if sentiment_result else None,
+            "sentiment_positive_prob": sentiment_result.positive_prob if sentiment_result else None,
+            "sentiment_neutral_prob": sentiment_result.neutral_prob if sentiment_result else None,
+            "sentiment_negative_prob": sentiment_result.negative_prob if sentiment_result else None,
             "presentation_score": prosody_result.overall_presentation_score if prosody_result else None,
             "vocal_energy_score": prosody_result.vocal_energy_score if prosody_result else None,
             "visual_engagement_score": prosody_result.visual_engagement_score if prosody_result else None,
@@ -477,10 +480,10 @@ async def rerank_candidates(job_id: str):
             if multimodal.get("sentiment_score") is not None:
                 sent_obj = SentimentAnalysisResult(
                     label=multimodal.get("sentiment_label", "NEUTRAL"),
-                    polarity_score=float(multimodal.get("sentiment_score", 0.5)),
-                    positive_prob=0.5,
-                    neutral_prob=0.25,
-                    negative_prob=0.25,
+                    polarity_score=float(multimodal["sentiment_score"]),
+                    positive_prob=multimodal.get("sentiment_positive_prob"),
+                    neutral_prob=multimodal.get("sentiment_neutral_prob"),
+                    negative_prob=multimodal.get("sentiment_negative_prob"),
                 )
             if multimodal.get("presentation_score") is not None:
                 pros_obj = ProsodyVisionResult(

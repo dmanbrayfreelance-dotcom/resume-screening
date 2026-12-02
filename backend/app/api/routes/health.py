@@ -11,6 +11,13 @@ async def health_check():
     """Returns application health, Atlas connectivity status, and active model modes."""
     fallback_active = is_fallback_active()
     engine = semantic_matcher.embedding_engine
+    backend_name = (settings.EMBEDDING_BACKEND or "bert").strip().lower()
+    if backend_name == "bert":
+        engine_model_name = "bert-base-uncased"
+    elif backend_name == "finetuned":
+        engine_model_name = settings.MULTIVIEW_CHECKPOINT_PATH
+    else:
+        engine_model_name = settings.EMBEDDING_MODEL_NAME
     return {
         "status": "healthy",
         "project_name": settings.PROJECT_NAME,
@@ -19,7 +26,7 @@ async def health_check():
         "active_models": {
             "whisper_asr": settings.WHISPER_MODEL_SIZE,
             "embedding_backend": settings.EMBEDDING_BACKEND,
-            "embedding_engine": settings.EMBEDDING_MODEL_NAME,
+            "embedding_engine": engine_model_name,
             "embedding_source": engine.embedding_source,
             "sentiment_analyzer": settings.SENTIMENT_MODEL_NAME,
         },

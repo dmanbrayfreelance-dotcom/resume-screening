@@ -72,13 +72,9 @@ def paraphrase_resume_fields(
     LLM paraphrasing is strictly opt-in (use_llm=True + OPENAI_API_KEY env var).
     """
     if use_llm:
-        api_key = os.getenv("OPENAI_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError(
-                "use_llm=True requested, but OPENAI_API_KEY is not set. "
-                "Using offline paraphrase augmentation requires use_llm=False."
-            )
-        logger.info("LLM paraphrase requested with OPENAI_API_KEY configured.")
+        raise NotImplementedError(
+            "LLM paraphrase generation is not implemented; set use_llm=False for deterministic synonym augmentation."
+        )
 
     rng = random.Random(seed)
     paraphrased: Dict[str, str] = {}

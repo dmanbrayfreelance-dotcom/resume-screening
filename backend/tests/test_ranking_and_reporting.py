@@ -188,6 +188,16 @@ def test_fairness_auditor_anonymization_and_batch_distribution():
     assert "Bias Protection" in anon_view.education_highlights[0]["institution"]
     assert "ADVISORY ONLY" in anon_view.advisory_notice
 
+    # Verify text-only candidate receives no fabricated multimodal metrics
+    text_only_anon = fairness_auditor.anonymize_for_review({
+        "candidate_id": "cand-text-only",
+        "summary": "Python backend engineer.",
+        "skills": ["Python"],
+        "multimodal_analysis": {"analysis_mode": "text_only"},
+    })
+    assert text_only_anon.multimodal_metrics == {"analysis_mode": "text_only"}
+    assert "words_per_minute" not in text_only_anon.multimodal_metrics
+
     # Batch statistical distribution test
     scores = [78.5, 82.0, 91.0, 68.0, 74.0, 88.0, 79.0, 85.0, 72.0, 95.0]
     batch_audit = fairness_auditor.audit_batch_distribution(scores)

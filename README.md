@@ -54,7 +54,7 @@ resume-screening/
 │       ├── multimodal/                # sentiment_analyzer.py, prosody_vision.py, claim_verifier.py
 │       ├── ranking/                   # hybrid_scorer.py, fairness_audit.py
 │       └── reporting/                 # exporter.py (mode-aware CSV / JSON export)
-├── backend/tests/                     # 7 offline test suites (44 passed, 1 OCR-binary skipped)
+├── backend/tests/                     # 7 offline test suites (45 passed, 1 OCR-binary skipped)
 ├── data/
 │   ├── generate_dataset.py            # Reproducible seed-42 500-resume x 50-JD generator
 │   ├── check_leakage.py               # Verifies 0 JD overlap & 500 unique resume hashes
@@ -107,7 +107,8 @@ Copy `.env.example` to `.env` if you want custom credentials or backend override
 Copy-Item .env.example .env
 ```
 Key settings in `.env`:
-- `EMBEDDING_BACKEND`: `minilm` (default fast CPU neural), `bert` (`bert-base-uncased` 768-d), or `finetuned` (uses `models/multiview/multiview_best.pt`, falling back to `bert` with a logged warning if absent).
+- `EMBEDDING_BACKEND`: `bert` (`bert-base-uncased` 768-d, default), `minilm` (optional fast 384-d CPU encoder), or `finetuned` (uses `models/multiview/multiview_best.pt`, logging a warning and falling back to `bert` if absent).
+- `ALLOW_EMBEDDING_FALLBACK`: `false` (default — refuses silent hash-based fallback when a Transformer backend cannot load; set `true` only for lean environments without `torch`/`transformers` such as Render 512 MB).
 - `MONGODB_URI`: Optional MongoDB Atlas URI (leave unset for zero-dependency offline JSON storage under `data/fallback_store/`).
 - `ADMIN_API_KEY`: Optional token guarding write & `DELETE` endpoints via `X-API-Key` or `Authorization: Bearer`.
 
@@ -129,7 +130,7 @@ Start Command: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $POR
 
 If Render defines `CORS_ORIGINS` as an environment variable, include `https://resume-screening-frontend-nine.vercel.app` in its JSON array.
 
-The Render dependency profile intentionally excludes `requirements-ml.txt`: the 512 MB instance uses the API's deterministic hash-embedding, lexicon-sentiment, and fixture fallbacks. Install `requirements-ml.txt` locally when you need the optional Torch/Transformer-based experiments or models.
+The Render dependency profile intentionally excludes `requirements-ml.txt`: set `ALLOW_EMBEDDING_FALLBACK=true` on the 512 MB instance so the API intentionally enables its deterministic hash-embedding, lexicon-sentiment, and fixture fallbacks. Install `requirements-ml.txt` locally to run the default `bert-base-uncased` pipeline and experiments.
 
 ---
 
@@ -158,8 +159,8 @@ On Google Colab T4 GPU, open [experiments/train_colab.ipynb](experiments/train_c
 
 Start backend and frontend (two terminals from repository root):
 ```powershell
-# Terminal 1 — FastAPI backend (port 8000)
-$env:HF_HUB_OFFLINE="1"; $env:EMBEDDING_BACKEND="finetuned"
+# Terminal 1 — FastAPI backend (port 8000, uses default EMBEDDING_BACKEND=bert)
+$env:HF_HUB_OFFLINE="1"
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 
 # Terminal 2 — React / Vite dev studio (port 5173, proxies /api -> 8000)
@@ -168,7 +169,7 @@ Set-Location frontend; npm run dev -- --host 127.0.0.1 --port 5173
 - Web Studio: `http://127.0.0.1:5173/` (see **Experiment Results** tab for live charts from `results/*.json`)
 - OpenAPI Swagger Docs: `http://127.0.0.1:8000/docs`
 
-Run the offline automated test suite (`44 passed, 1 skipped` in ~45s):
+Run the offline automated test suite (`45 passed, 1 skipped` in ~32s):
 ```powershell
 python -m pytest backend/tests -v
 ```
@@ -181,12 +182,12 @@ Evaluated under **5-fold GroupKFold by `jd_id`** on our **500-resume × 50-JD** 
 
 | Model | MAP (mean ± std) | nDCG@10 | P@1 | F1 (thr tuned) | Accuracy | CPU Latency (`s/res`) | IEEE Paper (published, different dataset — not directly comparable) |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `bm25` | `0.9245 ± 0.0186` | `0.9888` | `1.0000` | `0.8224 ± 0.0358` | `0.7680` | `0.0108` | `0.365` MAP (Authors' IT); `0.787` (RJDB) |
-| `tfidf_cosine` | `0.8968 ± 0.0185` | `0.9845` | `1.0000` | `0.8452 ± 0.0106` | `0.7800` | `0.0167` | Not reported |
-| `word2vec_cosine` | `0.9902 ± 0.0082` | `0.9940` | `1.0000` | `0.8762 ± 0.0160` | `0.8300` | `0.1749` (fold eval) | Not reported |
-| `bert_base_uncased` | `0.9606 ± 0.0104` | `0.9776` | `0.9800` | `0.8546 ± 0.0436` | `0.8180` | `0.6801` | Not reported standalone |
-| `minilm_l6_v2` | `0.9808 ± 0.0076` | `0.9879` | `1.0000` | **`0.8743 ± 0.0213`** | **`0.8560`** | **`0.1013`** | Distilled CPU deployment choice |
-| **`multiview_full`** | **`0.9834 ± 0.0231`** | `0.9332` | **`1.0000`** | `0.8294 ± 0.0509` | `0.8260` | `0.7842` | **`0.852 ± 0.012` MAP / `0.922` nDCG@10** (IT); `0.892` MAP (RJDB) |
+| `bm25` | `0.9214 ± 0.0153` | `0.9882` | `1.0000` | `0.8231 ± 0.0358` | `0.7700` | `0.0100` | `0.365` MAP (Authors' IT); `0.787` (RJDB) |
+| `tfidf_cosine` | `0.8972 ± 0.0195` | `0.9845` | `1.0000` | `0.8440 ± 0.0094` | `0.7780` | `0.0165` | Not reported |
+| `word2vec_cosine` | `0.9906 ± 0.0087` | `0.9951` | `1.0000` | `0.8641 ± 0.0308` | `0.8100` | `0.1693` (fold eval) | Not reported |
+| `bert_base_uncased` | `0.9606 ± 0.0104` | `0.9776` | `0.9800` | `0.8546 ± 0.0436` | `0.8180` | `0.7964` (`0.6267` fold eval) | Not reported standalone |
+| `minilm_l6_v2` | `0.9808 ± 0.0076` | `0.9879` | `1.0000` | **`0.8743 ± 0.0213`** | **`0.8560`** | **`0.2161`** (`0.0861` fold eval) | Distilled CPU deployment choice |
+| `multiview_full` *(UNVERIFIED — checkpoint missing)* | `0.9834 ± 0.0231` | `0.9332` | `1.0000` | `0.8294 ± 0.0509` | `0.8260` | `N/A` (checkpoint absent) | **`0.852 ± 0.058` MAP / `0.922 ± 0.062` nDCG@10** (IT); `0.892` MAP (RJDB) |
 
 ### Key Documentation & Submission Package Links
 - **Complete Benchmark & Ablation Tables:** [docs/RESULTS.md](docs/RESULTS.md)

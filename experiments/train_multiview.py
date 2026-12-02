@@ -289,13 +289,16 @@ def _run_cached_fold(
             if use_hard_negatives and hard_map:
                 h_k = int(cfg["hard_negatives_k"])
                 flat_negs: List[str] = []
+                valid_hard = True
                 for jid in b_jids:
                     negs = hard_map.get(jid, [])[:h_k]
-                    while len(negs) < h_k:
-                        negs.append(b_rids[0])
+                    if len(negs) < h_k:
+                        valid_hard = False
+                        break
                     flat_negs.extend(negs)
-                neg_flat_vecs = _batch_agg(flat_negs, "res", res_id_tensor)
-                neg_tensor = neg_flat_vecs.view(len(batch), h_k, -1)
+                if valid_hard and len(flat_negs) == len(b_jids) * h_k:
+                    neg_flat_vecs = _batch_agg(flat_negs, "res", res_id_tensor)
+                    neg_tensor = neg_flat_vecs.view(len(batch), h_k, -1)
 
             loss, _, _ = multiview_contrastive_loss(
                 jd_vecs=jd_vecs,

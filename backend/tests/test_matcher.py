@@ -219,6 +219,14 @@ def test_finetuned_missing_checkpoint_logs_warning(monkeypatch, caplog):
     assert any("checkpoint unavailable" in r.message.lower() for r in caplog.records)
 
 
+def test_strict_bert_mode_refuses_silent_hash_fallback():
+    """When allow_fallback=False and BERT cannot load offline, raise RuntimeError explicitly."""
+    from backend.app.services.nlp.matcher import SemanticEmbeddingEngine
+
+    with pytest.raises(RuntimeError, match="refusing silent hash fallback"):
+        SemanticEmbeddingEngine(backend="bert", allow_fallback=False)
+
+
 def test_multiview_augmenter_and_loss_backward_step():
     """Verify offline paraphrase augmentation, aggregator forward, and InfoNCE+align backward step."""
     import torch
@@ -245,7 +253,7 @@ def test_multiview_augmenter_and_loss_backward_step():
     assert set(para.keys()) == set(RESUME_FIELDS)
     assert any(para[k] != fields[k] for k in RESUME_FIELDS if fields[k])
 
-    with pytest.raises(RuntimeError):
+    with pytest.raises(NotImplementedError):
         paraphrase_resume_fields(fields, use_llm=True)
 
     jd_fields = extract_jd_fields({"title": "NLP Engineer", "description": "Build BERT", "required_skills": ["Python"], "responsibilities": ["Train models"]})
